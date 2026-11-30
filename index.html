@@ -642,6 +642,9 @@ input[type=checkbox]{accent-color:var(--accent)}
 .mkt-tones button i{width:14px;height:14px;border-radius:50%;display:inline-block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.16)}
 .mkt-tones button.on{background:var(--btn);color:var(--btn-ink)}
 .mkt-tones button.on i{box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+@media (max-width:919px){
+  #tab-marketing.mkt-no-fig>.grid2>.sticky{order:2}
+}
 @media (max-width:759px){
   .mkt-stage{padding:8px}
   .mkt-3d{height:230px}
@@ -5864,6 +5867,7 @@ function renderMkt(){
   mktEnsure();
   const figs=store.marketing.figures;
   if(!MKT.fig||!figs.some(f=>f.id===MKT.fig))MKT.fig=figs.length?figs[0].id:null;
+  const tab=$('#tab-marketing');if(tab)tab.classList.toggle('mkt-no-fig',!figs.length);
   const hi=$('#mk-handle');if(hi&&document.activeElement!==hi)hi.value=store.marketing.handle;
   $$('#mk-modes button').forEach(b=>b.classList.toggle('on',b.dataset.v===MKT.mode));
   mktFigList();mktFillEditor();mktPlace();mktDraw();mktMeta();
