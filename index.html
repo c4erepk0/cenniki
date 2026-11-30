@@ -582,6 +582,70 @@ input[type=checkbox]{accent-color:var(--accent)}
   .px-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 34px}
   .px-row>.c-name{grid-column:1/3}.px-row>.x{grid-column:3;grid-row:1}
 }
+
+
+/* ---------- Маркетинг: мастерская постов ---------- */
+.mkt-modes{width:100%}
+.mkt-modes button{flex:1 1 0;min-width:0}
+.mkt-stage{margin-top:12px;border-radius:18px;background:rgba(118,118,128,.10);padding:10px;display:flex;justify-content:center;min-height:220px;overflow:hidden}
+.mkt-plain{width:100%;max-width:430px;margin:0 auto}
+#mk-canvas{display:block;width:100%;height:auto;background:#F4F2ED}
+#mk-plain #mk-canvas{border-radius:12px;box-shadow:0 8px 26px rgba(0,0,0,.16)}
+.mkt-stage .ig{width:100%;max-width:392px}
+.ig{background:#0A0A0A;color:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.10)}
+.ig-top{display:flex;align-items:center;gap:9px;padding:9px 11px;font-size:12.5px}
+.ig-ava{width:29px;height:29px;border-radius:50%;background:#1C1C1E;border:1.6px solid #C13584;display:grid;place-items:center;font:700 11px/1 var(--f-b);flex:none;color:#fff}
+.ig-top b{font-weight:600}
+.ig-dots{margin-left:auto;color:rgba(255,255,255,.75);letter-spacing:.12em;font-size:15px;line-height:1}
+.ig-media{position:relative;background:#000;line-height:0}
+.ig-acts{display:flex;align-items:center;gap:14px;padding:10px 12px 4px;color:#fff}
+.ig-acts svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.ig-acts .save{margin-left:auto}
+.ig-cap{padding:4px 12px 13px;font-size:12.5px;line-height:1.4;color:rgba(255,255,255,.94)}
+.ig-more{color:rgba(255,255,255,.55)}
+.story{position:relative;width:100%;max-width:300px;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 10px 30px rgba(0,0,0,.24)}
+.story-media{position:absolute;inset:0;line-height:0}
+.story-media #mk-canvas{width:100%;height:100%;object-fit:cover}
+.story-bars{position:absolute;top:9px;left:10px;right:10px;display:flex;gap:3px;z-index:3}
+.story-bars i{height:2.5px;border-radius:2px;background:rgba(255,255,255,.35);flex:1}
+.story-bars i:first-child{background:#fff}
+.story::after{content:"";position:absolute;top:0;left:0;right:0;height:26%;z-index:2;pointer-events:none;background:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,0))}
+.story-top{position:absolute;top:19px;left:11px;right:11px;display:flex;align-items:center;gap:8px;color:#fff;font-size:12px;z-index:3;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.story-top small{color:rgba(255,255,255,.7)}
+.story-top .ig-ava{width:26px;height:26px;border-color:rgba(255,255,255,.75);background:rgba(0,0,0,.35)}
+.ig-media #mk-canvas,.story-media #mk-canvas{border-radius:0;box-shadow:none}
+.mkt-figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:4px 0 12px}
+.mkt-fig{display:flex;align-items:center;gap:10px;text-align:left;border:0;background:var(--surface);border-radius:14px;padding:8px;cursor:pointer;box-shadow:inset 0 0 0 .5px var(--line);min-height:62px;font:inherit;color:var(--ink);width:100%}
+.mkt-fig:hover{box-shadow:inset 0 0 0 1px var(--line-2)}
+.mkt-fig.on{box-shadow:inset 0 0 0 2px var(--accent)}
+.mkt-fig .th{width:46px;height:46px;border-radius:10px;overflow:hidden;flex:none;background:var(--sand-2);display:grid;place-items:center;font-size:18px;color:var(--ink-3)}
+.mkt-fig .th img{width:100%;height:100%;object-fit:cover;display:block}
+.mkt-fig .tx{min-width:0;display:flex;flex-direction:column;gap:2px}
+.mkt-fig b{font-size:13px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.mkt-fig small{font-size:11px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mkt-fig.new .th{font-size:22px;color:var(--accent);background:rgba(184,145,58,.12)}
+.mkt-photos{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.mkt-photo{position:relative;width:76px;height:76px;border-radius:12px;overflow:hidden;background:var(--sand-2);box-shadow:inset 0 0 0 .5px var(--line);cursor:pointer}
+.mkt-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.mkt-photo.on{box-shadow:0 0 0 2px var(--accent)}
+.mkt-photo .x{position:absolute;top:3px;right:3px;width:20px;height:20px;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:13px;line-height:20px;padding:0;cursor:pointer}
+.mkt-photo .use{position:absolute;left:0;right:0;bottom:0;padding:1px 0 2px;text-align:center;font-size:9px;letter-spacing:.02em;background:rgba(0,0,0,.55);color:#fff}
+.mkt-photo.on .use{background:rgba(184,145,58,.92)}
+.mkt-3d-wrap{position:relative;border-radius:14px;overflow:hidden;background:radial-gradient(62% 58% at 50% 38%,#EDEAE3,#CFCAC0 68%,#B5B0A6);margin-bottom:10px}
+.mkt-3d{display:block;width:100%;height:270px;touch-action:none;cursor:grab}
+.mkt-3d:active{cursor:grabbing}
+.mkt-3d-hint{position:absolute;left:10px;bottom:7px;font-size:11px;color:rgba(30,30,30,.55);pointer-events:none}
+.mkt-stl-row{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:12.5px;color:var(--ink-2);margin-bottom:8px}
+.mkt-stl-row b{font-size:13.5px;color:var(--ink);word-break:break-word}
+.mkt-tones{display:flex;gap:8px;flex-wrap:wrap}
+.mkt-tones button{display:inline-flex;align-items:center;gap:6px;border:0;background:var(--sand-2);border-radius:999px;padding:6px 12px;font-size:12.5px;cursor:pointer;color:var(--ink);min-height:34px}
+.mkt-tones button i{width:14px;height:14px;border-radius:50%;display:inline-block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.16)}
+.mkt-tones button.on{background:var(--btn);color:var(--btn-ink)}
+.mkt-tones button.on i{box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+@media (max-width:759px){
+  .mkt-stage{padding:8px}
+  .mkt-3d{height:230px}
+}
 </style>
 
 <header class="hero">
@@ -599,6 +663,7 @@ input[type=checkbox]{accent-color:var(--accent)}
   <button data-tab="list"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r=".8"/><circle cx="4" cy="12" r=".8"/><circle cx="4" cy="18" r=".8"/></svg>Мои изделия<span class="bd" id="bd">0</span></button>
   <button data-tab="price"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8h4M8.5 12h7M8.5 16h7"/></svg>Прайс-лист</button>
   <button data-tab="print"><svg viewBox="0 0 24 24"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><rect x="7" y="14" width="10" height="7" rx="1"/></svg>Печать</button>
+  <button data-tab="marketing"><svg viewBox="0 0 24 24"><path d="M3 10v4a1 1 0 0 0 1 1h2l4 3V6L6 9H4a1 1 0 0 0-1 1z"/><path d="M14 7c2.2 0 4 2.2 4 5s-1.8 5-4 5"/><path d="M18 4c3 0 5 3.6 5 8s-2 8-5 8"/></svg>Маркетинг</button>
 </nav>
 
 <main>
@@ -1019,6 +1084,98 @@ input[type=checkbox]{accent-color:var(--accent)}
     </details>
   </div>
 </section>
+
+<!-- ============ МАРКЕТИНГ ============ -->
+<section class="tab" id="tab-marketing">
+  <div class="grid2">
+    <div class="sticky stack">
+      <div class="card">
+        <div class="row-h" style="margin-bottom:10px"><span class="lbl" style="margin:0">Пост</span><span class="meta" id="mk-meta">1080 × 1350 · PNG</span></div>
+        <div class="seg mkt-modes" id="mk-modes"><button type="button" data-v="layout" class="on">Макет</button><button type="button" data-v="feed">Как в ленте</button><button type="button" data-v="story">Как в сторис</button></div>
+        <div class="mkt-stage" id="mk-stage">
+          <div class="mkt-plain" id="mk-plain"><canvas id="mk-canvas" width="1080" height="1350" aria-label="Макет поста"></canvas></div>
+          <div class="ig" id="mk-ig" hidden>
+            <div class="ig-top"><span class="ig-ava" id="mk-ig-ava">M</span><b id="mk-ig-name">my_figures</b><span class="ig-dots" aria-hidden="true">•••</span></div>
+            <div class="ig-media" id="mk-ig-media"></div>
+            <div class="ig-acts" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 20.3S4.5 15.6 4.5 10.4A4.4 4.4 0 0 1 12 7.2a4.4 4.4 0 0 1 7.5 3.2c0 5.2-7.5 9.9-7.5 9.9Z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 1 1-3.3-6.7L21 4z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/></svg>
+              <svg class="save" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
+            </div>
+            <div class="ig-cap"><b id="mk-ig-user">my_figures</b> <span id="mk-ig-cap"></span> <span class="ig-more">ещё</span></div>
+          </div>
+          <div class="story" id="mk-story" hidden>
+            <div class="story-bars"><i></i><i></i><i></i></div>
+            <div class="story-top"><span class="ig-ava" id="mk-story-ava">M</span><b id="mk-story-name">my_figures</b><small>сейчас</small></div>
+            <div class="story-media" id="mk-story-media"></div>
+          </div>
+        </div>
+        <div class="btns" style="margin-top:12px"><button class="btn pri sm" type="button" id="mk-dl-feed">PNG поста</button><button class="btn sm" type="button" id="mk-dl-story">PNG сторис</button></div>
+        <p class="hint">Пост — 1080 × 1350, сторис — 1080 × 1920. Кнопки сохраняют PNG: его можно сразу выложить в ленту или сторис.</p>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="card">
+        <div class="sec-h"><span class="eyebrow">Мастерская</span><h2>Фигурки и посты</h2><p>Добавьте фигурку, её фото и STL-файл — пост для ленты и сторис соберётся сам: фон, надпись, кнопка и 3D-картинка.</p></div>
+        <label class="f"><span>Мастерская / аккаунт</span><input type="text" id="mk-handle" maxlength="30" placeholder="@my_figures" autocomplete="off"></label>
+        <div class="mkt-figs" id="mk-figs"></div>
+        <p class="hint" id="mk-empty">Своих фигурок ещё нет. Нажмите «+ Новая фигурка», загрузите фото и STL — пост соберётся здесь.</p>
+      </div>
+
+      <div class="card" id="mk-figure" hidden>
+        <div class="row-h"><div class="sec-h" style="margin:0"><span class="eyebrow">Фигурка</span><h2 id="mk-fig-h">Новая фигурка</h2></div><button class="btn sm dng" type="button" id="mk-del">Удалить</button></div>
+        <label class="f"><span>Название</span><input type="text" id="mk-name" maxlength="40" placeholder="Дракон Игнис" autocomplete="off"></label>
+        <div class="row">
+          <label class="f"><span>Размер, см</span><input type="text" id="mk-cm" maxlength="8" inputmode="decimal" placeholder="12" autocomplete="off"></label>
+          <label class="f"><span>Цена, ₽</span><input type="text" id="mk-price" maxlength="12" inputmode="decimal" placeholder="2 900" autocomplete="off"></label>
+        </div>
+        <label class="f"><span>Описание для поста</span><textarea id="mk-desc" maxlength="140" rows="2" placeholder="Ручная работа. Герой на твоей полке"></textarea></label>
+        <label class="f"><span>Надпись на кнопке</span><input type="text" id="mk-cta" maxlength="24" placeholder="Забрать фигурку" autocomplete="off"></label>
+
+        <div class="lbl">Фото <span class="meta" id="mk-photo-note"></span></div>
+        <div class="mkt-photos" id="mk-photos"></div>
+        <div class="btns"><button class="btn sm" type="button" id="mk-photo-add">+ Фото</button><span class="meta" style="align-self:center">первое фото — обложка; нажмите на фото, чтобы взять его в пост</span></div>
+        <input type="file" id="mk-photo-file" accept="image/*" multiple hidden>
+
+        <div class="lbl">STL-файл</div>
+        <div id="mk-stl-empty">
+          <div class="btns"><button class="btn pri sm" type="button" id="mk-stl-add">Загрузить STL</button><span class="meta" style="align-self:center">.stl до 80 МБ</span></div>
+          <p class="hint">STL превратится в 3D-модель: её можно крутить и снимать в пост — как в «Фотостудии 3D».</p>
+        </div>
+        <div id="mk-stl-box" hidden>
+          <div class="mkt-3d-wrap" id="mk-3d-wrap"><canvas id="mk-3d" class="mkt-3d"></canvas><span class="mkt-3d-hint" id="mk-3d-hint">Крутите пальцем</span></div>
+          <div class="mkt-stl-row"><b id="mk-stl-name"></b><span id="mk-stl-info"></span></div>
+          <div class="mkt-tones" id="mk-tones"></div>
+          <div class="btns" style="margin-top:10px">
+            <button class="btn pri sm" type="button" id="mk-shot">Снимок 3D → в пост</button>
+            <button class="btn sm" type="button" id="mk-stl-dl">Скачать STL</button>
+            <button class="btn sm" type="button" id="mk-stl-reset">Сбросить ракурс</button>
+            <button class="btn sm dng" type="button" id="mk-stl-del">Убрать STL</button>
+          </div>
+          <p class="hint" id="mk-stl-note">Сам файл хранится на этом устройстве; в общие данные Atom уходит превью и карточка фигурки.</p>
+        </div>
+        <input type="file" id="mk-stl-file" accept=".stl,model/stl,application/sla,application/octet-stream" hidden>
+      </div>
+
+      <div class="card" id="mk-post" hidden>
+        <div class="sec-h"><span class="eyebrow">Пост</span><h2>Текст и оформление</h2><p>Пустые поля берутся из карточки фигурки. Масштаб и сдвиг двигают картинку.</p></div>
+        <div class="lbl">Оформление</div>
+        <div class="seg" id="mk-bg"><button type="button" data-v="red">Красный блок</button><button type="button" data-v="graphite">Графит</button><button type="button" data-v="light">Витрина</button></div>
+        <div class="lbl">Картинка</div>
+        <div class="seg" id="mk-src"><button type="button" data-v="render">3D-рендер</button><button type="button" data-v="photo">Фото</button></div>
+        <label class="f"><span>Надпись на посте</span><input type="text" id="mk-title" maxlength="60" placeholder="Авто: Фигурка «Дракон Игнис»" autocomplete="off"></label>
+        <label class="f"><span>Подпись под надписью</span><input type="text" id="mk-sub" maxlength="90" placeholder="Авто: ручная работа, 12 см" autocomplete="off"></label>
+        <label class="f"><span>Масштаб картинки <b id="mk-zoom-v">100%</b></span><input type="range" id="mk-zoom" min="60" max="160" step="5" value="100"></label>
+        <div class="row">
+          <label class="f"><span>Сдвиг влево‑вправо <b id="mk-ox-v">0</b></span><input type="range" id="mk-ox" min="-100" max="100" step="5" value="0"></label>
+          <label class="f"><span>Сдвиг вверх‑вниз <b id="mk-oy-v">0</b></span><input type="range" id="mk-oy" min="-100" max="100" step="5" value="0"></label>
+        </div>
+        <div class="btns"><button class="btn sm" type="button" id="mk-center">По центру</button></div>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
 
 <div id="toast" role="status"></div>
@@ -1109,7 +1266,7 @@ function sizeLabel(t){const d=dims(t);return d.w+'×'+d.h+' мм'}
 
 /* ====================== Состояние ====================== */
 const LS_KEY='pricetags_v1',LS_DRAFT='pricetags_draft_v1';
-const store={tags:[],media:{},price:null,skins:[],settings:{
+const store={tags:[],media:{},price:null,skins:[],marketing:{handle:'@my_figures',figures:[]},settings:{
   sheet:{size:'A4',orient:'auto',margin:8,gap:0,cut:true,dpi:300,paper:'plain',marks:false,boost:true,cost:''},
   defaults:{tpl:'f-classic',color:'#b8913a',font:'Golos Text',cur:'₽'},
   brand:{}
@@ -1129,6 +1286,14 @@ function normalizeStore(o){
   /* данные из облака артефакта приходят только для чтения — работаем с копией */
   try{o=JSON.parse(JSON.stringify(o))}catch(e){return}
   if(o.media&&typeof o.media==='object')store.media=o.media;
+  if(o.marketing&&typeof o.marketing==='object'){
+    if(typeof o.marketing.handle==='string'&&o.marketing.handle.trim())store.marketing.handle=o.marketing.handle.trim();
+    if(Array.isArray(o.marketing.figures)){
+      const keep=[];
+      for(const f of o.marketing.figures){if(!f||typeof f!=='object')continue;keep.push(Object.assign(mktNewFigure(),f,{id:f.id||uid()}))}
+      store.marketing.figures=keep;
+    }
+  }
   if(o.price&&typeof o.price==='object')store.price=o.price;
   if(Array.isArray(o.skins))store.skins=o.skins.filter(s=>s&&s.k&&s.pal);
   if(Array.isArray(o.tags))store.tags=o.tags.filter(t=>t&&typeof t==='object').map(t=>Object.assign(newTag(),t,{id:t.id||uid(),product:t.product||'tag'}));
@@ -1234,8 +1399,8 @@ const MIME={svg:'image/svg+xml',png:'image/png',pdf:'application/pdf',zip:'appli
 function shareSheet(file,url){return new Promise(res=>{
   const o=document.createElement('div');
   o.style.cssText='position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.35);display:flex;align-items:flex-end;justify-content:center;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))';
-  o.innerHTML='<div style="background:var(--surface);color:var(--ink);border-radius:26px;padding:20px;max-width:420px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.25)"><b style="display:block;font-size:17px;margin-bottom:4px">Файл готов</b><div style="font-size:13.5px;color:var(--ink-2);margin-bottom:14px;word-break:break-word"></div><div style="display:flex;flex-direction:column;gap:8px"><button class="btn pri" data-a="share">Поделиться / Печать / В «Файлы»</button><a class="btn" data-a="open" target="_blank" rel="noopener">Открыть</a><button class="btn ghost" data-a="x">Закрыть</button></div></div>';
-  o.querySelector('div div').textContent=file.name;
+  o.innerHTML='<div style="background:var(--surface);color:var(--ink);border-radius:26px;padding:20px;max-width:420px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.25)"><b style="display:block;font-size:17px;margin-bottom:4px">Файл готов</b><div data-a="name" style="font-size:13.5px;color:var(--ink-2);margin-bottom:14px;word-break:break-word"></div><div style="display:flex;flex-direction:column;gap:8px"><button class="btn pri" data-a="share">Поделиться / Печать / В «Файлы»</button><a class="btn" data-a="open" target="_blank" rel="noopener">Открыть</a><button class="btn ghost" data-a="x">Закрыть</button></div></div>';
+  o.querySelector('[data-a=name]').textContent=file.name;
   const a=o.querySelector('[data-a=open]');a.href=url;a.download=file.name;
   const sh=o.querySelector('[data-a=share]');
   if(!(navigator.canShare&&navigator.canShare({files:[file]})))sh.hidden=true;
@@ -3654,7 +3819,7 @@ async function aiFill(){
 function showTab(k){
   $$('section.tab').forEach(s=>s.classList.toggle('on',s.id==='tab-'+k));
   $$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===k));
-  if(k==='list')renderList();if(k==='print')renderPrint();if(k==='price')renderPriceTab();
+  if(k==='list')renderList();if(k==='print')renderPrint();if(k==='price')renderPriceTab();if(k==='marketing')renderMkt();
   window.scrollTo({top:0});
 }
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(b)showTab(b.dataset.tab)});
@@ -4004,6 +4169,7 @@ function bindPrint(){
   $('#p-zip').onclick=exportZip;
 }
 function renderAll(){renderBadge();renderBrand();renderLogoUI();renderList();renderPrint();if(window.renderPriceTab)renderPriceTab();if(cur){fillForm();renderPreview()}
+  if($('#tab-marketing')&&$('#tab-marketing').classList.contains('on'))renderMkt();
   if(!cur.id||!store.tags.some(t=>t.id===cur.id))renderDirty();}
 
 /* ====================== Старт ====================== */
@@ -5186,9 +5352,699 @@ function bindInsert(){
 }
 {const _iu=initUi2;initUi2=function(){_iu();bindInsert()}}
 
+
+/* ====================== Маркетинг: мастерская постов ====================== */
+/* Вкладка «Маркетинг» — фотостудия для фигурок: карточка фигурки (фото + STL), 3D-снимок
+   и посты «как в ленте» / «как в сторис» с сохранением PNG. Фото и 3D-снимок лежат в store.media
+   и уезжают в общие данные Atom; сам STL большой и хранится в IndexedDB на устройстве. */
+const MK_TONES={
+  silver:{n:'Серебро',css:'#C9CACE',c:[.80,.80,.83],spec:.62},
+  graphite:{n:'Графит',css:'#4C4D52',c:[.24,.25,.28],spec:.85},
+  bronze:{n:'Бронза',css:'#B07A45',c:[.70,.48,.27],spec:.70},
+  white:{n:'Белый',css:'#EDEDEA',c:[.93,.93,.92],spec:.30}
+};
+const MK_IMGS={};
+let MKT={fig:null,mode:'layout'};
+const MKT3={fig:'',mesh:null,yaw:.62,pitch:.12,msg:'',raf:0};
+const MKT_DB={db:null,mem:new Map(),fallback:false,
+  open(){
+    if(this.db)return Promise.resolve(this.db);
+    if(!window.indexedDB)return Promise.reject(new Error('no-idb'));
+    return new Promise((res,rej)=>{
+      const rq=indexedDB.open('cenniki-stl',1);
+      rq.onupgradeneeded=()=>{const db=rq.result;if(!db.objectStoreNames.contains('files'))db.createObjectStore('files')};
+      rq.onsuccess=()=>{this.db=rq.result;res(this.db)};
+      rq.onerror=()=>rej(rq.error||new Error('idb'));
+      rq.onblocked=()=>rej(new Error('idb-blocked'));
+    });
+  },
+  async put(k,blob){
+    try{const db=await this.open();await new Promise((res,rej)=>{const tx=db.transaction('files','readwrite');tx.objectStore('files').put(blob,k);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)});}
+    catch(e){this.mem.set(k,blob);this.fallback=true}
+  },
+  async get(k){
+    try{const db=await this.open();const b=await new Promise((res,rej)=>{const tx=db.transaction('files','readonly');const rq=tx.objectStore('files').get(k);rq.onsuccess=()=>res(rq.result||null);rq.onerror=()=>rej(rq.error)});return b||this.mem.get(k)||null}
+    catch(e){return this.mem.get(k)||null}
+  },
+  async del(k){try{const db=await this.open();await new Promise((res,rej)=>{const tx=db.transaction('files','readwrite');tx.objectStore('files').delete(k);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})}catch(e){}this.mem.delete(k)}
+};
+
+function mktEnsure(){
+  if(!store.marketing||typeof store.marketing!=='object')store.marketing={handle:'@my_figures',figures:[]};
+  if(!Array.isArray(store.marketing.figures))store.marketing.figures=[];
+  if(typeof store.marketing.handle!=='string'||!store.marketing.handle)store.marketing.handle='@my_figures';
+  for(const f of store.marketing.figures){
+    if(!Array.isArray(f.photos))f.photos=[];
+    if(f.zoom==null)f.zoom=1;if(f.ox==null)f.ox=0;if(f.oy==null)f.oy=0;
+    if(['red','graphite','light'].indexOf(f.bg)<0)f.bg='red';
+    if(['render','photo'].indexOf(f.src)<0)f.src=f.render?'render':(f.photos.length?'photo':'render');
+    if(!MK_TONES[f.tone])f.tone='silver';
+    if(!f.cta)f.cta='Забрать фигурку';
+  }
+}
+function mktNewFigure(over){
+  return Object.assign({id:uid(),name:'',cm:'',price:'',desc:'',postTitle:'',postSub:'',cta:'Забрать фигурку',
+    photos:[],cover:'',render:'',stl:null,bg:'red',src:'render',zoom:1,ox:0,oy:0,tone:'silver'},over||{});
+}
+function mktCur(){mktEnsure();return store.marketing.figures.find(f=>f.id===MKT.fig)||null}
+function mktHandle(){mktEnsure();const h=String(store.marketing.handle||'@my_figures').trim();return h[0]==='@'?h:'@'+h}
+function mktUser(){return mktHandle().replace(/^@/,'')}
+function mktCover(f){if(!f)return'';return (f.cover&&f.photos.indexOf(f.cover)>=0)?f.cover:(f.photos[0]||'')}
+function mktSrc(f){
+  if(!f)return{id:'',photo:false};
+  if(f.src==='render'&&f.render)return{id:f.render,photo:false};
+  if(f.src==='photo'&&mktCover(f))return{id:mktCover(f),photo:true};
+  if(f.render)return{id:f.render,photo:false};
+  if(mktCover(f))return{id:mktCover(f),photo:true};
+  return{id:'',photo:false};
+}
+function mktRoom(){try{return JSON.stringify(store).length<4300000}catch(e){return true}}
+function mktMB(n){n=+n||0;return n>=1048576?(n/1048576).toFixed(1).replace('.',',')+' МБ':Math.max(1,Math.round(n/1024))+' КБ'}
+function mktNum(n){try{return (+n||0).toLocaleString('ru-RU')}catch(e){return String(n)}}
+function mktMoney(s){s=String(s||'').trim();return /[₽$€]|руб/i.test(s)?s:s+' ₽'}
+function mktImgNow(id){const c=id&&MK_IMGS[id];return c&&c.ok?c.im:null}
+function mktImgLoad(id){
+  return new Promise(res=>{
+    if(!id)return res(null);
+    const c=MK_IMGS[id];
+    if(c&&c.ok)return res(c.im);
+    if(c&&c.bad)return res(null);
+    const m=mediaGet(id);if(!m){MK_IMGS[id]={ok:false,bad:true,im:null};return res(null)}
+    const rec=MK_IMGS[id]={ok:false,bad:false,im:null};
+    const im=new Image();
+    rec.im=im;
+    im.onload=()=>{rec.ok=true;mktPreview();res(im)};
+    im.onerror=()=>{rec.bad=true;res(null)};
+    im.src=m.src;
+  });
+}
+async function mktStoreImg(blob,kind,max){
+  const r=await shrinkImage(blob,max,kind==='render'?'image/png':'image/jpeg');
+  let th='';
+  try{th=(await shrinkImage(blob,320,kind==='render'?'image/png':'image/jpeg')).dataUrl}catch(e){}
+  const id='m'+uid();
+  store.media[id]={src:r.dataUrl,w:r.w,h:r.h,kind};
+  if(th)store.media[id].t=th;
+  return id;
+}
+let MKT_T=null;
+function mktTouch(){clearTimeout(MKT_T);MKT_T=setTimeout(()=>{try{persist()}catch(e){}},450)}
+
+/* ---------- STL: разбор и 3D ---------- */
+function mktMeshFrom(P,N,count,total,mn,mx){
+  const size=Math.max(mx[0]-mn[0],mx[1]-mn[1],mx[2]-mn[2])||1;
+  return{pos:P,nrm:N,count,total,center:[(mn[0]+mx[0])/2,(mn[1]+mx[1])/2,(mn[2]+mx[2])/2],size};
+}
+function mktFaceN(P,N,o){
+  const ax=P[o],ay=P[o+1],az=P[o+2],bx=P[o+3],by=P[o+4],bz=P[o+5],cx=P[o+6],cy=P[o+7],cz=P[o+8];
+  const ux=bx-ax,uy=by-ay,uz=bz-az,vx=cx-ax,vy=cy-ay,vz=cz-az;
+  let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;
+  const l=Math.hypot(nx,ny,nz)||1;nx/=l;ny/=l;nz/=l;
+  N[o]=N[o+3]=N[o+6]=nx;N[o+1]=N[o+4]=N[o+7]=ny;N[o+2]=N[o+5]=N[o+8]=nz;
+}
+function mktParseSTL(buf){
+  if(!buf||buf.byteLength<15)throw new Error('stl');
+  const dv=new DataView(buf);
+  let total=0,pos=null;
+  if(buf.byteLength>=84)total=dv.getUint32(80,true);
+  let asciiHead=false;
+  try{asciiHead=new TextDecoder().decode(new Uint8Array(buf,0,5)).toLowerCase()==='solid'}catch(e){}
+  if(total>0&&(84+total*50===buf.byteLength||(!asciiHead&&84+total*50<=buf.byteLength))){
+    const step=Math.max(1,Math.ceil(total/200000));
+    const mn=[1e30,1e30,1e30],mx=[-1e30,-1e30,-1e30];
+    for(let i=0;i<total;i++){
+      const b=84+i*50;
+      for(let k=0;k<3;k++){
+        const x=dv.getFloat32(b+12+k*12,true),y=dv.getFloat32(b+16+k*12,true),z=dv.getFloat32(b+20+k*12,true);
+        if(x<mn[0])mn[0]=x;if(x>mx[0])mx[0]=x;if(y<mn[1])mn[1]=y;if(y>mx[1])mx[1]=y;if(z<mn[2])mn[2]=z;if(z>mx[2])mx[2]=z;
+      }
+    }
+    const keep=Math.ceil(total/step),P=new Float32Array(keep*9),N=new Float32Array(keep*9);
+    let w=0;
+    for(let i=0;i<total;i+=step){
+      const b=84+i*50,o=w*9;
+      for(let k=0;k<3;k++){P[o+k*3]=dv.getFloat32(b+12+k*12,true);P[o+k*3+1]=dv.getFloat32(b+16+k*12,true);P[o+k*3+2]=dv.getFloat32(b+20+k*12,true)}
+      mktFaceN(P,N,o);w++;
+    }
+    return mktMeshFrom(P.subarray(0,w*9),N.subarray(0,w*9),w,total,mn,mx);
+  }
+  /* ASCII STL */
+  const txt=new TextDecoder().decode(new Uint8Array(buf));
+  if(!/facet\s+normal/i.test(txt))throw new Error('stl');
+  const nums=[];const re=/vertex\s+(-?\d*\.?\d+(?:[eE][-+]?\d+)?)\s+(-?\d*\.?\d+(?:[eE][-+]?\d+)?)\s+(-?\d*\.?\d+(?:[eE][-+]?\d+)?)/g;
+  let m;while((m=re.exec(txt)))nums.push(+m[1],+m[2],+m[3]);
+  total=Math.floor(nums.length/9);
+  if(total<1)throw new Error('stl');
+  const step=Math.max(1,Math.ceil(total/200000));
+  const keep=Math.ceil(total/step),P=new Float32Array(keep*9),N=new Float32Array(keep*9);
+  const mn=[1e30,1e30,1e30],mx=[-1e30,-1e30,-1e30];
+  let w=0;
+  for(let i=0;i<total;i++){
+    const o=i*9;
+    for(let k=0;k<3;k++){
+      const x=nums[o+k*3],y=nums[o+k*3+1],z=nums[o+k*3+2];
+      if(x<mn[0])mn[0]=x;if(x>mx[0])mx[0]=x;if(y<mn[1])mn[1]=y;if(y>mx[1])mx[1]=y;if(z<mn[2])mn[2]=z;if(z>mx[2])mx[2]=z;
+    }
+    if(i%step)continue;
+    const q=w*9;P[q]=nums[o];P[q+1]=nums[o+1];P[q+2]=nums[o+2];P[q+3]=nums[o+3];P[q+4]=nums[o+4];P[q+5]=nums[o+5];P[q+6]=nums[o+6];P[q+7]=nums[o+7];P[q+8]=nums[o+8];
+    mktFaceN(P,N,q);w++;
+  }
+  return mktMeshFrom(P.subarray(0,w*9),N.subarray(0,w*9),w,total,mn,mx);
+}
+function mktM3(a,b){const o=[];for(let r=0;r<3;r++)for(let c=0;c<3;c++){let s=0;for(let k=0;k<3;k++)s+=a[r*3+k]*b[k*3+c];o[r*3+c]=s}return o}
+function mktRotMat(yaw,pitch){
+  const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+  const Ry=[cy,0,sy,0,1,0,-sy,0,cy];
+  const Rx=[1,0,0,0,cp,-sp,0,sp,cp];
+  const B=[1,0,0,0,0,1,0,-1,0];           /* печать: Z вверх → на экране Y вверх */
+  const m=mktM3(mktM3(Ry,Rx),B);
+  return new Float32Array([m[0],m[3],m[6],m[1],m[4],m[7],m[2],m[5],m[8]]);
+}
+function mktGLInit(gl){
+  const vs=['attribute vec3 aP;','attribute vec3 aN;','uniform mat3 uR;','uniform float uFit;','uniform vec3 uC;','uniform float uS;','varying vec3 vN;',
+    'void main(){','vec3 p=(aP-uC)/uS;','vec3 q=uR*p;','vN=uR*aN;','gl_Position=vec4(q.xy*uFit*2.0,q.z*2.0,1.0);','}'].join('\n');
+  const fs=['precision mediump float;','varying vec3 vN;','uniform vec3 uBase;','uniform float uSpec;','void main(){','vec3 n=normalize(vN);','if(!gl_FrontFacing)n=-n;',
+    'vec3 L1=normalize(vec3(-0.42,0.72,0.55));','vec3 L2=normalize(vec3(0.65,0.08,0.45));','vec3 V=vec3(0.0,0.0,1.0);',
+    'float d1=max(dot(n,L1),0.0);','float d2=max(dot(n,L2),0.0);','float fres=pow(1.0-max(dot(n,V),0.0),2.4);',
+    'vec3 H=normalize(L1+V);','float sp=pow(max(dot(n,H),0.0),46.0)*uSpec;',
+    'vec3 col=uBase*(0.26+0.62*d1+0.30*d2)+vec3(0.55)*sp+vec3(0.34)*fres*0.8;','gl_FragColor=vec4(col,1.0);','}'].join('\n');
+  const sh=(t,src)=>{const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s)||'shader');return s};
+  const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,vs));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);
+  if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p)||'link');
+  return p;
+}
+function mktGL(canvas,mesh,opt){
+  opt=opt||{};
+  let gl=canvas.__gl;
+  if(gl===undefined){
+    try{gl=canvas.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:false,preserveDrawingBuffer:true})||canvas.getContext('experimental-webgl')}catch(e){gl=null}
+    canvas.__gl=gl;
+  }
+  if(!gl)return false;
+  try{
+    if(!canvas.__prog){
+      canvas.__prog=mktGLInit(gl);canvas.__bufP=gl.createBuffer();canvas.__bufN=gl.createBuffer();
+      canvas.__loc={p:gl.getAttribLocation(canvas.__prog,'aP'),n:gl.getAttribLocation(canvas.__prog,'aN'),R:gl.getUniformLocation(canvas.__prog,'uR'),fit:gl.getUniformLocation(canvas.__prog,'uFit'),C:gl.getUniformLocation(canvas.__prog,'uC'),S:gl.getUniformLocation(canvas.__prog,'uS'),base:gl.getUniformLocation(canvas.__prog,'uBase'),spec:gl.getUniformLocation(canvas.__prog,'uSpec')};
+    }
+    const L=canvas.__loc;
+    gl.viewport(0,0,canvas.width,canvas.height);
+    gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    gl.useProgram(canvas.__prog);gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);
+    if(canvas.__mesh!==mesh){
+      gl.bindBuffer(gl.ARRAY_BUFFER,canvas.__bufP);gl.bufferData(gl.ARRAY_BUFFER,mesh.pos,gl.STATIC_DRAW);
+      gl.bindBuffer(gl.ARRAY_BUFFER,canvas.__bufN);gl.bufferData(gl.ARRAY_BUFFER,mesh.nrm,gl.STATIC_DRAW);
+      canvas.__mesh=mesh;
+    }
+    gl.bindBuffer(gl.ARRAY_BUFFER,canvas.__bufP);gl.enableVertexAttribArray(L.p);gl.vertexAttribPointer(L.p,3,gl.FLOAT,false,0,0);
+    gl.bindBuffer(gl.ARRAY_BUFFER,canvas.__bufN);gl.enableVertexAttribArray(L.n);gl.vertexAttribPointer(L.n,3,gl.FLOAT,false,0,0);
+    gl.uniformMatrix3fv(L.R,false,mktRotMat(opt.yaw||0,opt.pitch||0));
+    gl.uniform1f(L.fit,opt.fit||.88);
+    gl.uniform3f(L.C,mesh.center[0],mesh.center[1],mesh.center[2]);
+    gl.uniform1f(L.S,mesh.size);
+    const tone=MK_TONES[opt.tone]||MK_TONES.silver;
+    gl.uniform3f(L.base,tone.c[0],tone.c[1],tone.c[2]);gl.uniform1f(L.spec,tone.spec);
+    gl.drawArrays(gl.TRIANGLES,0,mesh.count*3);
+    return true;
+  }catch(e){return false}
+}
+function mkt3dDraw(){
+  const cv=$('#mk-3d');if(!cv)return;
+  const w=cv.clientWidth||320,h=cv.clientHeight||270,dpr=Math.min(2,window.devicePixelRatio||1);
+  const W=Math.round(w*dpr),H=Math.round(h*dpr);
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+  if(MKT3.mesh&&!MKT3.msg){const f=mktCur();mktGL(cv,MKT3.mesh,{yaw:MKT3.yaw,pitch:MKT3.pitch,fit:.9,tone:(f&&f.tone)||'silver'})}
+  else{const gl=cv.__gl;if(gl){gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)}}
+}
+function mkt3dSchedule(){if(MKT3.raf)return;MKT3.raf=requestAnimationFrame(()=>{MKT3.raf=0;mkt3dDraw()})}
+async function mkt3dEnsure(f){
+  const cv=$('#mk-3d');if(!cv)return;
+  const hint=$('#mk-3d-hint');
+  if(!f||!f.stl){MKT3.fig='';MKT3.mesh=null;MKT3.msg='';mkt3dDraw();return}
+  if(MKT3.fig===f.id&&MKT3.mesh){mkt3dDraw();return}
+  if(MKT3.fig===f.id&&MKT3.msg==='missing'){mkt3dDraw();return}
+  MKT3.fig=f.id;MKT3.mesh=null;MKT3.msg='loading';mkt3dDraw();
+  if(hint)hint.textContent='Загружаю модель…';
+  const blob=await MKT_DB.get('stl:'+f.id);
+  if(!blob){MKT3.msg='missing';mkt3dDraw();if(hint)hint.textContent='Файл STL остался на другом устройстве';return}
+  try{
+    const mesh=mktParseSTL(await blob.arrayBuffer());
+    if(MKT3.fig!==f.id)return;
+    MKT3.mesh=mesh;MKT3.msg='';mkt3dDraw();
+    if(hint)hint.textContent=mesh.total>mesh.count?'Упрощено для просмотра — крутите пальцем':'Крутите пальцем';
+  }catch(e){MKT3.msg='bad';mkt3dDraw();if(hint)hint.textContent='Не удалось прочитать STL'}
+}
+async function mktShot(auto,keepSrc){
+  const f=mktCur();
+  if(!f||!MKT3.mesh){if(!auto)toast('Сначала загрузите STL');return false}
+  const cv=$('#mk-3d');if(!cv){return false}
+  const w0=cv.width,h0=cv.height;
+  cv.width=900;cv.height=1100;
+  const ok=mktGL(cv,MKT3.mesh,{yaw:MKT3.yaw,pitch:MKT3.pitch,fit:.9,tone:f.tone});
+  if(!ok){cv.width=w0;cv.height=h0;if(!auto)toast('3D-просмотр недоступен в этом браузере');return false}
+  const blob=await new Promise(res=>cv.toBlob(res,'image/png'));
+  cv.width=w0;cv.height=h0;mkt3dDraw();
+  if(!blob){if(!auto)toast('Не удалось снять 3D');return false}
+  try{
+    const old=f.render;
+    f.render=await mktStoreImg(blob,'render',1100);
+    if(!keepSrc)f.src='render';
+    if(old&&old!==f.render&&!store.marketing.figures.some(x=>x!==f&&x.render===old)&&!store.tags.some(t=>t.photo===old))delete store.media[old];
+    persist();
+    mktPhotos();mktStlUI();mktFigList();mktPreview();
+    if(!auto)toast('Снимок 3D — теперь он в посте');
+    return true;
+  }catch(e){if(!auto)toast('Не получилось сохранить снимок');return false}
+}
+
+/* ---------- Картинка поста (canvas 1080 шириной) ---------- */
+function mkR(ctx,x,y,w,h,r){
+  r=Math.max(0,Math.min(r||0,Math.min(w,h)/2));
+  ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+}
+function mkFont(size,weight,fam){return (weight||400)+' '+Math.round(size)+'px "'+(fam||'Golos Text')+'", "Inter", -apple-system, BlinkMacSystemFont, sans-serif'}
+function mkLines(ctx,text,maxW,maxLines){
+  const words=String(text==null?'':text).replace(/\s+/g,' ').trim().split(' ').filter(Boolean);
+  const out=[];let cur='';
+  for(const w of words){
+    const t=cur?cur+' '+w:w;
+    if(!cur||ctx.measureText(t).width<=maxW)cur=t;
+    else{out.push(cur);cur=w}
+  }
+  if(cur)out.push(cur);
+  if(maxLines&&out.length>maxLines){
+    const cut=out.slice(0,maxLines);let last=cut[maxLines-1];
+    while(last.length>1&&ctx.measureText(last+'…').width>maxW)last=last.slice(0,-1);
+    cut[maxLines-1]=last+'…';return cut;
+  }
+  return out;
+}
+function mkFitWord(ctx,text,maxW,size,weight,fam){
+  let sz=size;const words=String(text==null?'':text).split(/\s+/).filter(Boolean);
+  for(let i=0;i<26;i++){
+    ctx.font=mkFont(sz,weight||400,fam);
+    let w=0;for(const q of words)w=Math.max(w,ctx.measureText(q).width);
+    if(w<=maxW||sz<=size*.48)break;
+    sz*=.93;
+  }
+  return sz;
+}
+function mkWrite(ctx,text,x,y,o){
+  o=o||{};
+  let size=o.size||40;
+  ctx.save();ctx.font=mkFont(size,o.weight||400,o.fam);
+  ctx.fillStyle=o.color||'#141414';ctx.textAlign=o.align||'left';ctx.textBaseline=o.base||'alphabetic';
+  if(o.maxW){
+    if(o.fit!==false){size=mkFitWord(ctx,text,o.maxW,size,o.weight||400,o.fam);ctx.font=mkFont(size,o.weight||400,o.fam)}
+    const lines=mkLines(ctx,text,o.maxW,o.maxLines||3),lh=size*(o.lh||1.06);
+    lines.forEach((l,i)=>ctx.fillText(l,x,y+i*lh));
+    ctx.restore();return lines.length*lh;
+  }
+  ctx.fillText(String(text==null?'':text),x,y);ctx.restore();return 0;
+}
+function mkPill(ctx,text,x,y,o){
+  o=o||{};const size=o.size||30;
+  ctx.save();ctx.font=mkFont(size,o.weight||700,'Golos Text');
+  const tw=ctx.measureText(text).width,padX=size*.85,ph=size*1.95,pw=tw+padX*2;
+  const px=o.align==='right'?x-pw:x;
+  ctx.fillStyle=o.bg||'#8E2420';mkR(ctx,px,y,pw,ph,ph/2);ctx.fill();
+  ctx.fillStyle=o.color||'#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,px+pw/2,y+ph/2+size*.04);
+  ctx.restore();
+  return{w:pw,h:ph,x:px};
+}
+function mkShadow(ctx,cx,bottom,w){
+  ctx.save();ctx.translate(cx,bottom);ctx.scale(1,.17);
+  const g=ctx.createRadialGradient(0,0,w*.04,0,0,w*.44);
+  g.addColorStop(0,'rgba(0,0,0,.44)');g.addColorStop(.65,'rgba(0,0,0,.14)');g.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,w*.44,0,6.2832);ctx.fill();ctx.restore();
+}
+function mkFigure(ctx,img,cx,bottom,h,shadowW){
+  const w=h*img.width/img.height;
+  mkShadow(ctx,cx,bottom,w*(shadowW||.9));
+  ctx.drawImage(img,cx-w/2,bottom-h,w,h);
+}
+function mkGhost(ctx,cx,bottom,h,color){
+  ctx.save();ctx.strokeStyle=color||'rgba(20,20,20,.22)';ctx.lineWidth=Math.max(2,h*.006);ctx.setLineDash([h*.03,h*.028]);
+  ctx.beginPath();ctx.ellipse(cx,bottom-h*.48,h*.2,h*.36,0,0,6.2832);ctx.stroke();ctx.restore();
+}
+function mkPhoto(ctx,img,x,y,w,h,r){
+  ctx.save();mkR(ctx,x,y,w,h,r||0);ctx.clip();
+  const s=Math.max(w/img.width,h/img.height),dw=img.width*s,dh=img.height*s;
+  ctx.drawImage(img,x+(w-dw)/2,y+(h-dh)/2,dw,dh);ctx.restore();
+}
+function mktPaintEmpty(ctx,W,H){
+  ctx.fillStyle='#F4F2ED';ctx.fillRect(0,0,W,H);
+  ctx.save();ctx.strokeStyle='rgba(20,20,20,.15)';ctx.lineWidth=Math.max(2,W*.003);ctx.setLineDash([W*.012,W*.012]);
+  ctx.beginPath();ctx.ellipse(W*.64,H*.53,W*.15,H*.24,0,0,6.2832);ctx.stroke();ctx.restore();
+  mkWrite(ctx,'Добавьте фигурку',W*.075,H*.16,{size:W*.045,weight:900,color:'rgba(20,20,20,.24)'});
+  mkWrite(ctx,'Фото и STL — в карточке справа',W*.075,H*.225,{size:W*.024,weight:500,color:'rgba(20,20,20,.32)'});
+}
+function mkPostRed(ctx,W,H,o){
+  ctx.fillStyle='#F4F2ED';ctx.fillRect(0,0,W,H);
+  const rx=0.435*W,rw=W-rx,rh=0.742*H;
+  ctx.fillStyle='#C8322B';ctx.fillRect(rx,0,rw,rh);
+  mkWrite(ctx,o.handle,0.93*W,0.055*H,{size:0.0225*W,weight:700,color:'#FFFFFF',align:'right'});
+  const tSize=0.084*W;
+  const th=mkWrite(ctx,o.title,0.075*W,0.155*H,{size:tSize,weight:900,color:'#141414',maxW:0.335*W,maxLines:4,lh:0.94});
+  mkWrite(ctx,o.sub,0.075*W,0.155*H+th+0.024*H,{size:0.0265*W,weight:500,color:'#6E6B66',maxW:0.335*W,maxLines:3,lh:1.38});
+  ctx.fillStyle='#D4CDC1';
+  for(let i=0;i<8;i++)for(let j=0;j<5;j++){ctx.beginPath();ctx.arc(0.085*W+i*0.021*W,0.575*H+j*0.021*W,Math.max(1.5,0.0026*W),0,6.2832);ctx.fill()}
+  if(o.img&&o.photo)mkPhoto(ctx,o.img,rx+0.02*W,0.028*H,rw-0.05*W,0.655*H,0.02*W);
+  else if(o.img)mkFigure(ctx,o.img,0.715*W+o.ox*0.2*W,rh+o.oy*0.22*H,0.60*H*o.zoom);
+  else mkGhost(ctx,0.715*W,rh,0.56*H,'rgba(255,255,255,.55)');
+  mkPill(ctx,o.cta,0.075*W,0.80*H,{size:0.026*W,bg:'#8E2420',color:'#fff'});
+}
+function mkPostGraphite(ctx,W,H,o){
+  const g=ctx.createRadialGradient(W*.5,H*.40,0,W*.5,H*.40,Math.max(W,H)*.72);
+  g.addColorStop(0,'#6C6C6E');g.addColorStop(.55,'#3F4043');g.addColorStop(1,'#1E1F21');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  const rnd=mulberry(17);
+  for(let i=0;i<1500;i++){ctx.fillStyle='rgba(255,255,255,'+(rnd()*.055).toFixed(3)+')';ctx.fillRect(rnd()*W,rnd()*H,1.7,1.7)}
+  mkWrite(ctx,o.handle,0.055*W,0.052*H,{size:0.023*W,weight:700,color:'rgba(255,255,255,.8)'});
+  if(o.img&&o.photo){
+    const s=Math.max(W/o.img.width,H/o.img.height),dw=o.img.width*s,dh=o.img.height*s;
+    ctx.drawImage(o.img,(W-dw)/2+o.ox*0.15*W,(H-dh)/2+o.oy*0.12*H,dw,dh);
+    const sg=ctx.createLinearGradient(0,H*.48,0,H);sg.addColorStop(0,'rgba(20,21,23,0)');sg.addColorStop(1,'rgba(17,18,20,.92)');
+    ctx.fillStyle=sg;ctx.fillRect(0,H*.48,W,H*.52);
+  }else if(o.img)mkFigure(ctx,o.img,0.5*W+o.ox*0.18*W,0.752*H+o.oy*0.16*H,0.60*H*o.zoom,.95);
+  else mkGhost(ctx,0.5*W,0.752*H,0.5*H,'rgba(255,255,255,.35)');
+  let tSize=0.104*W;
+  tSize=mkFitWord(ctx,o.title,0.66*W,tSize,900,'Golos Text');
+  ctx.save();ctx.font=mkFont(tSize,900,'Golos Text');
+  const lines=mkLines(ctx,o.title,0.66*W,3),lh=tSize*.98;
+  const base=0.848*H-(lines.length-1)*lh;
+  ctx.fillStyle='#FFFFFF';ctx.textAlign='left';ctx.textBaseline='alphabetic';
+  lines.forEach((l,i)=>ctx.fillText(l,0.055*W,base+i*lh));ctx.restore();
+  mkWrite(ctx,o.sub,0.057*W,0.912*H,{size:0.0275*W,weight:500,color:'rgba(255,255,255,.8)',maxW:0.78*W,maxLines:1});
+}
+function mkPostLight(ctx,W,H,o){
+  ctx.fillStyle='#F6F2E9';ctx.fillRect(0,0,W,H);
+  const tSize=0.066*W;
+  const th=mkWrite(ctx,o.title,0.075*W,0.165*H,{size:tSize,weight:700,fam:'Playfair Display',color:'#141414',maxW:0.42*W,maxLines:3,lh:1.06});
+  ctx.fillStyle='#B8913A';ctx.fillRect(0.075*W,0.165*H+th+0.014*H,0.10*W,Math.max(2,0.0035*W));
+  mkWrite(ctx,o.sub,0.075*W,0.165*H+th+0.054*H,{size:0.026*W,weight:500,color:'#7A7364',maxW:0.40*W,maxLines:3,lh:1.35});
+  mkWrite(ctx,o.handle,0.925*W,0.058*H,{size:0.022*W,weight:700,color:'#8A8478',align:'right'});
+  const cx=0.635*W+o.ox*0.14*W,cy=0.50*H+o.oy*0.12*H,R=0.275*W*o.zoom;
+  ctx.fillStyle='#EADFC8';ctx.beginPath();ctx.arc(cx,cy,R,0,6.2832);ctx.fill();
+  ctx.strokeStyle='#D9C08A';ctx.lineWidth=Math.max(1.5,0.0025*W);ctx.stroke();
+  if(o.img&&o.photo){
+    ctx.save();ctx.beginPath();ctx.arc(cx,cy,R*.97,0,6.2832);ctx.clip();
+    const s=Math.max((R*2)/o.img.width,(R*2)/o.img.height),dw=o.img.width*s,dh=o.img.height*s;
+    ctx.drawImage(o.img,cx-dw/2,cy-dh/2,dw,dh);ctx.restore();
+  }else if(o.img)mkFigure(ctx,o.img,cx,cy+R*.88,R*1.9*o.zoom,.9);
+  else mkGhost(ctx,cx,cy+R*.7,R*1.2,'rgba(20,20,20,.18)');
+  if(o.price){
+    mkWrite(ctx,'ЦЕНА',0.075*W,0.775*H,{size:0.018*W,weight:700,color:'#8A8478'});
+    mkWrite(ctx,mktMoney(o.price),0.075*W,0.845*H,{size:0.072*W,weight:900,color:'#141414'});
+  }
+  mkPill(ctx,o.cta,0.925*W,0.782*H,{size:0.023*W,align:'right',bg:'#141414',color:'#fff'});
+}
+function mktPaint(ctx,W,H,f){
+  ctx.clearRect(0,0,W,H);
+  if(!f)return mktPaintEmpty(ctx,W,H);
+  mktEnsure();
+  const name=String(f.name||'').trim()||'Новая фигурка';
+  const cm=String(f.cm||'').trim(),price=String(f.price||'').trim(),desc=String(f.desc||'').trim();
+  const autoTitle=f.bg==='graphite'?name.toUpperCase():f.bg==='light'?('Фигурка «'+name+'»'):('Фигурка «'+name+'»');
+  const autoSub=f.bg==='graphite'?('Фигурка ручной работы'+(cm?' · '+cm+' см':'')+(price?' · '+price+' ₽':''))
+    :f.bg==='light'?(desc||('Ручная работа'+(cm?' · '+cm+' см':'')))
+    :((cm?'Ручная работа, '+cm+' см. ':'')+(desc||'Герой на твоей полке'));
+  const src=mktSrc(f);
+  const o={
+    handle:mktHandle(),
+    title:String(f.postTitle||'').trim()||autoTitle,
+    sub:String(f.postSub||'').trim()||autoSub,
+    cta:String(f.cta||'').trim()||'Забрать фигурку',
+    price,zoom:clamp(+f.zoom||1,.5,2),ox:clamp(+f.ox||0,-100,100)/100,oy:clamp(+f.oy||0,-100,100)/100,
+    img:mktImgNow(src.id),photo:src.photo
+  };
+  if(f.bg==='graphite')mkPostGraphite(ctx,W,H,o);
+  else if(f.bg==='light')mkPostLight(ctx,W,H,o);
+  else mkPostRed(ctx,W,H,o);
+}
+function mktDraw(){
+  const cv=$('#mk-canvas');if(!cv)return;
+  const story=MKT.mode==='story';
+  const W=1080,H=story?1920:1350;
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+  const f=mktCur();
+  mktPaint(cv.getContext('2d'),W,H,f);
+  if(f){const src=mktSrc(f);if(src.id)mktImgLoad(src.id)}
+}
+let MKT_RAF=0;
+function mktPreview(){if(MKT_RAF)return;MKT_RAF=requestAnimationFrame(()=>{MKT_RAF=0;mktDraw()})}
+function mktPlace(){
+  const cv=$('#mk-canvas');if(!cv)return;
+  const layout=MKT.mode==='layout',feed=MKT.mode==='feed',story=MKT.mode==='story';
+  $('#mk-plain').hidden=!layout;$('#mk-ig').hidden=!feed;$('#mk-story').hidden=!story;
+  const host=feed?$('#mk-ig-media'):story?$('#mk-story-media'):$('#mk-plain');
+  if(host&&cv.parentElement!==host)host.insertBefore(cv,host.firstChild);
+}
+function mktChrome(){
+  const f=mktCur(),u=mktUser(),av=(u[0]||'M').toUpperCase();
+  for(const [id,v] of [['mk-ig-name',u],['mk-story-name',u],['mk-ig-user',u],['mk-ig-ava',av],['mk-story-ava',av]]){const el=$('#'+id);if(el)el.textContent=v}
+  const cap=((f&&(f.desc||'').trim())||'Фигурка ручной работы — забирайте');
+  $('#mk-ig-cap').textContent=cap.length>96?cap.slice(0,93).trim()+'…':cap;
+  const h=$('#mk-fig-h');if(h)h.textContent=(f&&String(f.name||'').trim())||'Новая фигурка';
+}
+function mktMeta(){
+  const el=$('#mk-meta');if(el)el.textContent=MKT.mode==='story'?'1080 × 1920 · PNG':'1080 × 1350 · PNG';
+}
+function mktFigList(){
+  mktEnsure();
+  const figs=store.marketing.figures;
+  $('#mk-empty').hidden=!!figs.length;
+  $('#mk-figs').innerHTML=figs.map(f=>{
+    const id=mktCover(f)||f.render||'';const m=id?mediaGet(id):null;
+    const src=m?(m.t||m.src):'';
+    const meta=[f.cm?f.cm+' см':'',f.price?f.price+' ₽':'',f.stl?'STL':''].filter(Boolean).join(' · ');
+    return `<button type="button" class="mkt-fig${f.id===MKT.fig?' on':''}" data-id="${esc(f.id)}"><span class="th">${src?`<img src="${src}" alt="">`:'◇'}</span><span class="tx"><b>${esc(f.name||'Без названия')}</b><small>${esc(meta||'фото и STL')}</small></span></button>`;
+  }).join('')+`<button type="button" class="mkt-fig new" data-new="1"><span class="th">+</span><span class="tx"><b>Новая фигурка</b><small>фото + STL</small></span></button>`;
+}
+function mktPhotos(){
+  const f=mktCur();if(!f)return;
+  const cover=mktCover(f);
+  $('#mk-photos').innerHTML=f.photos.map(id=>{
+    const m=mediaGet(id);const src=m?(m.t||m.src):'';
+    return `<div class="mkt-photo${id===cover?' on':''}" data-id="${esc(id)}">${src?`<img src="${src}" alt="">`:''}<button type="button" class="x" data-del="${esc(id)}" aria-label="Убрать фото">×</button><span class="use">${id===cover?'в посте':'в пост'}</span></div>`;
+  }).join('');
+  const n=$('#mk-photo-note');if(n)n.textContent=f.photos.length?`${f.photos.length} · до 1200 px`:'';
+}
+function mktTones(){
+  const f=mktCur();if(!f)return;
+  $('#mk-tones').innerHTML=Object.keys(MK_TONES).map(k=>`<button type="button" data-tone="${k}"${(f.tone||'silver')===k?' class="on"':''}><i style="background:${MK_TONES[k].css}"></i>${MK_TONES[k].n}</button>`).join('');
+}
+function mktStlUI(){
+  const f=mktCur();if(!f)return;
+  $('#mk-stl-empty').hidden=!!f.stl;$('#mk-stl-box').hidden=!f.stl;
+  if(!f.stl)return;
+  $('#mk-stl-name').textContent=f.stl.name||'модель.stl';
+  $('#mk-stl-info').textContent=[mktMB(f.stl.size),f.stl.tris?mktNum(f.stl.tris)+' треуг.':''].filter(Boolean).join(' · ');
+  const nt=$('#mk-stl-note');
+  if(nt)nt.textContent=MKT_DB.fallback?'Файл сохранён только до перезагрузки: браузер не дал постоянное хранилище.':'Сам файл хранится на этом устройстве; в общие данные Atom уходит превью и карточка фигурки.';
+  mktTones();mkt3dEnsure(f);
+}
+function mktFillEditor(){
+  const f=mktCur();
+  $('#mk-figure').hidden=!f;$('#mk-post').hidden=!f;
+  if(!f)return;
+  const vals={name:'#mk-name',cm:'#mk-cm',price:'#mk-price',desc:'#mk-desc',cta:'#mk-cta',postTitle:'#mk-title',postSub:'#mk-sub'};
+  for(const k in vals){const el=$(vals[k]);if(el&&document.activeElement!==el)el.value=f[k]||''}
+  const autoTitle=f.bg==='graphite'?String(f.name||'').trim().toUpperCase():('Фигурка «'+(String(f.name||'').trim()||'Новая фигурка')+'»');
+  const t=$('#mk-title'),s=$('#mk-sub');
+  if(t)t.placeholder='Авто: '+autoTitle;
+  if(s)s.placeholder='Авто: подпись из описания';
+  $('#mk-zoom').value=Math.round((f.zoom||1)*100);$('#mk-zoom-v').textContent=Math.round((f.zoom||1)*100)+'%';
+  $('#mk-ox').value=Math.round(clamp(+f.ox||0,-100,100));$('#mk-ox-v').textContent=Math.round(clamp(+f.ox||0,-100,100));
+  $('#mk-oy').value=Math.round(clamp(+f.oy||0,-100,100));$('#mk-oy-v').textContent=Math.round(clamp(+f.oy||0,-100,100));
+  $$('#mk-bg button').forEach(b=>b.classList.toggle('on',b.dataset.v===(f.bg||'red')));
+  $$('#mk-src button').forEach(b=>{b.classList.toggle('on',b.dataset.v===(f.src||'render'));b.disabled=b.dataset.v==='render'&&!f.render});
+  mktPhotos();mktStlUI();mktChrome();
+}
+function renderMkt(){
+  mktEnsure();
+  const figs=store.marketing.figures;
+  if(!MKT.fig||!figs.some(f=>f.id===MKT.fig))MKT.fig=figs.length?figs[0].id:null;
+  const hi=$('#mk-handle');if(hi&&document.activeElement!==hi)hi.value=store.marketing.handle;
+  $$('#mk-modes button').forEach(b=>b.classList.toggle('on',b.dataset.v===MKT.mode));
+  mktFigList();mktFillEditor();mktPlace();mktDraw();mktMeta();
+}
+async function mktExport(kind){
+  const f=mktCur();
+  if(!f){toast('Сначала добавьте фигурку');return}
+  busy(true);
+  try{
+    const src=mktSrc(f);if(src.id)await mktImgLoad(src.id);
+    const story=kind==='story',c=document.createElement('canvas');
+    c.width=1080;c.height=story?1920:1350;
+    mktPaint(c.getContext('2d'),c.width,c.height,f);
+    const blob=await new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error('png')),'image/png'));
+    busy(false);
+    return saveFile(`пост-${safeName(f.name||'фигурка')}${story?'-сторис':'-лента'}.png`,blob);
+  }catch(e){busy(false);toast('Не получилось сохранить PNG')}
+}
+async function mktPickPhotos(e){
+  const files=[...(e.target.files||[])];e.target.value='';
+  const f=mktCur();if(!f||!files.length)return;
+  if(!mktRoom()){toast('Мало места в хранилище: удалите лишние фото или изделия');return}
+  busy(true);let n=0;
+  for(const file of files){
+    if(!/^image\//.test(file.type||''))continue;
+    try{const id=await mktStoreImg(file,'photo',1200);if(f.photos.indexOf(id)<0)f.photos.push(id);if(!f.cover)f.cover=id;n++}catch(err){}
+  }
+  busy(false);
+  if(!n){toast('Не удалось открыть изображение');return}
+  f.src='photo';persist();mktPhotos();mktStlUI();mktFigList();mktChrome();mktPreview();
+  toast('Фото добавлено: '+n);
+}
+async function mktDelPhoto(id){
+  const f=mktCur();if(!f)return;
+  f.photos=f.photos.filter(x=>x!==id);
+  if(f.cover===id)f.cover=f.photos[0]||'';
+  const used=(store.marketing.figures.some(x=>x.id!==f.id&&(x.photos.indexOf(id)>=0||x.render===id)))||
+    (store.tags.some(t=>t.photo===id||t.ipic===id||(Array.isArray(t.cphotos)&&t.cphotos.indexOf(id)>=0)));
+  if(!used)delete store.media[id];
+  persist();mktPhotos();mktStlUI();mktFigList();mktPreview();
+}
+async function mktUploadSTL(file){
+  const f=mktCur();if(!f){toast('Сначала добавьте фигурку');return}
+  if(!file)return;
+  if(file.size>80*1024*1024){toast('STL больше 80 МБ — не подойдёт');return}
+  busy(true);
+  try{
+    const buf=await file.arrayBuffer();
+    const mesh=mktParseSTL(buf);
+    await MKT_DB.put('stl:'+f.id,new Blob([buf],{type:'model/stl'}));
+    f.stl={name:file.name,size:file.size,tris:mesh.total,added:Date.now()};
+    if(!String(f.name||'').trim()){const nm=String(file.name||'').replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim();if(nm)f.name=nm.slice(0,40)}
+    if(!MK_TONES[f.tone])f.tone='silver';
+    MKT3.fig=f.id;MKT3.mesh=mesh;MKT3.msg='';
+    persist();
+    await mktShot(true);
+    mktFillEditor();mktFigList();mktPreview();
+    toast('STL загружен: '+mktNum(mesh.total)+' треуг.');
+  }catch(e){toast('Не получилось прочитать STL — файл повреждён или это не STL')}
+  busy(false);
+}
+async function mktDownloadSTL(){
+  const f=mktCur();if(!f||!f.stl)return;
+  const blob=await MKT_DB.get('stl:'+f.id);
+  if(!blob){toast('Файл STL не найден на этом устройстве');return}
+  return saveFile(safeName(f.stl.name||f.name||'figurka')+'.stl',blob);
+}
+async function mktRemoveSTL(){
+  const f=mktCur();if(!f||!f.stl)return;
+  if(!(await confirmBox('Убрать STL?','Модель и её снимок пропадут из карточки. Фото останутся.','Убрать',true)))return;
+  f.stl=null;
+  if(f.render){const old=f.render;f.render='';if(!store.marketing.figures.some(x=>x!==f&&x.render===old))delete store.media[old]}
+  if(f.src==='render')f.src=mktCover(f)?'photo':'render';
+  MKT3.fig='';MKT3.mesh=null;MKT3.msg='';
+  try{await MKT_DB.del('stl:'+f.id)}catch(e){}
+  persist();mktFillEditor();mktFigList();mktPreview();toast('STL убран');
+}
+async function mktDeleteFigure(){
+  const f=mktCur();if(!f)return;
+  if(!(await confirmBox('Удалить фигурку?','Карточка, фото и STL будут убраны.','Удалить',true)))return;
+  const ids=[...f.photos,f.render].filter(Boolean);
+  store.marketing.figures=store.marketing.figures.filter(x=>x.id!==f.id);
+  for(const id of ids){
+    const used=store.marketing.figures.some(x=>x.photos.indexOf(id)>=0||x.render===id)||store.tags.some(t=>t.photo===id||t.ipic===id);
+    if(!used)delete store.media[id];
+  }
+  try{await MKT_DB.del('stl:'+f.id)}catch(e){}
+  if(MKT3.fig===f.id){MKT3.fig='';MKT3.mesh=null;MKT3.msg=''}
+  MKT.fig=store.marketing.figures[0]?store.marketing.figures[0].id:null;
+  persist();renderMkt();toast('Фигурка удалена');
+}
+function mktAdd(){
+  mktEnsure();
+  const f=mktNewFigure();
+  store.marketing.figures.unshift(f);MKT.fig=f.id;MKT.mode='layout';
+  persist();renderMkt();
+  toast('Фигурка добавлена — загрузите фото и STL');
+  setTimeout(()=>{const el=$('#mk-figure');if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'});const n=$('#mk-name');if(n)n.focus()},120);
+}
+function mktBind3D(){
+  const cv=$('#mk-3d');if(!cv)return;
+  let drag=null;
+  cv.addEventListener('pointerdown',e=>{
+    if(!MKT3.mesh)return;
+    drag={x:e.clientX,y:e.clientY,yaw:MKT3.yaw,pitch:MKT3.pitch};
+    try{cv.setPointerCapture(e.pointerId)}catch(err){}
+    e.preventDefault();
+  });
+  cv.addEventListener('pointermove',e=>{
+    if(!drag)return;
+    MKT3.yaw=drag.yaw+(e.clientX-drag.x)*.011;
+    MKT3.pitch=clamp(drag.pitch+(e.clientY-drag.y)*.011,-1.35,1.35);
+    mkt3dSchedule();
+  });
+  const end=e=>{drag=null;try{cv.releasePointerCapture(e.pointerId)}catch(err){}};
+  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  window.addEventListener('resize',()=>{if(MKT3.mesh)mkt3dSchedule()});
+}
+function initMkt(){
+  mktEnsure();
+  const on=(sel,ev,fn)=>{const el=$(sel);if(el)el.addEventListener(ev,fn)};
+  on('#mk-modes','click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    MKT.mode=b.dataset.v;$$('#mk-modes button').forEach(x=>x.classList.toggle('on',x===b));
+    mktPlace();mktDraw();mktMeta();
+  });
+  on('#mk-figs','click',e=>{
+    const b=e.target.closest('[data-id],[data-new]');if(!b)return;
+    if(b.dataset.new){mktAdd();return}
+    MKT.fig=b.dataset.id;renderMkt();
+  });
+  on('#mk-handle','input',e=>{store.marketing.handle=e.target.value.trim()||'@my_figures';mktTouch();mktChrome();mktPreview()});
+  on('#mk-handle','change',()=>{mktFigList();mktChrome()});
+  const fields={name:'#mk-name',cm:'#mk-cm',price:'#mk-price',desc:'#mk-desc',cta:'#mk-cta',postTitle:'#mk-title',postSub:'#mk-sub'};
+  for(const k in fields){
+    const el=$(fields[k]);if(!el)continue;
+    el.addEventListener('input',()=>{const f=mktCur();if(!f)return;f[k]=el.value;mktTouch();mktPreview()});
+    el.addEventListener('change',()=>{mktFigList();mktChrome()});
+  }
+  on('#mk-zoom','input',e=>{const f=mktCur();if(!f)return;f.zoom=(+e.target.value)/100;$('#mk-zoom-v').textContent=e.target.value+'%';mktTouch();mktPreview()});
+  on('#mk-ox','input',e=>{const f=mktCur();if(!f)return;f.ox=+e.target.value;$('#mk-ox-v').textContent=e.target.value;mktTouch();mktPreview()});
+  on('#mk-oy','input',e=>{const f=mktCur();if(!f)return;f.oy=+e.target.value;$('#mk-oy-v').textContent=e.target.value;mktTouch();mktPreview()});
+  on('#mk-center','click',()=>{const f=mktCur();if(!f)return;f.zoom=1;f.ox=0;f.oy=0;mktFillEditor();mktTouch();mktPreview()});
+  on('#mk-bg','click',e=>{const b=e.target.closest('button');if(!b)return;const f=mktCur();if(!f)return;f.bg=b.dataset.v;mktFillEditor();mktTouch();mktPreview()});
+  on('#mk-src','click',e=>{const b=e.target.closest('button');if(!b)return;const f=mktCur();if(!f)return;
+    if(b.dataset.v==='render'&&!f.render){toast('Сначала загрузите STL и сделайте снимок 3D');return}
+    f.src=b.dataset.v;mktFillEditor();mktTouch();mktPreview()});
+  on('#mk-photo-add','click',()=>$('#mk-photo-file').click());
+  on('#mk-photo-file','change',mktPickPhotos);
+  on('#mk-photos','click',e=>{
+    const f=mktCur();if(!f)return;
+    const del=e.target.closest('[data-del]');
+    if(del){e.stopPropagation();mktDelPhoto(del.dataset.del);return}
+    const ph=e.target.closest('[data-id]');
+    if(ph){f.cover=ph.dataset.id;f.src='photo';persist();mktPhotos();mktFillEditor();mktPreview()}
+  });
+  on('#mk-stl-add','click',()=>$('#mk-stl-file').click());
+  on('#mk-stl-file','change',e=>{const file=e.target.files&&e.target.files[0];e.target.value='';if(file)mktUploadSTL(file)});
+  on('#mk-shot','click',()=>mktShot(false));
+  on('#mk-stl-dl','click',mktDownloadSTL);
+  on('#mk-stl-del','click',mktRemoveSTL);
+  on('#mk-stl-reset','click',()=>{MKT3.yaw=.62;MKT3.pitch=.12;mkt3dDraw()});
+  on('#mk-tones','click',async e=>{
+    const b=e.target.closest('[data-tone]');if(!b)return;
+    const f=mktCur();if(!f)return;
+    f.tone=b.dataset.tone;mktTones();mkt3dDraw();persist();
+    if(MKT3.mesh)await mktShot(true,true);
+  });
+  on('#mk-dl-feed','click',()=>mktExport('feed'));
+  on('#mk-dl-story','click',()=>mktExport('story'));
+  on('#mk-del','click',mktDeleteFigure);
+  mktBind3D();
+  if(document.fonts&&document.fonts.load){
+    Promise.all(['900 40px "Golos Text"','700 40px "Golos Text"','500 20px "Golos Text"','700 40px "Playfair Display"'].map(f=>document.fonts.load(f).catch(()=>null))).then(()=>mktPreview());
+  }
+  setTimeout(()=>mktPreview(),700);
+}
+
 /* ====================== Подключение ====================== */
 (function initUi3(){
-  bootApp();initUi2();
+  bootApp();initUi2();initMkt();
   const _rg=renderGallery;renderGallery=function(){_rg();renderLogoPanel()};
   const _rf=renderFields;renderFields=function(){_rf();renderLogoPanel()};
   const _rp=renderPreview;renderPreview=function(){_rp();renderLogoOverlay()};
