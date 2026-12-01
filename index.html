@@ -711,6 +711,11 @@ input[type=checkbox]{accent-color:var(--accent)}
 .mkt-poses{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}
 .mkt-poses button{border:1px solid var(--line);background:var(--sand-2);border-radius:999px;padding:5px 11px;font:inherit;font-size:12px;color:var(--ink);cursor:pointer;min-height:32px}
 .mkt-poses button:active{background:var(--btn);color:var(--btn-ink)}
+.mkt-paints{display:flex;gap:6px;flex-wrap:wrap}
+.mkt-paints button{display:inline-flex;flex-direction:column;align-items:flex-start;gap:4px;border:1px solid var(--line);background:var(--sand-2);border-radius:10px;padding:5px 9px;font:inherit;font-size:11.5px;line-height:1.1;color:var(--ink);cursor:pointer;min-height:38px}
+.mkt-paints button.on{outline:2px solid var(--accent);outline-offset:1px;background:var(--surface)}
+.mkt-paints i{display:inline-flex;width:36px;height:7px;border-radius:99px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.mkt-paints i b{flex:1;display:block;height:100%}
 .mkt-modal-sum{font-size:12px;color:var(--ink-3);margin-top:4px}
 body.mkt-lib-open{overflow:hidden}
 @media (max-width:919px){
@@ -1285,6 +1290,12 @@ button.mkt-var-item:hover{background:var(--sand)}
             <div class="mkt-stl-row"><b id="mk-stl-name"></b><span id="mk-stl-info"></span></div>
             <div class="lbl" style="margin-top:12px">Материал и покрытие</div>
             <div class="mkt-tones" id="mk-tones"></div>
+            <div class="lbl" style="margin-top:12px">Раскраска под персонажа <span class="meta" id="mk-paint-auto"></span></div>
+            <div class="mkt-paints" id="mk-paints"></div>
+            <div class="btns" style="margin-top:8px">
+              <button class="btn pri sm" type="button" id="mk-auto-style">✨ Авто: раскрасить и вписать</button>
+              <span class="meta" style="align-self:center" id="mk-paint-hint"></span>
+            </div>
             <div class="btns" style="margin-top:10px">
               <button class="btn pri sm" type="button" id="mk-shot">Снимок 3D → в пост</button>
               <button class="btn sm" type="button" id="mk-stl-dl">Скачать STL</button>
@@ -1298,7 +1309,7 @@ button.mkt-var-item:hover{background:var(--sand)}
       </div>
 
       <div class="card" id="mk-design" hidden>
-        <div class="sec-h"><span class="eyebrow">Оформление</span><h2>Макет</h2><p>30 макетов в шести стилях: базовые, новогодние, неоновая серия, брендинг из видео и эксперименты. Модель двигается и крутится прямо в макете, покрытие — «гипс», «состаренный», «мрамор» и другие.</p></div>
+        <div class="sec-h"><span class="eyebrow">Оформление</span><h2>Макет</h2><p>30 макетов в шести стилях: базовые, новогодние, неоновая серия, брендинг из видео и эксперименты. Модель двигается и крутится прямо в макете, покрытие — «гипс», «состаренный», «мрамор», а раскраска под персонажа подбирается по названию и вписывается в композицию сама.</p></div>
         <div class="lbl" style="margin-top:0">Макет</div>
         <div class="seg" id="mk-tplcat" style="margin:0 0 8px"></div>
         <div class="mkt-tpls" id="mk-tpls"></div>
@@ -1325,7 +1336,9 @@ button.mkt-var-item:hover{background:var(--sand)}
             <label class="f"><span>Сдвиг ← → <b id="mk-ox-v">0</b></span><input type="range" id="mk-ox" min="-200" max="200" step="5" value="0"></label>
             <label class="f"><span>Сдвиг ↑ ↓ <b id="mk-oy-v">0</b></span><input type="range" id="mk-oy" min="-200" max="200" step="5" value="0"></label>
           </div>
-          <div class="btns"><button class="btn sm" type="button" id="mk-center">По центру</button><button class="btn sm" type="button" id="mk-rot">Повернуть</button><button class="btn sm" type="button" id="mk-flip">Отразить</button></div>
+          <label class="chkrow" style="margin-top:6px"><input type="checkbox" class="chk" id="mk-autofit" checked> Авто-композиция: вписывать силуэт в макет</label>
+          <div class="btns" style="margin-top:8px"><button class="btn sm" type="button" id="mk-center">По центру</button><button class="btn sm" type="button" id="mk-rot">Повернуть</button><button class="btn sm" type="button" id="mk-flip">Отразить</button><button class="btn sm" type="button" id="mk-fit-now">Вписать заново</button></div>
+          <p class="hint" id="mk-fit-hint" style="margin-top:6px"></p>
         </div>
         <div id="mk-3dpos" hidden>
           <div class="lbl">3D-позиция модели</div>
@@ -1370,7 +1383,7 @@ button.mkt-var-item:hover{background:var(--sand)}
         <button class="btn sm ghost" type="button" id="mk-lib-x">Закрыть</button>
       </div>
       <div class="mkt-lib-top">
-        <input type="search" id="mk-lib-q" placeholder="Поиск: название, серия, покрытие" autocomplete="off">
+        <input type="search" id="mk-lib-q" placeholder="Поиск: название, серия, покрытие, раскраска" autocomplete="off">
         <button class="btn pri sm" type="button" id="mk-lib-import">+ Импорт STL</button>
         <button class="btn sm dng" type="button" id="mk-lib-stop" hidden>Остановить</button>
         <input type="file" id="mk-lib-files" accept=".stl,model/stl,application/sla,application/octet-stream" multiple hidden>
@@ -1385,6 +1398,7 @@ button.mkt-var-item:hover{background:var(--sand)}
           <label class="f"><span>Серия (импорт / выбранным)</span><input type="text" id="mk-lib-col" maxlength="30" placeholder="Герои полки" autocomplete="off"></label>
           <label class="f"><span>Макет</span><select id="mk-lib-tpl"><option value="">не менять</option></select></label>
           <label class="f"><span>Формат</span><select id="mk-lib-fmt"><option value="">не менять</option></select></label>
+          <label class="f"><span>Раскраска</span><select id="mk-lib-paint"><option value="">не менять</option></select></label>
           <button class="btn sm" type="button" id="mk-lib-apply">Применить</button>
         </div>
         <div class="mkt-lib-row">
@@ -1394,7 +1408,7 @@ button.mkt-var-item:hover{background:var(--sand)}
           <button class="btn sm dng" type="button" id="mk-lib-del">Удалить</button>
         </div>
       </div>
-      <p class="hint">Импорт: выберите несколько STL — приложение создаст карточки, снимки 3D и разложит их по серии. Экспорт: PNG + подписи в ZIP. Сам STL хранится на этом устройстве, карточки и превью синхронизируются через Atom.</p>
+      <p class="hint">Импорт: выберите несколько STL — приложение создаст карточки, снимки 3D и разложит их по серии. Новая модель получает авто-раскраску по названию; в «Применить» можно перекрасить пачкой (для этого понадобится STL на этом устройстве). Экспорт: PNG + подписи в ZIP.</p>
     </div>
   </div>
 </section>
@@ -5600,6 +5614,84 @@ function mktFinishName(t){
   const map={gips:'гипс','gips-old':'состаренный гипс',marble:'мрамор',terracotta:'терракота',silver:'серебро',graphite:'графит',bronze:'бронза',white:'матовый белый'};
   return map[t]||String(t||'');
 }
+
+/* Раскраска под персонажа: автоматический подбор палитры по названию и «логическая» роспись модели —
+   тёмная подставка, основной цвет тела и акцент на выступающих гранях. Краски накладываются в шейдере,
+   поэтому один и тот же STL можно показать в разных характерах и позах без пересборки меша. */
+const MK_PAINTS={
+  hero:{n:'Герой · красно-золотой',short:'Герой',css:'#C0392B',pose:'front',z1:.14,spec:.55,ridge:.95,
+    base:'#26282E',body:'#C0392B',accent:'#E3B341',
+    k:['железный человек','ironman','iron man','superhero','супергерой','спайдермен','spiderman','бэтмен','batman','робот','robot','киборг','cyborg','рыцарь','knight','воин','warrior','герой','hero','iron','бэт','маска','броня','armor']},
+  dragon:{n:'Дракон · изумруд и золото',short:'Дракон',css:'#2F7A55',pose:'front',z1:.12,spec:.48,ridge:.95,
+    base:'#1E3A2E',body:'#2F7A55',accent:'#D9B44A',
+    k:['дракониха','дракон','dragon','ящер','lizard','змей','serpent','динозавр','dino','грифон','griffin','рептилия','reptile','виверна','wyvern','василиск']},
+  skull:{n:'Кость · череп',short:'Кость',css:'#E7DFCB',pose:'front',z1:.10,spec:.14,ridge:.55,
+    base:'#3B3630',body:'#E7DFCB',accent:'#B9A98A',
+    k:['череп','skull','скелет','skeleton','кость','bone','смерть','death','готика','gothic','мрак','демон','demon','дьявол','devil','готик']},
+  marble:{n:'Античность · мрамор',short:'Античность',css:'#E3E0D8',pose:'front',z1:.12,spec:.36,ridge:.7,
+    base:'#B9B3A6',body:'#E8E5DC',accent:'#C9A65A',
+    k:['статуя','statue','ангел','angel','богиня','goddess','аполлон','apollo','античность','antique','классика','classic','афина','athena','микеланджело','венера','venus','давид']},
+  space:{n:'Космос · неон',short:'Космос',css:'#5B3E96',pose:'front',z1:.10,spec:.75,ridge:.9,
+    base:'#161326',body:'#3B2E6E',accent:'#8A7CFF',
+    k:['космический','космическая','космонавт','космос','space','звезда','звёздный','star','галактика','galaxy','астро','astro','небула','nebula','инопланет','alien','марс','mars','луна','moon','сатурн','планета','planet']},
+  fire:{n:'Огонь · пламя',short:'Огонь',css:'#D9471F',pose:'front',z1:.10,spec:.4,ridge:1,
+    base:'#2A1B16',body:'#D9471F',accent:'#F2B233',
+    k:['огонь','fire','пламя','flame','феникс','phoenix','инферно','inferno','вулкан','volcano','саламандра','саламандр','дракон огня','лавовый']},
+  ice:{n:'Лёд · зима',short:'Лёд',css:'#7FC8D8',pose:'front',z1:.12,spec:.7,ridge:.6,
+    base:'#1F3A4A',body:'#BFE6F0',accent:'#4FA8C8',
+    k:['снегурочка','снежный','снежная','снеговик','снег','snow','зима','зимний','winter','лёд','лед','ice','frost','мороз','ёлочный','елочный','ёлка','елка','дед мороз','santa','новый год','новогод','пингвин','penguin','белый медведь']},
+  forest:{n:'Лес · мох и дерево',short:'Лес',css:'#5E7C4A',pose:'front',z1:.12,spec:.3,ridge:.65,
+    base:'#3A2E22',body:'#5E7C4A',accent:'#C9A65A',
+    k:['лесной','лес','forest','дерево','tree','мох','moss','друид','druid','эльф','elf','гном','gnome','гриб','mushroom','сова','owl','лиса','лис','fox','волк','wolf','медведь','bear','ёж','еж','hedgehog','заяц','кот','котёнок','котенок','cat','кролик','rabbit']},
+  gold:{n:'Золото · премиум',short:'Золото',css:'#C9A227',pose:'front',z1:.14,spec:.9,ridge:.85,
+    base:'#3A3026',body:'#C9A227',accent:'#F2D06B',
+    k:['золотой','золото','gold','король','king','царь','трон','throne','корона','crown','деньги','money','богатство','премиум','люкс','luxury','скипетр','кубок','скрудж']},
+  neon:{n:'Неон · 2026',short:'Неон',css:'#FF4FD8',pose:'front',z1:.08,spec:.8,ridge:1,
+    base:'#17121F',body:'#FF4FD8',accent:'#4FE3FF',
+    k:['неоновый','неоновая','неон','neon','кибер','cyber','панк','punk','ретро','retro','аркада','arcade','игра','game','геймер','синтвейв','synth','матрица']},
+  pastel:{n:'Пастель · детская',short:'Пастель',css:'#F2B8C6',pose:'front',z1:.12,spec:.25,ridge:.55,
+    base:'#C9B8A8',body:'#F2D5DC',accent:'#9FD3C7',
+    k:['милый','милашка','cute','детский','детям','kids','пастель','pastel','единорог','unicorn','фея','fairy','зайка','bunny','плюш','плюшевый','игрушка','toy','мышка','свинка','panda','панда','коала']}
+};
+const MK_PAINT_KEYS=['hero','dragon','skull','marble','space','fire','ice','forest','gold','neon','pastel'];
+function mktPaintDef(id){id=String(id||'');return id&&id!=='auto'?(MK_PAINTS[id]||null):null}
+function mktPaintAuto(f){
+  const raw=[f&&f.name,f&&f.collection,f&&f.desc].filter(Boolean).join(' ').toLowerCase().replace(/ё/g,'е');
+  if(!raw)return null;
+  let best='',bestLen=0,via='';
+  for(const id of MK_PAINT_KEYS){
+    const p=MK_PAINTS[id];if(!p||!p.k)continue;
+    for(const kw0 of p.k){
+      const kw=String(kw0).toLowerCase().replace(/ё/g,'е');
+      if(kw&&raw.indexOf(kw)>=0&&kw.length>bestLen){best=id;bestLen=kw.length;via=kw0}
+    }
+  }
+  return best?{id:best,via}:null;
+}
+function mktFigPaint(f){
+  if(!f)return null;
+  const id=String(f.paint||'');
+  if(!id)return null;
+  if(id==='auto'){const a=mktPaintAuto(f);return a?MK_PAINTS[a.id]:null}
+  return mktPaintDef(id);
+}
+function mktPaintLabel(f){
+  if(!f)return '';
+  if(String(f.paint||'')==='auto'){const a=mktPaintAuto(f);return a?MK_PAINTS[a.id].n:'Авто · персонаж не распознан'}
+  const p=mktFigPaint(f);return p?p.n:'';
+}
+function mktFinishLabel(f){
+  const p=(f&&f.src!=='photo')?mktFigPaint(f):null;
+  return p?('роспись «'+p.short+'»'):mktToneName(f&&f.tone?f.tone:'gips');
+}
+function mktRGB(hex){
+  const k=String(hex||'');if(MK_RGB_CACHE[k])return MK_RGB_CACHE[k];
+  let s=k.replace('#','');
+  if(s.length===3)s=s.split('').map(c=>c+c).join('');
+  const n=parseInt(s,16)||0;
+  return MK_RGB_CACHE[k]=[((n>>16)&255)/255,((n>>8)&255)/255,(n&255)/255];
+}
+const MK_RGB_CACHE={};
 const MK_FMTS={
   avito:{n:'Авито 4:3',w:1200,h:900,chrome:'avito',hint:'главное фото объявления'},
   avito11:{n:'Авито 1:1',w:1200,h:1200,chrome:'avito',hint:'квадрат для галереи'},
@@ -5705,6 +5797,7 @@ function mktFixFig(f){
   if(f.zoom==null)f.zoom=1;if(f.ox==null)f.ox=0;if(f.oy==null)f.oy=0;
   if(f.yaw==null)f.yaw=150;if(f.pitch==null)f.pitch=7;if(f.roll==null)f.roll=0;
   if(f.rot==null)f.rot=0;if(f.flip==null)f.flip=false;if(f.logo==null)f.logo=false;
+  if(f.paint==null)f.paint='';if(f.autofit==null)f.autofit=true;
   if(f.chrome==null)f.chrome=MK_FMTS[f.fmt].chrome!=='plain';
   if(['render','photo'].indexOf(f.src)<0)f.src=f.render?'render':(f.photos.length?'photo':'render');
 }
@@ -5717,11 +5810,13 @@ function mktFixCombo(c){
   if(c.postTitle==null)c.postTitle='';if(c.postSub==null)c.postSub='';if(c.oldPrice==null)c.oldPrice='';
   if(!c.cta)c.cta='Забрать комбо';
   if(c.chrome==null)c.chrome=MK_FMTS[c.fmt].chrome!=='plain';
+  if(c.autofit==null)c.autofit=true;
 }
 function mktNewFigure(over){
   return Object.assign({id:uid(),name:'',cm:'',price:'',oldPrice:'',desc:'',kicker:'',postTitle:'',postSub:'',
     cta:'Забрать фигурку',badge:'',accent:'',collection:'',photos:[],cover:'',render:'',stl:null,tone:'gips',
-    tpl:'red',fmt:'ig45',src:'render',zoom:1,ox:0,oy:0,yaw:150,pitch:7,roll:0,rot:0,flip:false,logo:false,chrome:true,caption:''},over||{});
+    tpl:'red',fmt:'ig45',src:'render',zoom:1,ox:0,oy:0,yaw:150,pitch:7,roll:0,rot:0,flip:false,logo:false,chrome:true,caption:'',
+    paint:'auto',autofit:true},over||{});
 }
 function mktNewCombo(over){
   return Object.assign({id:uid(),name:'',items:[],price:'',oldPrice:'',desc:'',kicker:'',postTitle:'',postSub:'',
@@ -5782,8 +5877,9 @@ function mktFacts(item){
   const figs=isCombo?(item.items||[]).map(mktFigById).filter(Boolean):[];
   const collection=String(item.collection||'').trim();
   const tone=String(item.tone||'gips');
-  const finish=isCombo?'':mktFinishName(tone);
-  return {rawName,name,cm,price,old,off,benefit,desc,isCombo,figs,collection,tone,finish,handle:mktHandle(),user:mktUser()};
+  const paint=isCombo?null:((item.src!=='photo'&&item.render)?mktFigPaint(item):null);
+  const finish=isCombo?'':(paint?('гипс, '+mktFinishLabel(item)):mktFinishName(tone));
+  return {rawName,name,cm,price,old,off,benefit,desc,isCombo,figs,collection,tone,finish,paint:paint?paint.short:'',handle:mktHandle(),user:mktUser()};
 }
 function mktPlural(n,forms){
   n=Math.abs(Math.round(+n||0));const a=n%100,b=a%10;
@@ -5933,7 +6029,7 @@ function mktTouch(){clearTimeout(MKT_T);MKT_T=setTimeout(()=>{try{persist()}catc
 /* ---------- STL: разбор и 3D ---------- */
 function mktMeshFrom(P,N,count,total,mn,mx){
   const size=Math.max(mx[0]-mn[0],mx[1]-mn[1],mx[2]-mn[2])||1;
-  return{pos:P,nrm:N,count,total,center:[(mn[0]+mx[0])/2,(mn[1]+mx[1])/2,(mn[2]+mx[2])/2],size};
+  return{pos:P,nrm:N,count,total,center:[(mn[0]+mx[0])/2,(mn[1]+mx[1])/2,(mn[2]+mx[2])/2],size,min:mn,max:mx};
 }
 function mktFaceN(P,N,o){
   const ax=P[o],ay=P[o+1],az=P[o+2],bx=P[o+3],by=P[o+4],bz=P[o+5],cx=P[o+6],cy=P[o+7],cz=P[o+8];
@@ -6002,13 +6098,27 @@ function mktRotMat(yaw,pitch,roll){
   return new Float32Array([m[0],m[3],m[6],m[1],m[4],m[7],m[2],m[5],m[8]]);
 }
 function mktGLInit(gl){
-  const vs=['attribute vec3 aP;','attribute vec3 aN;','uniform mat3 uR;','uniform float uFit;','uniform vec3 uC;','uniform float uS;','varying vec3 vN;',
-    'void main(){','vec3 p=(aP-uC)/uS;','vec3 q=uR*p;','vN=uR*aN;','gl_Position=vec4(q.xy*uFit*2.0,q.z*2.0,1.0);','}'].join('\n');
-  const fs=['precision mediump float;','varying vec3 vN;','uniform vec3 uBase;','uniform float uSpec;','void main(){','vec3 n=normalize(vN);','if(!gl_FrontFacing)n=-n;',
+  const vs=['attribute vec3 aP;','attribute vec3 aN;','uniform mat3 uR;','uniform float uFit;','uniform vec3 uC;','uniform float uS;','varying vec3 vN;','varying vec3 vP;',
+    'void main(){','vec3 p=(aP-uC)/uS;','vec3 q=uR*p;','vN=uR*aN;','vP=p;','gl_Position=vec4(q.xy*uFit*2.0,q.z*2.0,1.0);','}'].join('\n');
+  const fs=['precision mediump float;','varying vec3 vN;','varying vec3 vP;','uniform vec3 uBase;','uniform float uSpec;',
+    'uniform float uPaint;','uniform vec3 uP1;','uniform vec3 uP2;','uniform vec3 uP3;','uniform vec3 uPZ;','uniform float uPR;','uniform float uPA;',
+    'void main(){','vec3 n=normalize(vN);','if(!gl_FrontFacing)n=-n;',
     'vec3 L1=normalize(vec3(-0.42,0.72,0.55));','vec3 L2=normalize(vec3(0.65,0.08,0.45));','vec3 V=vec3(0.0,0.0,1.0);',
     'float d1=max(dot(n,L1),0.0);','float d2=max(dot(n,L2),0.0);','float fres=pow(1.0-max(dot(n,V),0.0),2.4);',
     'vec3 H=normalize(L1+V);','float sp=pow(max(dot(n,H),0.0),46.0)*uSpec;',
-    'vec3 col=uBase*(0.26+0.62*d1+0.30*d2)+vec3(0.55)*sp+vec3(0.34)*fres*0.8;','gl_FragColor=vec4(col,1.0);','}'].join('\n');
+    'vec3 base=uBase;',
+    'if(uPaint>0.5){',
+    '  float ph=(uPA<0.5)?vP.x:((uPA<1.5)?vP.y:vP.z);',
+    '  float h=clamp((ph-uPZ.y)/max(0.0001,uPZ.z-uPZ.y),0.0,1.0);',
+    '  float down=1.0-smoothstep(uPZ.x-0.02,uPZ.x+0.02,h);',
+    '  vec3 col=mix(uP2,uP1,down);',
+    '  float ridge=smoothstep(0.42,0.90,n.y)*smoothstep(0.16,0.48,h);',
+    '  col=mix(col,uP3,ridge*uPR);',
+    '  float brush=sin(vP.x*33.0+vP.z*19.0)*sin(vP.y*23.0-vP.z*13.0);',
+    '  col*=1.0+0.05*brush;',
+    '  base=col;',
+    '}',
+    'vec3 col=base*(0.26+0.62*d1+0.30*d2)+vec3(0.55)*sp+vec3(0.34)*fres*0.8;','gl_FragColor=vec4(col,1.0);','}'].join('\n');
   const sh=(t,src)=>{const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s)||'shader');return s};
   const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,vs));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);
   if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p)||'link');
@@ -6025,7 +6135,7 @@ function mktGL(canvas,mesh,opt){
   try{
     if(!canvas.__prog){
       canvas.__prog=mktGLInit(gl);canvas.__bufP=gl.createBuffer();canvas.__bufN=gl.createBuffer();
-      canvas.__loc={p:gl.getAttribLocation(canvas.__prog,'aP'),n:gl.getAttribLocation(canvas.__prog,'aN'),R:gl.getUniformLocation(canvas.__prog,'uR'),fit:gl.getUniformLocation(canvas.__prog,'uFit'),C:gl.getUniformLocation(canvas.__prog,'uC'),S:gl.getUniformLocation(canvas.__prog,'uS'),base:gl.getUniformLocation(canvas.__prog,'uBase'),spec:gl.getUniformLocation(canvas.__prog,'uSpec')};
+      canvas.__loc={p:gl.getAttribLocation(canvas.__prog,'aP'),n:gl.getAttribLocation(canvas.__prog,'aN'),R:gl.getUniformLocation(canvas.__prog,'uR'),fit:gl.getUniformLocation(canvas.__prog,'uFit'),C:gl.getUniformLocation(canvas.__prog,'uC'),S:gl.getUniformLocation(canvas.__prog,'uS'),base:gl.getUniformLocation(canvas.__prog,'uBase'),spec:gl.getUniformLocation(canvas.__prog,'uSpec'),paint:gl.getUniformLocation(canvas.__prog,'uPaint'),p1:gl.getUniformLocation(canvas.__prog,'uP1'),p2:gl.getUniformLocation(canvas.__prog,'uP2'),p3:gl.getUniformLocation(canvas.__prog,'uP3'),pz:gl.getUniformLocation(canvas.__prog,'uPZ'),pr:gl.getUniformLocation(canvas.__prog,'uPR'),pa:gl.getUniformLocation(canvas.__prog,'uPA')};
     }
     const L=canvas.__loc;
     gl.viewport(0,0,canvas.width,canvas.height);
@@ -6044,6 +6154,21 @@ function mktGL(canvas,mesh,opt){
     gl.uniform1f(L.S,mesh.size);
     const tone=MK_TONES[opt.tone]||MK_TONES.silver;
     gl.uniform3f(L.base,tone.c[0],tone.c[1],tone.c[2]);gl.uniform1f(L.spec,tone.spec);
+    const pl=(opt.paint&&typeof opt.paint==='object')?opt.paint:mktPaintDef(opt.paint);
+    if(pl){
+      const c1=mktRGB(pl.base),c2=mktRGB(pl.body),c3=mktRGB(pl.accent);
+      const mn=mesh.min||[mesh.center[0]-mesh.size/2,mesh.center[1]-mesh.size/2,mesh.center[2]-mesh.size/2];
+      const mx=mesh.max||[mesh.center[0]+mesh.size/2,mesh.center[1]+mesh.size/2,mesh.center[2]+mesh.size/2];
+      const ext=[mx[0]-mn[0],mx[1]-mn[1],mx[2]-mn[2]];
+      let axis=2;
+      if(ext[2]<Math.max(ext[0],ext[1])*.45)axis=ext[1]>=ext[0]?1:0;
+      gl.uniform1f(L.paint,1);
+      gl.uniform3f(L.p1,c1[0],c1[1],c1[2]);gl.uniform3f(L.p2,c2[0],c2[1],c2[2]);gl.uniform3f(L.p3,c3[0],c3[1],c3[2]);
+      gl.uniform1f(L.pa,axis);
+      gl.uniform3f(L.pz,pl.z1==null?.12:pl.z1,(mn[axis]-mesh.center[axis])/mesh.size,(mx[axis]-mesh.center[axis])/mesh.size);
+      gl.uniform1f(L.pr,pl.ridge==null?1:pl.ridge);
+      gl.uniform1f(L.spec,pl.spec==null?tone.spec:pl.spec);
+    }else gl.uniform1f(L.paint,0);
     gl.drawArrays(gl.TRIANGLES,0,mesh.count*3);
     return true;
   }catch(e){return false}
@@ -6053,7 +6178,7 @@ function mkt3dDraw(){
   const w=cv.clientWidth||320,h=cv.clientHeight||270,dpr=Math.min(2,window.devicePixelRatio||1);
   const W=Math.round(w*dpr),H=Math.round(h*dpr);
   if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
-  if(MKT3.mesh&&!MKT3.msg){const f=mktCur();mktGL(cv,MKT3.mesh,{yaw:MKT3.yaw,pitch:MKT3.pitch,roll:MKT3.roll,fit:.9,tone:(f&&f.tone)||'silver'})}
+  if(MKT3.mesh&&!MKT3.msg){const f=mktCur();mktGL(cv,MKT3.mesh,{yaw:MKT3.yaw,pitch:MKT3.pitch,roll:MKT3.roll,fit:.9,tone:(f&&f.tone)||'silver',paint:mktFigPaint(f)})}
   else{const gl=cv.__gl;if(gl){gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)}}
 }
 function mkt3dSchedule(){if(MKT3.raf)return;MKT3.raf=requestAnimationFrame(()=>{MKT3.raf=0;mkt3dDraw()})}
@@ -6076,8 +6201,8 @@ function mkt3dLive(f){
   if(!f||MKT.kind!=='fig')return;
   const snap=$('#mk-snap');
   if(snap&&MKT3.mesh&&MKT3.fig===f.id){
-    const ok=mktGL(snap,MKT3.mesh,{yaw:MKT3.yaw,pitch:MKT3.pitch,roll:MKT3.roll,fit:.9,tone:f.tone||'silver'});
-    if(ok){MKT3.snap=snap;MKT3.snapFig=f.id}
+    const ok=mktGL(snap,MKT3.mesh,{yaw:MKT3.yaw,pitch:MKT3.pitch,roll:MKT3.roll,fit:.9,tone:f.tone||'silver',paint:mktFigPaint(f)});
+    if(ok){delete snap.__mkTrim;MKT3.snap=snap;MKT3.snapFig=f.id}
     mktPoseStore(f);
     mktPreview();
     mktSyncPoseUI(f);
@@ -6087,6 +6212,9 @@ function mkt3dLive(f){
 function mkt3dLiveSoon(){
   if(MKT3_LIVE)return;
   MKT3_LIVE=requestAnimationFrame(()=>{MKT3_LIVE=0;const f=mktCur();if(f)mkt3dLive(f)});
+}
+function mktSnapInvalidate(f){
+  if(f&&MKT3.snapFig===f.id){MKT3.snap=null;MKT3.snapFig=''}
 }
 function mktSave3DSoon(f){
   clearTimeout(MKT_3DSAVE);
@@ -6128,7 +6256,7 @@ async function mktShot(auto,keepSrc){
   const cv=$('#mk-3d');if(!cv)return false;
   const w0=cv.width,h0=cv.height;
   cv.width=960;cv.height=1200;
-  const ok=mktGL(cv,MKT3.mesh,{yaw:MKT3.yaw,pitch:MKT3.pitch,roll:MKT3.roll,fit:.9,tone:f.tone});
+  const ok=mktGL(cv,MKT3.mesh,{yaw:MKT3.yaw,pitch:MKT3.pitch,roll:MKT3.roll,fit:.9,tone:f.tone,paint:mktFigPaint(f)});
   if(!ok){cv.width=w0;cv.height=h0;if(!auto)toast('3D-просмотр недоступен в этом браузере');return false}
   const blob=await new Promise(res=>cv.toBlob(res,'image/png'));
   cv.width=w0;cv.height=h0;mkt3dDraw();
@@ -6222,7 +6350,7 @@ function mktBuild(item,kind,opts){
   }
   return {W,H,land:W>H,U:Math.min(W,H),kind,tpl,def,t,accent,img,photo,items,item,
     zoom:clamp(+item.zoom||1,.4,2.4),ox:clamp(+item.ox||0,-200,200)/50,oy:clamp(+item.oy||0,-200,200)/50,
-    rot:(((+item.rot||0)%360)+360)%360,flip:!!item.flip,
+    rot:(((+item.rot||0)%360)+360)%360,flip:!!item.flip,autofit:!(item.autofit===false),
     logo:!!item.logo,logoImg:mktImgNow(brand().logo),handle:t.handle};
 }
 
@@ -6315,14 +6443,63 @@ function mkShadow(ctx,cx,bottom,w,op){
   g.addColorStop(0,'rgba(0,0,0,'+(op||.4)+')');g.addColorStop(.65,'rgba(0,0,0,'+((op||.4)*.3)+')');g.addColorStop(1,'rgba(0,0,0,0)');
   ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,w*.46,0,6.2832);ctx.fill();ctx.restore();
 }
+/* Прозрачные поля 3D-снимка: считаем силуэт один раз на изображение, чтобы вписать модель в макет по факту. */
+function mktTrimBox(img){
+  if(!img||!img.width||!img.height)return null;
+  if(img.__mkTrim!==undefined)return img.__mkTrim;
+  img.__mkTrim=null;
+  try{
+    const W=Math.min(110,Math.max(40,Math.round(img.width/6)));
+    const H=Math.max(12,Math.round(W*img.height/img.width));
+    const cv=document.createElement('canvas');cv.width=W;cv.height=H;
+    const c=cv.getContext('2d',{willReadFrequently:true});if(!c)return null;
+    c.clearRect(0,0,W,H);c.drawImage(img,0,0,W,H);
+    const d=c.getImageData(0,0,W,H).data;
+    let x0=W,y0=H,x1=-1,y1=-1;
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+      if(d[(y*W+x)*4+3]>12){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+    }
+    if(x1<0||y1<0)return null;
+    const box={x0:x0/W,y0:y0/H,x1:(x1+1)/W,y1:(y1+1)/H};
+    if(box.x1-box.x0>0.968&&box.y1-box.y0>0.968)return null;
+    img.__mkTrim=box;return box;
+  }catch(e){return null}
+}
 function mkCut(ctx,img,o,opt){
   if(!img)return;
-  const bottom=opt.bottom,cx=opt.cx,h=opt.h;
-  let s=h/((o.rot%180)?img.width:img.height);
-  const dw=img.width*s,dh=img.height*s;
-  const bh=(o.rot%180)?dw:dh;
+  const cx=opt.cx,bottom=opt.bottom,h=opt.h;
+  const rot=((((+o.rot||0))%360)+360)%360,qa=(Math.abs(rot%180-90)<2);
+  let s=h/(qa?img.width:img.height);
+  let dw=img.width*s,dh=img.height*s;
+  const tr=(o.autofit!==false&&!o.photo)?mktTrimBox(img):null;
+  if(tr){
+    const tw=(tr.x1-tr.x0)*dw,th=(tr.y1-tr.y0)*dh;
+    const baseW=qa?th:tw,baseH=qa?tw:th;
+    let up=clamp((h*.98)/Math.max(1,baseH),.62,1.2);
+    const W=+o.W||(ctx.canvas&&ctx.canvas.width)||1200,HH=+o.H||(ctx.canvas&&ctx.canvas.height)||1200;
+    const mgx=W*.026,mgy=HH*.02;
+    let kk=1;
+    if(cx>W*.12&&cx<W*.88){
+      const spaceW=Math.max(W*.1,2*Math.min(cx-mgx,W-mgx-cx));
+      kk=Math.min(kk,spaceW/Math.max(1,baseW*up));
+    }
+    if(bottom>HH*.2&&bottom<=HH*1.02){
+      const spaceH=Math.max(HH*.1,bottom-mgy);
+      kk=Math.min(kk,spaceH/Math.max(1,baseH*up));
+    }
+    if(kk<1)up*=kk;
+    s*=up;dw*=up;dh*=up;
+    const tcx=(tr.x0+tr.x1)/2-.5,tcy=(tr.y0+tr.y1)/2-.5;
+    const rad=rot*Math.PI/180,ca=Math.cos(rad),sa=Math.sin(rad);
+    const rx=(tcx*dw)*ca-(tcy*dh)*sa,ry=(tcx*dw)*sa+(tcy*dh)*ca;
+    const vw=baseW*up,vh=baseH*up;
+    if(opt.shadow!==false)mkShadow(ctx,cx,bottom+Math.max(2,o.U*.004),Math.max(dw*.72,vh*.85,vw*.6)*(opt.shadowW||1),.38);
+    ctx.save();ctx.translate(cx-rx,bottom-ry-vh/2);ctx.rotate(rad);if(o.flip)ctx.scale(-1,1);
+    ctx.drawImage(img,-dw/2,-dh/2,dw,dh);ctx.restore();return;
+  }
+  const bh=qa?dw:dh;
   if(opt.shadow!==false)mkShadow(ctx,cx,bottom+Math.max(2,o.U*.004),dw*opt.shadowW||dw*.9,.38);
-  ctx.save();ctx.translate(cx,bottom-bh/2);ctx.rotate(o.rot*Math.PI/180);if(o.flip)ctx.scale(-1,1);
+  ctx.save();ctx.translate(cx,bottom-bh/2);ctx.rotate(rot*Math.PI/180);if(o.flip)ctx.scale(-1,1);
   ctx.drawImage(img,-dw/2,-dh/2,dw,dh);ctx.restore();
 }
 function mkPhotoCover(ctx,img,x,y,w,h,r,o){
@@ -7906,6 +8083,21 @@ function mktTones(){
   if(MKT.kind!=='fig'||!f){host.innerHTML='';return}
   host.innerHTML=Object.keys(MK_TONES).map(k=>`<button type="button" data-tone="${k}"${(f.tone||'silver')===k?' class="on"':''}><i style="background:${MK_TONES[k].css}"></i>${MK_TONES[k].n}</button>`).join('');
 }
+function mktPaints(){
+  const f=mktCur(),host=$('#mk-paints');if(!host)return;
+  const meta=$('#mk-paint-auto'),hint=$('#mk-paint-hint');
+  if(MKT.kind!=='fig'||!f){host.innerHTML='';if(meta)meta.textContent='';if(hint)hint.textContent='';return}
+  const cur=String(f.paint||'');
+  const auto=cur==='auto'?mktPaintAuto(f):null;
+  const autoP=auto?MK_PAINTS[auto.id]:null;
+  const btn=(k,label,cols)=>'<button type="button" data-paint="'+esc(k)+'"'+(k===cur?' class="on"':'')+' title="'+esc(label)+'"><i>'+cols.map(c=>'<b style="background:'+c+'"></b>').join('')+'</i>'+esc(label)+'</button>';
+  let html=btn('auto','✨ Авто',autoP?[autoP.base,autoP.body,autoP.accent]:['#EDE8DF','#D6C9B4','#B9A98A']);
+  html+=btn('','Без раскраски',['#EDE8DF','#EDE8DF','#EDE8DF']);
+  for(const k of MK_PAINT_KEYS){const pl=MK_PAINTS[k];html+=btn(k,pl.short,[pl.base,pl.body,pl.accent])}
+  host.innerHTML=html;
+  if(meta)meta.textContent=cur==='auto'?(auto?'· подобрано: '+MK_PAINTS[auto.id].n+(auto.via?' · слово «'+auto.via+'»':''):'· персонаж не распознан'):(mktFigPaint(f)?'· выбрано вручную':'· чистый гипс');
+  if(hint)hint.textContent=cur==='auto'?(auto?'Палитра подобрана по названию — перекрасить можно одним касанием':'Авто раскрасит, когда в названии есть персонаж — или выберите палитру'):(mktFigPaint(f)?'Роспись перекрывает цвет покрытия · «Без раскраски» вернёт чистый гипс':'Можно перекрасить модель под другой характер в один клик');
+}
 function mktStlUI(){
   const f=mktCur();
   const empty=$('#mk-stl-empty'),box=$('#mk-stl-box');
@@ -7917,7 +8109,7 @@ function mktStlUI(){
   $('#mk-stl-info').textContent=[mktMB(f.stl.size),f.stl.tris?mktNum(f.stl.tris)+' треуг.':''].filter(Boolean).join(' · ');
   const nt=$('#mk-stl-note');
   if(nt)nt.textContent=MKT_DB.fallback?'Файл сохранён только до перезагрузки: браузер не дал постоянное хранилище.':'Сам STL и полные снимки хранятся на этом устройстве (IndexedDB); через Atom синхронизируются карточки и превью.';
-  mktTones();mkt3dEnsure(f);
+  mktTones();mktPaints();mkt3dEnsure(f);
 }
 function mktPicks(){
   const c=mktCur();const host=$('#mk-pick');if(!host)return;
@@ -8072,6 +8264,8 @@ function mktFillDesign(){
     $('#mk-zoom').value=Math.round((item.zoom||1)*100);$('#mk-zoom-v').textContent=Math.round((item.zoom||1)*100)+'%';
     $('#mk-ox').value=Math.round(clamp(item.ox||0,-200,200));$('#mk-ox-v').textContent=Math.round(clamp(item.ox||0,-200,200));
     $('#mk-oy').value=Math.round(clamp(item.oy||0,-200,200));$('#mk-oy-v').textContent=Math.round(clamp(item.oy||0,-200,200));
+    const af=$('#mk-autofit');if(af)af.checked=item.autofit!==false;
+    const fh=$('#mk-fit-hint');if(fh)fh.textContent=item.autofit!==false?'силуэт сам встаёт по центру и на подставку':'ручная подгонка слайдерами';
     const lw=$('#mk-logo-w'),li=$('#mk-logo');
     if(lw)lw.hidden=!mediaGet(brand().logo);
     if(li)li.checked=!!item.logo;
@@ -8381,13 +8575,18 @@ function mktLibFiltered(){
   const q=String(MKT_LIB.q||'').trim().toLowerCase();
   const arr=mktList('fig');
   if(!q)return arr.slice();
-  return arr.filter(f=>[f.name,f.collection,mktToneName(f.tone),f.desc].join(' ').toLowerCase().includes(q));
+  return arr.filter(f=>{const pl=mktFigPaint(f);return [f.name,f.collection,mktToneName(f.tone),pl?pl.n:'',pl?pl.short:'',f.desc].join(' ').toLowerCase().includes(q)});
 }
 function mktLibProg(text){const el=$('#mk-lib-progress');if(el)el.textContent=text||''}
 function mktLibFillSelects(){
   const ts=$('#mk-lib-tpl'),fs=$('#mk-lib-fmt');
   if(ts&&ts.options.length<2){for(const t of MK_TPLS){const o=document.createElement('option');o.value=t.k;o.textContent=t.n;ts.appendChild(o)}}
   if(fs&&fs.options.length<2){for(const k of MK_FMT_ORDER){const o=document.createElement('option');o.value=k;o.textContent=MK_FMTS[k].n;fs.appendChild(o)}}
+  const ps=$('#mk-lib-paint');
+  if(ps&&ps.options.length<2){
+    const opts=[['auto','✨ Авто по названию'],['none','Без раскраски']].concat(MK_PAINT_KEYS.map(k=>[k,MK_PAINTS[k].n]));
+    for(const [v,n] of opts){const o=document.createElement('option');o.value=v;o.textContent=n;ps.appendChild(o)}
+  }
   const th=$('#mk-lib-tones');
   if(th&&!th.dataset.done){
     th.dataset.done='1';
@@ -8406,7 +8605,8 @@ function mktLibRender(){
   if(!arr.length){host.innerHTML='<p class="hint" style="grid-column:1/-1">Ничего не найдено. Измените поиск или импортируйте STL.</p>';return}
   host.innerHTML=arr.map(f=>{
     const on=MKT_LIB.sel.has(f.id),src=mktFigThumb(f);
-    const meta=[f.collection?'серия «'+f.collection+'»':'',f.cm?f.cm+' см':'',f.price?mktMoney(f.price):'',mktToneName(f.tone)].filter(Boolean).join(' · ');
+    const pl=mktFigPaint(f);
+    const meta=[f.collection?'серия «'+f.collection+'»':'',f.cm?f.cm+' см':'',f.price?mktMoney(f.price):'',(pl?'роспись «'+pl.short+'»':mktToneName(f.tone))].filter(Boolean).join(' · ');
     return '<div class="mkt-lib-item'+(on?' on':'')+'" data-id="'+esc(f.id)+'">'
       +'<input type="checkbox" data-sel aria-label="Выбрать" '+(on?'checked':'')+'>'
       +'<span class="th">'+(src?'<img src="'+src+'" alt="">':'◇')+'</span>'
@@ -8422,15 +8622,44 @@ function mktLibToggle(id,on){
   if(row){row.classList.toggle('on',on);const cb=row.querySelector('[data-sel]');if(cb)cb.checked=on}
   $('#mk-lib-sel').textContent=String(MKT_LIB.sel.size);
 }
-function mktLibApply(){
+async function mktLibApply(){
   const ids=[...MKT_LIB.sel];if(!ids.length){toast('Выберите фигурки');return}
   const tpl=$('#mk-lib-tpl').value,fmt=$('#mk-lib-fmt').value,col=String($('#mk-lib-col').value||'').trim();
+  const paintSel=$('#mk-lib-paint')?$('#mk-lib-paint').value:'';
+  let n=0,fail=0;
   for(const id of ids){const f=mktFigById(id);if(!f)continue;
     if(tpl)f.tpl=tpl;
     if(fmt){f.fmt=fmt;f.chrome=MK_FMTS[fmt].chrome!=='plain'}
     if(col)f.collection=col;
+    if(paintSel)f.paint=paintSel==='none'?'':paintSel;
   }
-  persist();mktLibRender();renderMkt();toast('Применено к '+ids.length+' фигуркам');
+  persist();
+  if(paintSel){
+    MKT_LIB.busy=true;MKT_LIB.stop=false;busy(true);
+    const stop=$('#mk-lib-stop');if(stop){stop.hidden=false;stop.textContent='Остановить'}
+    let i=0;
+    for(const id of ids){
+      if(MKT_LIB.stop)break;
+      const f=mktFigById(id);if(!f)continue;i++;
+      mktLibProg('Раскраска '+(i)+' / '+ids.length+' · '+(f.name||'фигурка'));
+      if(!f.stl){fail++;continue}
+      try{
+        const mesh=await mktMeshFor(f);if(!mesh){fail++;continue}
+        const pl=mktFigPaint(f);
+        if(pl&&pl.pose&&MK_POSES[pl.pose]){const q=MK_POSES[pl.pose];f.yaw=q[0];f.pitch=q[1];f.roll=q[2]}
+        const blob=await mktRenderFigureBlob(f,mesh,f.tone);
+        const old=f.render;
+        f.render=await mktStoreImg(blob,'render',1200);f.src='render';mktSnapInvalidate(f);
+        if(old&&old!==f.render&&!store.marketing.figures.some(x=>x!==f&&x.render===old)&&!store.tags.some(t=>t.photo===old))mktMediaDelete(old);
+        await mktImgLoad(f.render).catch(()=>null);n++;
+      }catch(e){fail++}
+      await new Promise(r=>setTimeout(r,10));
+    }
+    MKT_LIB.busy=false;MKT_LIB.stop=false;busy(false);mktLibProg('');
+    if(stop)stop.hidden=true;
+  }
+  persist();mktLibRender();renderMkt();
+  toast('Применено к '+ids.length+' фигуркам'+(paintSel?' · перекрашено '+n+(fail?' · без STL: '+fail:''):''));
 }
 function mktLibFileBase(f){
   const nm=[f.collection?String(f.collection).trim():'',String(f.name||'').trim()||'figurka'].filter(Boolean).join('-');
@@ -8443,11 +8672,18 @@ async function mktMeshFor(f){
   const blob=await MKT_DB.get('stl:'+f.id);if(!blob)return null;
   return mktParseSTL(await blob.arrayBuffer());
 }
-async function mktRenderFigureBlob(f,mesh,tone){
-  const cv=document.createElement('canvas');cv.width=900;cv.height=1100;
-  const ok=mktGL(cv,mesh,{yaw:(+f.yaw||150)*MKT_DEG,pitch:(+f.pitch||7)*MKT_DEG,roll:(+f.roll||0)*MKT_DEG,fit:.9,tone:tone||f.tone});
-  if(!ok)throw new Error('3d');
-  return await new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej(new Error('png')),'image/png'));
+let MKT_RENDERC=null,MKT_RENDERQ=Promise.resolve();
+function mktRenderFigureBlob(f,mesh,tone){
+  if(!MKT_RENDERC){MKT_RENDERC=document.createElement('canvas');MKT_RENDERC.width=900;MKT_RENDERC.height=1100}
+  const cv=MKT_RENDERC;
+  const job=()=>new Promise((res,rej)=>{
+    const ok=mktGL(cv,mesh,{yaw:(+f.yaw||150)*MKT_DEG,pitch:(+f.pitch||7)*MKT_DEG,roll:(+f.roll||0)*MKT_DEG,fit:.9,tone:tone||f.tone,paint:mktFigPaint(f)});
+    if(!ok){rej(new Error('3d'));return}
+    cv.toBlob(b=>b?res(b):rej(new Error('png')),'image/png');
+  });
+  const q=MKT_RENDERQ.then(job,job);
+  MKT_RENDERQ=q.then(()=>{},()=>{});
+  return q;
 }
 async function mktLibIngest(fileList){
   if(MKT_LIB.busy){toast('Импорт уже идёт');return}
@@ -8476,7 +8712,7 @@ async function mktLibIngest(fileList){
       fig.stl={name:file.name,size:file.size,tris:mesh.total,added:Date.now()};
       const blob=await mktRenderFigureBlob(fig,mesh,fig.tone);
       fig.render=await mktStoreImg(blob,'render',1200);
-      fig.src='render';
+      fig.src='render';mktSnapInvalidate(fig);
       store.marketing.figures.push(fig);
       MKT.sel=fig.id;lastId=fig.id;persist();ok++;
     }catch(e){fail++;console.warn('mkt import',file.name,e)}
@@ -8495,7 +8731,7 @@ async function mktLibExportSelected(){
   if(!ids.length){toast('Выберите фигурки для экспорта');return}
   const kind0=MKT.kind;MKT.kind='fig';busy(true);
   try{
-    const files=[],rows=[['Файл','Название','Серия','Покрытие','Цена','Подпись']];
+    const files=[],rows=[['Файл','Название','Серия','Покрытие / раскраска','Цена','Подпись']];
     const tplSel=$('#mk-lib-tpl').value,fmtSel=$('#mk-lib-fmt').value,seen={};
     const uniq=b=>{seen[b]=(seen[b]||0)+1;return seen[b]>1?b+'-'+seen[b]:b};
     let n=0;
@@ -8512,7 +8748,7 @@ async function mktLibExportSelected(){
       files.push({name:'images/'+base+'.png',data:await u8(blob)});
       const cap=mktInstaText(f);
       files.push({name:'captions/'+base+'.txt',data:new TextEncoder().encode(cap)});
-      rows.push([base+'.png',f.name||'',f.collection||'',mktToneName(f.tone),f.price||'',cap]);
+      rows.push([base+'.png',f.name||'',f.collection||'',mktFinishLabel(f),f.price||'',cap]);
       n++;
     }
     const csv=rows.map(r=>r.map(mktCsvCell).join(';')).join('\r\n');
@@ -8529,7 +8765,7 @@ async function mktLibSeries(){
   if(!tones.length){toast('Отметьте хотя бы одно покрытие');return}
   const kind0=MKT.kind;MKT.kind='fig';busy(true);
   try{
-    const files=[],rows=[['Файл','Название','Серия','Покрытие','Цена','Подпись']];
+    const files=[],rows=[['Файл','Название','Серия','Покрытие / раскраска','Цена','Подпись']];
     const tplSel=$('#mk-lib-tpl').value,fmtSel=$('#mk-lib-fmt').value,seen={};
     const uniq=b=>{seen[b]=(seen[b]||0)+1;return seen[b]>1?b+'-'+seen[b]:b};
     let n=0,fail=0;
@@ -8542,10 +8778,10 @@ async function mktLibSeries(){
       const fmt=MK_FMTS[fmtKey]||MK_FMTS[f.fmt]||MK_FMTS.ig45;
       for(const tone of tones){
         if(!MK_TONES[tone])continue;
-        let tmp=Object.assign({},f,{tone,caption:'',id:'tmp-'+f.id+'-'+tone}),tempId='';
+        let tmp=Object.assign({},f,{tone,caption:'',paint:'',id:'tmp-'+f.id+'-'+tone}),tempId='';
         try{
-          if(tone!==f.tone||!f.render){
-            const blob=await mktRenderFigureBlob(f,mesh,tone);
+          if(tone!==f.tone||!f.render||mktFigPaint(f)){
+            const blob=await mktRenderFigureBlob(tmp,mesh,tone);
             tempId=await mktStoreImg(blob,'render',1200);
             tmp.render=tempId;tmp.src='render';
             await mktImgLoad(tempId).catch(()=>null);
@@ -8620,6 +8856,49 @@ function mktNav(step){
   const i=arr.findIndex(x=>x.id===MKT.sel);
   const next=((i<0?0:i)+step+arr.length)%arr.length;
   MKT.sel=arr[next].id;renderMkt();
+}
+function mktPaintPick(v){
+  const f=mktCur();if(!f||MKT.kind!=='fig')return;
+  f.paint=v==='auto'?'auto':(MK_PAINTS[v]?v:'');
+  persist();mktPaints();mktTextsSoon();mktTilesSoon();mktPreview();
+  if(MKT3.mesh&&MKT3.fig===f.id){mkt3dDraw();mkt3dLive(f);mkt3dLiveSoon()}
+  const pl=mktFigPaint(f);
+  toast(pl?('Раскраска: '+pl.n):(v==='auto'?'Авто: персонаж не распознан — выберите палитру':'Раскраска выключена — чистый гипс'));
+}
+function mktFitNow(){
+  const item=mktCur();if(!item)return;
+  item.autofit=true;item.zoom=1;item.ox=0;item.oy=0;
+  persist();mktFillDesign();mktDraw();mktTilesSoon();
+  toast('Модель вписана в композицию');
+}
+async function mktAutoStyle(){
+  const f=mktCur();
+  if(!f||MKT.kind!=='fig'){toast('Откройте карточку фигурки');return}
+  const det=mktPaintAuto(f);
+  f.paint=det?'auto':((f.paint&&f.paint!=='auto')?f.paint:'marble');
+  f.autofit=true;f.zoom=1;f.ox=0;f.oy=0;
+  const pl=mktFigPaint(f);
+  if(pl&&pl.pose&&MK_POSES[pl.pose]){const q=MK_POSES[pl.pose];f.yaw=q[0];f.pitch=q[1];f.roll=q[2]}
+  busy(true);let ok=false;
+  try{
+    if(f.stl){
+      const mesh=await mktMeshFor(f);
+      if(mesh){
+        const blob=await mktRenderFigureBlob(f,mesh,f.tone);
+        const old=f.render;
+        f.render=await mktStoreImg(blob,'render',1200);f.src='render';mktSnapInvalidate(f);
+        if(old&&old!==f.render&&!store.marketing.figures.some(x=>x!==f&&x.render===old)&&!store.tags.some(t=>t.photo===old))mktMediaDelete(old);
+        await mktImgLoad(f.render).catch(()=>null);ok=true;
+      }
+    }
+  }catch(e){}
+  busy(false);persist();
+  if(MKT3.fig===f.id&&MKT3.mesh){
+    MKT3.yaw=(+f.yaw||150)*MKT_DEG;MKT3.pitch=(+f.pitch||7)*MKT_DEG;MKT3.roll=(+f.roll||0)*MKT_DEG;
+    mkt3dDraw();mkt3dLive(f);mktSyncPoseUI(f);
+  }
+  mktPaints();mktFillDesign();mktPhotos();mktRenderList();mktDraw();mktTilesSoon();mktTextsUI();
+  toast(pl?('«'+pl.short+'»: раскрасил и вписал в макет'+(f.stl&&!ok?' · 3D-снимок не пересобрался':'')):'Раскраска по названию не нашлась — выбрал классику');
 }
 const MK_POSES={front:[150,7,0],three:[110,7,0],side:[-60,7,0],back:[-120,7,0],top:[150,35,0]};
 function mktPosePreset(name){
@@ -8773,6 +9052,10 @@ function initMkt(){
     f.tone=b.dataset.tone;mktTones();mkt3dDraw();persist();
     if(MKT3.mesh){mkt3dLive(f);mkt3dLiveSoon();mktTilesSoon()}
   });
+  on('#mk-paints','click',e=>{const b=e.target.closest('[data-paint]');if(!b)return;mktPaintPick(b.dataset.paint)});
+  on('#mk-auto-style','click',mktAutoStyle);
+  on('#mk-fit-now','click',mktFitNow);
+  on('#mk-autofit','change',e=>{const item=mktCur();if(!item)return;item.autofit=!!e.target.checked;persist();mktFillDesign();mktDraw();mktTilesSoon()});
   on('#mk-pick','click',e=>{
     const b=e.target.closest('[data-pick]');if(!b)return;const c=mktCur();if(!c)return;
     const id=b.dataset.pick;const i=c.items.indexOf(id);
