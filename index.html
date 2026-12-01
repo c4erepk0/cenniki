@@ -716,6 +716,21 @@ input[type=checkbox]{accent-color:var(--accent)}
 .mkt-paints button.on{outline:2px solid var(--accent);outline-offset:1px;background:var(--surface)}
 .mkt-paints i{display:inline-flex;width:36px;height:7px;border-radius:99px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
 .mkt-paints i b{flex:1;display:block;height:100%}
+.mkt-paint-bar{display:flex;gap:6px;align-items:center;margin-top:4px;flex-wrap:wrap}
+.mkt-paint-bar select{flex:1 1 100%;min-width:0;border:1px solid var(--line);background:var(--sand-2);border-radius:10px;padding:7px 8px;font:inherit;font-size:12.5px;color:var(--ink);min-height:34px}
+.mkt-paint-bar .btn{flex:1 1 auto}
+.mkt-paint-vars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.mkt-pv{border:1px solid var(--line);background:var(--sand-2);border-radius:10px;padding:4px 4px 3px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;color:var(--ink);font:inherit;font-size:11px;line-height:1.1;min-width:0}
+.mkt-pv canvas{width:100%;height:auto;display:block;border-radius:7px;background:linear-gradient(165deg,#f7f4ee,#d6cec0)}
+.mkt-pv.on{outline:2px solid var(--accent);outline-offset:1px;background:var(--surface)}
+.mkt-pv b{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;font-weight:700}
+.mkt-paint-cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:8px}
+.mkt-paint-cols label{display:flex;flex-direction:column;gap:3px;font-size:10px;line-height:1.1;color:var(--ink-3)}
+.mkt-paint-cols input[type=color]{width:100%;height:30px;border:1px solid var(--line);border-radius:8px;background:var(--sand-2);padding:1px;cursor:pointer}
+.mkt-paint-sliders{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin-top:8px}
+.mkt-paint-sliders .f{margin:0}
+.mkt-paint-sliders .f span{font-size:11px}
+#mk-paint-editor{border-top:1px dashed var(--line);margin-top:10px;padding-top:2px}
 .mkt-modal-sum{font-size:12px;color:var(--ink-3);margin-top:4px}
 body.mkt-lib-open{overflow:hidden}
 @media (max-width:919px){
@@ -1290,8 +1305,15 @@ button.mkt-var-item:hover{background:var(--sand)}
             <div class="mkt-stl-row"><b id="mk-stl-name"></b><span id="mk-stl-info"></span></div>
             <div class="lbl" style="margin-top:12px">Материал и покрытие</div>
             <div class="mkt-tones" id="mk-tones"></div>
-            <div class="lbl" style="margin-top:12px">Раскраска под персонажа <span class="meta" id="mk-paint-auto"></span></div>
-            <div class="mkt-paints" id="mk-paints"></div>
+            <div class="lbl" style="margin-top:12px">Роспись под персонажа <span class="meta" id="mk-paint-auto"></span></div>
+            <div class="mkt-paint-bar">
+              <select id="mk-paint-group" aria-label="Схема персонажа"></select>
+              <button class="btn sm" type="button" id="mk-paint-auto-btn" title="Подобрать по названию">✨ Авто</button>
+              <button class="btn sm" type="button" id="mk-paint-custom" aria-expanded="false">Настроить</button>
+              <button class="btn sm ghost" type="button" id="mk-paint-rand" title="Случайный вариант">🎲</button>
+            </div>
+            <div class="mkt-paint-vars" id="mk-paint-vars"></div>
+            <div id="mk-paint-editor" hidden></div>
             <div class="btns" style="margin-top:8px">
               <button class="btn pri sm" type="button" id="mk-auto-style">✨ Авто: раскрасить и вписать</button>
               <span class="meta" style="align-self:center" id="mk-paint-hint"></span>
@@ -1309,7 +1331,7 @@ button.mkt-var-item:hover{background:var(--sand)}
       </div>
 
       <div class="card" id="mk-design" hidden>
-        <div class="sec-h"><span class="eyebrow">Оформление</span><h2>Макет</h2><p>30 макетов в шести стилях: базовые, новогодние, неоновая серия, брендинг из видео и эксперименты. Модель двигается и крутится прямо в макете, покрытие — «гипс», «состаренный», «мрамор», а раскраска под персонажа подбирается по названию и вписывается в композицию сама.</p></div>
+        <div class="sec-h"><span class="eyebrow">Оформление</span><h2>Макет</h2><p>30 макетов в шести стилях: базовые, новогодние, неоновая серия, брендинг из видео и эксперименты. Модель двигается и крутится прямо в макете, покрытие — «гипс», «состаренный», «мрамор». Роспись под персонажа: схемы по референсам (городской Iron Man, классика, Mark 42, стелс и другие) и редактор цветов; модель вписывается в композицию сама.</p></div>
         <div class="lbl" style="margin-top:0">Макет</div>
         <div class="seg" id="mk-tplcat" style="margin:0 0 8px"></div>
         <div class="mkt-tpls" id="mk-tpls"></div>
@@ -5615,74 +5637,237 @@ function mktFinishName(t){
   return map[t]||String(t||'');
 }
 
-/* Раскраска под персонажа: автоматический подбор палитры по названию и «логическая» роспись модели —
-   тёмная подставка, основной цвет тела и акцент на выступающих гранях. Краски накладываются в шейдере,
-   поэтому один и тот же STL можно показать в разных характерах и позах без пересборки меша. */
+/* Роспись под персонажа: схемы, собранные по тому, как такие фигурки красят вживую —
+   грунт, основной цвет, второй цвет брони, тёмные швы, сухая кисть и лак.
+   Для гуманоидов краска раскладывается по зонам модели: шлем и лицо, капюшон, плечи,
+   куртка, футболка с реактором, штаны и обувь; для существ — по силуэту и выступам. */
+function mkPaint(o){
+  const p=Object.assign({style:'creature',group:'base',n:'',short:'',pose:'front',css:'#C0392B',
+    main:'#8E8E8E',second:'#D9B44A',dark:'#2A2A2E',light:'#EDEAE2',glow:'#8FE9FF',
+    metal:.3,gloss:.35,wear:.2,wash:.45,z1:.12,ridge:.8,zones:null,eyeInt:0,reactInt:0},o);
+  if(p.style==='humanoid'){if(o.eyeInt==null)p.eyeInt=1;if(o.reactInt==null)p.reactInt=.9}
+  return p;
+}
 const MK_PAINTS={
-  hero:{n:'Герой · красно-золотой',short:'Герой',css:'#C0392B',pose:'front',z1:.14,spec:.55,ridge:.95,
-    base:'#26282E',body:'#C0392B',accent:'#E3B341',
-    k:['железный человек','ironman','iron man','superhero','супергерой','спайдермен','spiderman','бэтмен','batman','робот','robot','киборг','cyborg','рыцарь','knight','воин','warrior','герой','hero','iron','бэт','маска','броня','armor']},
-  dragon:{n:'Дракон · изумруд и золото',short:'Дракон',css:'#2F7A55',pose:'front',z1:.12,spec:.48,ridge:.95,
-    base:'#1E3A2E',body:'#2F7A55',accent:'#D9B44A',
-    k:['дракониха','дракон','dragon','ящер','lizard','змей','serpent','динозавр','dino','грифон','griffin','рептилия','reptile','виверна','wyvern','василиск']},
-  skull:{n:'Кость · череп',short:'Кость',css:'#E7DFCB',pose:'front',z1:.10,spec:.14,ridge:.55,
-    base:'#3B3630',body:'#E7DFCB',accent:'#B9A98A',
-    k:['череп','skull','скелет','skeleton','кость','bone','смерть','death','готика','gothic','мрак','демон','demon','дьявол','devil','готик']},
-  marble:{n:'Античность · мрамор',short:'Античность',css:'#E3E0D8',pose:'front',z1:.12,spec:.36,ridge:.7,
-    base:'#B9B3A6',body:'#E8E5DC',accent:'#C9A65A',
-    k:['статуя','statue','ангел','angel','богиня','goddess','аполлон','apollo','античность','antique','классика','classic','афина','athena','микеланджело','венера','venus','давид']},
-  space:{n:'Космос · неон',short:'Космос',css:'#5B3E96',pose:'front',z1:.10,spec:.75,ridge:.9,
-    base:'#161326',body:'#3B2E6E',accent:'#8A7CFF',
-    k:['космический','космическая','космонавт','космос','space','звезда','звёздный','star','галактика','galaxy','астро','astro','небула','nebula','инопланет','alien','марс','mars','луна','moon','сатурн','планета','planet']},
-  fire:{n:'Огонь · пламя',short:'Огонь',css:'#D9471F',pose:'front',z1:.10,spec:.4,ridge:1,
-    base:'#2A1B16',body:'#D9471F',accent:'#F2B233',
-    k:['огонь','fire','пламя','flame','феникс','phoenix','инферно','inferno','вулкан','volcano','саламандра','саламандр','дракон огня','лавовый']},
-  ice:{n:'Лёд · зима',short:'Лёд',css:'#7FC8D8',pose:'front',z1:.12,spec:.7,ridge:.6,
-    base:'#1F3A4A',body:'#BFE6F0',accent:'#4FA8C8',
-    k:['снегурочка','снежный','снежная','снеговик','снег','snow','зима','зимний','winter','лёд','лед','ice','frost','мороз','ёлочный','елочный','ёлка','елка','дед мороз','santa','новый год','новогод','пингвин','penguin','белый медведь']},
-  forest:{n:'Лес · мох и дерево',short:'Лес',css:'#5E7C4A',pose:'front',z1:.12,spec:.3,ridge:.65,
-    base:'#3A2E22',body:'#5E7C4A',accent:'#C9A65A',
-    k:['лесной','лес','forest','дерево','tree','мох','moss','друид','druid','эльф','elf','гном','gnome','гриб','mushroom','сова','owl','лиса','лис','fox','волк','wolf','медведь','bear','ёж','еж','hedgehog','заяц','кот','котёнок','котенок','cat','кролик','rabbit']},
-  gold:{n:'Золото · премиум',short:'Золото',css:'#C9A227',pose:'front',z1:.14,spec:.9,ridge:.85,
-    base:'#3A3026',body:'#C9A227',accent:'#F2D06B',
-    k:['золотой','золото','gold','король','king','царь','трон','throne','корона','crown','деньги','money','богатство','премиум','люкс','luxury','скипетр','кубок','скрудж']},
-  neon:{n:'Неон · 2026',short:'Неон',css:'#FF4FD8',pose:'front',z1:.08,spec:.8,ridge:1,
-    base:'#17121F',body:'#FF4FD8',accent:'#4FE3FF',
-    k:['неоновый','неоновая','неон','neon','кибер','cyber','панк','punk','ретро','retro','аркада','arcade','игра','game','геймер','синтвейв','synth','матрица']},
-  pastel:{n:'Пастель · детская',short:'Пастель',css:'#F2B8C6',pose:'front',z1:.12,spec:.25,ridge:.55,
-    base:'#C9B8A8',body:'#F2D5DC',accent:'#9FD3C7',
-    k:['милый','милашка','cute','детский','детям','kids','пастель','pastel','единорог','unicorn','фея','fairy','зайка','bunny','плюш','плюшевый','игрушка','toy','мышка','свинка','panda','панда','коала']}
+  /* --- Железный герой: схемы по референсам Iron Man (60% красного, 30% золота, 10% свечения) --- */
+  'iron-urban':mkPaint({style:'humanoid',group:'hero',n:'Железный герой · Городской',short:'Городской',css:'#8E1B1B',pose:'front',
+    main:'#A61F1F',second:'#D4AF54',dark:'#232327',light:'#E8E4DA',glow:'#BFEFFF',metal:.30,gloss:.26,wear:.30,wash:.5,
+    zones:{face:1,hood:.95,yoke:.9,arms:0,pants:1,tee:.8,sole:.9,straps:.55},
+    k:['urban','street','hoodie','худи','стрит','городской','город']}),
+  'iron-classic':mkPaint({style:'humanoid',group:'hero',n:'Железный герой · Классика',short:'Классика',css:'#8E1B1B',pose:'front',
+    main:'#8E1B1B',second:'#D4AF37',dark:'#1B1B20',light:'#E8E8E8',glow:'#8FE9FF',metal:.85,gloss:.75,wear:.22,wash:.45,
+    zones:{face:1,hood:0,yoke:0,arms:.4,pants:.3,tee:0,sole:0,straps:0}}),
+  'iron-mark42':mkPaint({style:'humanoid',group:'hero',n:'Железный герой · Mark 42',short:'Mark 42',css:'#A01C1C',pose:'front',
+    main:'#A01C1C',second:'#E0B84E',dark:'#1E1E22',light:'#F0E9D8',glow:'#9FE8FF',metal:.9,gloss:.8,wear:.25,wash:.4,
+    zones:{face:1,hood:.25,yoke:.65,arms:.7,pants:.4,tee:0,sole:.25,straps:0}}),
+  'iron-stealth':mkPaint({style:'humanoid',group:'hero',n:'Железный герой · Стелс',short:'Стелс',css:'#17181C',pose:'front',
+    main:'#17181C',second:'#C9A227',dark:'#0B0C0F',light:'#8A94A0',glow:'#9FE8FF',metal:.55,gloss:.35,wear:.3,wash:.55,
+    zones:{face:1,hood:.15,yoke:.2,arms:0,pants:.95,tee:.45,sole:.4,straps:.3}}),
+  'iron-silver':mkPaint({style:'humanoid',group:'hero',n:'Железный герой · Серебряный центурион',short:'Серебро',css:'#9AA0A8',pose:'front',
+    main:'#8E1B1B',second:'#C9CED6',dark:'#24262B',light:'#F2F4F6',glow:'#BFEFFF',metal:.9,gloss:.85,wear:.2,wash:.4,
+    zones:{face:1,hood:.3,yoke:.55,arms:.55,pants:.5,tee:.5,sole:.5,straps:0}}),
+  'iron-battle':mkPaint({style:'humanoid',group:'hero',n:'Железный герой · Боевой',short:'Боевой',css:'#7C1B18',pose:'front',
+    main:'#7C1B18',second:'#B08A3E',dark:'#232120',light:'#B9B2A4',glow:'#8FE9FF',metal:.6,gloss:.3,wear:.85,wash:.75,
+    zones:{face:1,hood:.7,yoke:.7,arms:.3,pants:.8,tee:.4,sole:.5,straps:.4}}),
+  /* --- Дракон --- */
+  'dragon-emerald':mkPaint({group:'dragon',n:'Дракон · Изумруд и золото',short:'Изумруд',css:'#2F7A55',
+    main:'#2F7A55',second:'#D9B44A',dark:'#1E3A2E',light:'#9FE0B0',metal:.35,gloss:.4,wear:.3,wash:.5,z1:.12,ridge:.95,
+    k:['изумруд']}),
+  'dragon-fire':mkPaint({group:'dragon',n:'Дракон · Огненный',short:'Огненный',css:'#C8441F',
+    main:'#C8441F',second:'#F2B233',dark:'#2A1B16',light:'#FFD9A0',metal:.3,gloss:.35,wear:.3,wash:.5,z1:.10,ridge:1,
+    k:['огненный','пламя']}),
+  'dragon-ice':mkPaint({group:'dragon',n:'Дракон · Ледяной',short:'Ледяной',css:'#BFE6F0',
+    main:'#BFE6F0',second:'#4FA8C8',dark:'#1F3A4A',light:'#FFFFFF',metal:.45,gloss:.55,wear:.2,wash:.45,z1:.12,ridge:.65,
+    k:['ледяной','лёд','лед']}),
+  'dragon-obsidian':mkPaint({group:'dragon',n:'Дракон · Обсидиан',short:'Обсидиан',css:'#24262E',
+    main:'#24262E',second:'#C9A227',dark:'#0E0F12',light:'#8A7CFF',metal:.75,gloss:.7,wear:.25,wash:.6,z1:.10,ridge:.9,
+    k:['обсидиан','чёрный','черный']}),
+  'dragon-bronze':mkPaint({group:'dragon',n:'Дракон · Бронза',short:'Бронза',css:'#8C5A33',
+    main:'#8C5A33',second:'#D9B44A',dark:'#2E2118',light:'#E0C08A',metal:.8,gloss:.6,wear:.5,wash:.55,z1:.12,ridge:.8,
+    k:['бронза']}),
+  /* --- Череп --- */
+  'skull-bone':mkPaint({group:'skull',n:'Череп · Кость',short:'Кость',css:'#E7DFCB',
+    main:'#E7DFCB',second:'#B9A98A',dark:'#3B3630',light:'#FFFDF6',metal:.05,gloss:.2,wear:.35,wash:.55,z1:.10,ridge:.5,
+    k:['кость']}),
+  'skull-bronze':mkPaint({group:'skull',n:'Череп · Бронза',short:'Бронза',css:'#8C5A33',
+    main:'#8C5A33',second:'#D9B44A',dark:'#2E2118',light:'#E8C98C',metal:.8,gloss:.6,wear:.5,wash:.6,z1:.10,ridge:.55,
+    k:['бронза']}),
+  'skull-marble':mkPaint({group:'skull',n:'Череп · Мрамор',short:'Мрамор',css:'#E8E5DC',
+    main:'#E8E5DC',second:'#C9A65A',dark:'#6E6A62',light:'#FFFFFF',metal:.1,gloss:.4,wear:.15,wash:.4,z1:.10,ridge:.6,
+    k:['мрамор']}),
+  'skull-dark':mkPaint({group:'skull',n:'Череп · Тёмный',short:'Тёмный',css:'#3A3B40',
+    main:'#3A3B40',second:'#C9CED6',dark:'#17181B',light:'#E8EAED',metal:.6,gloss:.55,wear:.3,wash:.6,z1:.10,ridge:.6,
+    k:['тёмный','темный']}),
+  /* --- Античность --- */
+  'marble-antique':mkPaint({group:'marble',n:'Античность · Мрамор',short:'Мрамор',css:'#E8E5DC',
+    main:'#E8E5DC',second:'#C9A65A',dark:'#B9B3A6',light:'#FFFFFF',metal:.08,gloss:.35,wear:.18,wash:.4,z1:.12,ridge:.6,
+    k:['мрамор']}),
+  'marble-gold':mkPaint({group:'marble',n:'Античность · Золото',short:'Золото',css:'#D9C08A',
+    main:'#D9C08A',second:'#C9A65A',dark:'#6B5A3A',light:'#FFF3CF',metal:.85,gloss:.7,wear:.4,wash:.55,z1:.12,ridge:.7,
+    k:['золото']}),
+  'marble-stone':mkPaint({group:'marble',n:'Античность · Камень',short:'Камень',css:'#B9B3A6',
+    main:'#B9B3A6',second:'#8F857A',dark:'#5A534A',light:'#DCD6CA',metal:.05,gloss:.15,wear:.45,wash:.6,z1:.12,ridge:.5,
+    k:['камень']}),
+  'marble-patina':mkPaint({group:'marble',n:'Античность · Патина',short:'Патина',css:'#6E8B7A',
+    main:'#6E8B7A',second:'#C9A65A',dark:'#38473F',light:'#BFD8C8',metal:.5,gloss:.4,wear:.55,wash:.7,z1:.12,ridge:.65,
+    k:['патина']}),
+  /* --- Космос --- */
+  'space-cosmic':mkPaint({group:'space',n:'Космос · Фиолет',short:'Космос',css:'#5B3E96',
+    main:'#3B2E6E',second:'#8A7CFF',dark:'#161326',light:'#C8C0FF',metal:.65,gloss:.7,wear:.2,wash:.5,z1:.10,ridge:.9,
+    k:['фиолет']}),
+  'space-neon':mkPaint({group:'space',n:'Космос · Неон',short:'Неон',css:'#3DE8FF',
+    main:'#1E2550',second:'#3DE8FF',dark:'#0D1024',light:'#B9F6FF',metal:.5,gloss:.6,wear:.2,wash:.45,z1:.08,ridge:1,
+    k:['неон']}),
+  'space-ice':mkPaint({group:'space',n:'Космос · Ледяная планета',short:'Ледяная',css:'#9FD8E8',
+    main:'#7FB8CC',second:'#E8F6FF',dark:'#1F3A4A',light:'#FFFFFF',metal:.55,gloss:.65,wear:.2,wash:.4,z1:.10,ridge:.75,
+    k:['лёд','лед']}),
+  /* --- Огонь --- */
+  'fire-flame':mkPaint({group:'fire',n:'Огонь · Пламя',short:'Пламя',css:'#D9471F',
+    main:'#C8441F',second:'#F2B233',dark:'#2A1B16',light:'#FFD9A0',metal:.3,gloss:.4,wear:.3,wash:.5,z1:.10,ridge:1,
+    k:['пламя']}),
+  'fire-ember':mkPaint({group:'fire',n:'Огонь · Угли',short:'Угли',css:'#8E2E16',
+    main:'#6E2412',second:'#E06A2A',dark:'#1A1210',light:'#C9B8A8',metal:.35,gloss:.35,wear:.45,wash:.65,z1:.10,ridge:.9,
+    k:['угли']}),
+  'fire-ash':mkPaint({group:'fire',n:'Огонь · Пепел',short:'Пепел',css:'#6E6A64',
+    main:'#6E6A64',second:'#B9B2A4',dark:'#24221F',light:'#DCD6CA',metal:.3,gloss:.25,wear:.6,wash:.7,z1:.12,ridge:.6,
+    k:['пепел']}),
+  /* --- Лёд --- */
+  'ice-winter':mkPaint({group:'ice',n:'Лёд · Зима',short:'Зима',css:'#7FC8D8',
+    main:'#BFE6F0',second:'#4FA8C8',dark:'#1F3A4A',light:'#FFFFFF',metal:.45,gloss:.6,wear:.2,wash:.45,z1:.12,ridge:.65,
+    k:['зима']}),
+  'ice-glacier':mkPaint({group:'ice',n:'Лёд · Ледник',short:'Ледник',css:'#9FD8E8',
+    main:'#9FD8E8',second:'#E8F6FF',dark:'#2A4A5A',light:'#FFFFFF',metal:.55,gloss:.7,wear:.2,wash:.4,z1:.12,ridge:.7,
+    k:['ледник']}),
+  /* --- Лес --- */
+  'forest-moss':mkPaint({group:'forest',n:'Лес · Мох',short:'Мох',css:'#5E7C4A',
+    main:'#5E7C4A',second:'#C9A65A',dark:'#3A2E22',light:'#A8C88A',metal:.15,gloss:.3,wear:.4,wash:.55,z1:.12,ridge:.65,
+    k:['мох']}),
+  'forest-autumn':mkPaint({group:'forest',n:'Лес · Осень',short:'Осень',css:'#B06A3A',
+    main:'#B06A3A',second:'#D9B44A',dark:'#3A2A1E',light:'#E8C98C',metal:.2,gloss:.3,wear:.5,wash:.55,z1:.12,ridge:.65,
+    k:['осень']}),
+  /* --- Золото --- */
+  'gold-premium':mkPaint({group:'gold',n:'Золото · Премиум',short:'Золото',css:'#C9A227',
+    main:'#C9A227',second:'#F2D06B',dark:'#3A3026',light:'#FFF3CF',metal:.95,gloss:.85,wear:.3,wash:.45,z1:.14,ridge:.85,
+    k:['премиум']}),
+  'gold-antique':mkPaint({group:'gold',n:'Золото · Антик',short:'Антик',css:'#B08A3E',
+    main:'#B08A3E',second:'#D9C08A',dark:'#3A2E20',light:'#E8D8B0',metal:.85,gloss:.6,wear:.6,wash:.7,z1:.14,ridge:.8,
+    k:['антик']}),
+  /* --- Неон --- */
+  'neon-2026':mkPaint({group:'neon',n:'Неон · 2026',short:'Неон',css:'#FF4FD8',
+    main:'#3A2E6E',second:'#FF4FD8',dark:'#17121F',light:'#4FE3FF',metal:.5,gloss:.6,wear:.2,wash:.5,z1:.08,ridge:1,
+    k:['неон 2026']}),
+  'neon-acid':mkPaint({group:'neon',n:'Неон · Кислота',short:'Кислота',css:'#D8FF3E',
+    main:'#1A2410',second:'#D8FF3E',dark:'#0C1208',light:'#F2FFB0',metal:.4,gloss:.55,wear:.25,wash:.5,z1:.08,ridge:1,
+    k:['кислота']}),
+  /* --- Пастель --- */
+  'pastel-kids':mkPaint({group:'pastel',n:'Пастель · Детская',short:'Пастель',css:'#F2B8C6',
+    main:'#F2D5DC',second:'#9FD3C7',dark:'#C9B8A8',light:'#FFFFFF',metal:.05,gloss:.3,wear:.2,wash:.35,z1:.12,ridge:.55,
+    k:['детская']}),
+  'pastel-mint':mkPaint({group:'pastel',n:'Пастель · Мята',short:'Мята',css:'#A8E0C8',
+    main:'#BFE8D4',second:'#F2B8C6',dark:'#9FB8A8',light:'#FFFFFF',metal:.05,gloss:.35,wear:.2,wash:.35,z1:.12,ridge:.55,
+    k:['мята']}),
+  /* --- Базовые --- */
+  'plaster':mkPaint({group:'base',n:'Гипс · чистый',short:'Гипс',css:'#EDE8DF',
+    main:'#EAE5DB',second:'#D6C9B4',dark:'#B9A98A',light:'#FFFFFF',metal:.02,gloss:.15,wear:.25,wash:.35,z1:.10,ridge:.35}),
+  'stone':mkPaint({group:'base',n:'Камень',short:'Камень',css:'#B9B3A6',
+    main:'#B9B3A6',second:'#8F857A',dark:'#5A534A',light:'#DCD6CA',metal:.05,gloss:.15,wear:.45,wash:.6,z1:.12,ridge:.5}),
+  'bronze':mkPaint({group:'base',n:'Бронза',short:'Бронза',css:'#8C5A33',
+    main:'#8C5A33',second:'#D9B44A',dark:'#2E2118',light:'#E8C98C',metal:.85,gloss:.6,wear:.5,wash:.6,z1:.12,ridge:.7}),
+  'terracotta':mkPaint({group:'base',n:'Терракота',short:'Терракота',css:'#B56A4A',
+    main:'#B56A4A',second:'#D9A06A',dark:'#5A3222',light:'#E8C0A0',metal:.05,gloss:.2,wear:.5,wash:.55,z1:.12,ridge:.5}),
+  'graphite':mkPaint({group:'base',n:'Графит',short:'Графит',css:'#4C4D52',
+    main:'#4C4D52',second:'#B9BCC2',dark:'#1E1F24',light:'#DCDDE2',metal:.6,gloss:.5,wear:.4,wash:.6,z1:.12,ridge:.6}),
+  'ivory':mkPaint({group:'base',n:'Слоновая кость',short:'Кость',css:'#E8DFC8',
+    main:'#E8DFC8',second:'#C9A65A',dark:'#8A7A5A',light:'#FFFDF2',metal:.05,gloss:.3,wear:.3,wash:.4,z1:.12,ridge:.5})
 };
-const MK_PAINT_KEYS=['hero','dragon','skull','marble','space','fire','ice','forest','gold','neon','pastel'];
-function mktPaintDef(id){id=String(id||'');return id&&id!=='auto'?(MK_PAINTS[id]||null):null}
+const MK_PAINT_KEYS=Object.keys(MK_PAINTS);
+const MK_PAINT_ALIAS={hero:'iron-classic',dragon:'dragon-emerald',skull:'skull-bone',marble:'marble-antique',space:'space-cosmic',fire:'fire-flame',ice:'ice-winter',forest:'forest-moss',gold:'gold-premium',neon:'neon-2026',pastel:'pastel-kids'};
+const MK_PAINT_GROUPS={
+  hero:{n:'Железный герой',keys:['iron-classic','iron-urban','iron-mark42','iron-stealth','iron-silver','iron-battle'],
+    k:['железный человек','ironman','iron man','superhero','супергерой','спайдермен','spiderman','бэтмен','batman','робот','robot','киборг','cyborg','рыцарь','knight','воин','warrior','герой','hero','iron','бэт','маска','броня','armor','urban','street','hoodie','худи','стрит']},
+  dragon:{n:'Дракон',keys:['dragon-emerald','dragon-fire','dragon-ice','dragon-obsidian','dragon-bronze'],
+    k:['дракониха','дракон','dragon','ящер','lizard','змей','serpent','динозавр','dino','грифон','griffin','рептилия','reptile','виверна','wyvern','василиск']},
+  skull:{n:'Череп',keys:['skull-bone','skull-bronze','skull-marble','skull-dark'],
+    k:['череп','skull','скелет','skeleton','кость','bone','смерть','death','готика','gothic','мрак','демон','demon','дьявол','devil','готик']},
+  marble:{n:'Античность',keys:['marble-antique','marble-gold','marble-stone','marble-patina'],
+    k:['статуя','statue','ангел','angel','богиня','goddess','аполлон','apollo','античность','antique','классика','classic','афина','athena','микеланджело','венера','venus','давид']},
+  space:{n:'Космос',keys:['space-cosmic','space-neon','space-ice'],
+    k:['космический','космическая','космонавт','космос','space','звезда','звёздный','star','галактика','galaxy','астро','astro','небула','nebula','инопланет','alien','марс','mars','луна','moon','сатурн','планета','planet']},
+  fire:{n:'Огонь',keys:['fire-flame','fire-ember','fire-ash'],
+    k:['огонь','fire','пламя','flame','феникс','phoenix','инферно','inferno','вулкан','volcano','саламандра','саламандр','дракон огня','лавовый']},
+  ice:{n:'Лёд',keys:['ice-winter','ice-glacier'],
+    k:['снегурочка','снежный','снежная','снеговик','снег','snow','зима','зимний','winter','лёд','лед','ice','frost','мороз','ёлочный','елочный','ёлка','елка','дед мороз','santa','новый год','новогод','пингвин','penguin','белый медведь']},
+  forest:{n:'Лес',keys:['forest-moss','forest-autumn'],
+    k:['лесной','лес','forest','дерево','tree','мох','moss','друид','druid','эльф','elf','гном','gnome','гриб','mushroom','сова','owl','лиса','лис','fox','волк','wolf','медведь','bear','ёж','еж','hedgehog','заяц','кот','котёнок','котенок','cat','кролик','rabbit']},
+  gold:{n:'Золото',keys:['gold-premium','gold-antique'],
+    k:['золотой','золото','gold','король','king','царь','трон','throne','корона','crown','деньги','money','богатство','премиум','люкс','luxury','скипетр','кубок','скрудж']},
+  neon:{n:'Неон',keys:['neon-2026','neon-acid'],
+    k:['неоновый','неоновая','неон','neon','кибер','cyber','панк','punk','ретро','retro','аркада','arcade','игра','game','геймер','синтвейв','synth','матрица']},
+  pastel:{n:'Пастель',keys:['pastel-kids','pastel-mint'],
+    k:['милый','милашка','cute','детский','детям','kids','пастель','pastel','единорог','unicorn','фея','fairy','зайка','bunny','плюш','плюшевый','игрушка','toy','мышка','свинка','panda','панда','коала']},
+  base:{n:'Базовые',keys:['plaster','stone','bronze','terracotta','graphite','ivory'],k:[]}
+};
+function mktPaintDef(id){
+  id=String(id||'');
+  if(!id||id==='auto')return null;
+  if(MK_PAINTS[id])return MK_PAINTS[id];
+  const a=MK_PAINT_ALIAS[id];
+  return a?MK_PAINTS[a]||null:null;
+}
+function mktPaintGroupOf(id){
+  const p=mktPaintDef(id)||MK_PAINTS[id];
+  return p&&p.group&&MK_PAINT_GROUPS[p.group]?p.group:'base';
+}
 function mktPaintAuto(f){
   const raw=[f&&f.name,f&&f.collection,f&&f.desc].filter(Boolean).join(' ').toLowerCase().replace(/ё/g,'е');
   if(!raw)return null;
-  let best='',bestLen=0,via='';
-  for(const id of MK_PAINT_KEYS){
-    const p=MK_PAINTS[id];if(!p||!p.k)continue;
-    for(const kw0 of p.k){
-      const kw=String(kw0).toLowerCase().replace(/ё/g,'е');
-      if(kw&&raw.indexOf(kw)>=0&&kw.length>bestLen){best=id;bestLen=kw.length;via=kw0}
+  let group='',groupLen=0,via='';
+  for(const g in MK_PAINT_GROUPS){
+    if(g==='base')continue;
+    for(const kw of MK_PAINT_GROUPS[g].k){
+      const k=String(kw).toLowerCase().replace(/ё/g,'е');
+      if(k&&raw.indexOf(k)>=0&&k.length>groupLen){group=g;groupLen=k.length;via=kw}
     }
   }
-  return best?{id:best,via}:null;
+  if(!group)return null;
+  let key=MK_PAINT_GROUPS[group].keys[0],best=0;
+  for(const id of MK_PAINT_GROUPS[group].keys){
+    const p=MK_PAINTS[id];if(!p||!p.k)continue;
+    for(const kw of p.k){
+      const k=String(kw).toLowerCase().replace(/ё/g,'е');
+      if(k&&raw.indexOf(k)>=0&&k.length>best){key=id;best=k.length}
+    }
+  }
+  return {key,group,via:via||''};
+}
+function mktPaintMerged(def,f){
+  if(!def)return null;
+  const st=f&&f.paintStyle;
+  if(!st||typeof st!=='object')return def;
+  const o=Object.assign({},def);
+  for(const k of ['main','second','dark','light','glow'])if(st[k])o[k]=st[k];
+  for(const k of ['metal','gloss','wear','wash','eyeInt','reactInt'])if(typeof st[k]==='number')o[k]=Math.max(0,Math.min(1,st[k]));
+  if(st.zones&&typeof st.zones==='object')o.zones=Object.assign({},def.zones||{},st.zones);
+  if(st.zoneAdj&&typeof st.zoneAdj==='object')o.zoneAdj=Object.assign({},st.zoneAdj);
+  if(typeof st.flip==='boolean')o.flip=st.flip;
+  return o;
 }
 function mktFigPaint(f){
   if(!f)return null;
   const id=String(f.paint||'');
   if(!id)return null;
-  if(id==='auto'){const a=mktPaintAuto(f);return a?MK_PAINTS[a.id]:null}
-  return mktPaintDef(id);
+  if(id==='auto'){const a=mktPaintAuto(f);return a?mktPaintMerged(MK_PAINTS[a.key],f):null}
+  const def=mktPaintDef(id);
+  return def?mktPaintMerged(def,f):null;
 }
 function mktPaintLabel(f){
   if(!f)return '';
-  if(String(f.paint||'')==='auto'){const a=mktPaintAuto(f);return a?MK_PAINTS[a.id].n:'Авто · персонаж не распознан'}
+  if(String(f.paint||'')==='auto'){const a=mktPaintAuto(f);return a?MK_PAINTS[a.key].n:'Авто · персонаж не распознан'}
   const p=mktFigPaint(f);return p?p.n:'';
 }
 function mktFinishLabel(f){
   const p=(f&&f.src!=='photo')?mktFigPaint(f):null;
-  return p?('роспись «'+p.short+'»'):mktToneName(f&&f.tone?f.tone:'gips');
+  return p?('роспись «'+(p.short||p.n)+'»'):mktToneName(f&&f.tone?f.tone:'gips');
 }
 function mktRGB(hex){
   const k=String(hex||'');if(MK_RGB_CACHE[k])return MK_RGB_CACHE[k];
@@ -5797,7 +5982,12 @@ function mktFixFig(f){
   if(f.zoom==null)f.zoom=1;if(f.ox==null)f.ox=0;if(f.oy==null)f.oy=0;
   if(f.yaw==null)f.yaw=150;if(f.pitch==null)f.pitch=7;if(f.roll==null)f.roll=0;
   if(f.rot==null)f.rot=0;if(f.flip==null)f.flip=false;if(f.logo==null)f.logo=false;
-  if(f.paint==null)f.paint='';if(f.autofit==null)f.autofit=true;
+  if(f.paint==null)f.paint='';
+  if(f.paint&&f.paint!=='auto'){
+    if(MK_PAINT_ALIAS[f.paint])f.paint=MK_PAINT_ALIAS[f.paint];
+    else if(!MK_PAINTS[f.paint])f.paint='';
+  }
+  if(f.autofit==null)f.autofit=true;
   if(f.chrome==null)f.chrome=MK_FMTS[f.fmt].chrome!=='plain';
   if(['render','photo'].indexOf(f.src)<0)f.src=f.render?'render':(f.photos.length?'photo':'render');
 }
@@ -6099,28 +6289,160 @@ function mktRotMat(yaw,pitch,roll){
   const m=mktM3(mktM3(mktM3(Ry,Rx),Rz),B);
   return new Float32Array([m[0],m[3],m[6],m[1],m[4],m[7],m[2],m[5],m[8]]);
 }
+/* Геометрия для росписи: один раз считаем пропорции модели — где шлем, пояс, обувь,
+   где лицо и грудь, куда ставить свечение. Для существ — главная ось и нижняя полоса. */
+function mktMeshProfile(mesh){
+  if(!mesh)return null;
+  if(mesh.__prof)return mesh.__prof;
+  const P=mesh.pos,c=mesh.center,ss=mesh.size||1;
+  const mn=mesh.min||[c[0]-ss/2,c[1]-ss/2,c[2]-ss/2],mx=mesh.max||[c[0]+ss/2,c[1]+ss/2,c[2]+ss/2];
+  const ext=[mx[0]-mn[0],mx[1]-mn[1],mx[2]-mn[2]];
+  let axis=2;
+  if(ext[2]<Math.max(ext[0],ext[1])*.55)axis=ext[1]>=ext[0]?1:0;
+  const a0=(mn[axis]-c[axis])/ss,a1=(mx[axis]-c[axis])/ss;
+  const prof={axis,a0,a1,up:axis,human:null};
+  if(axis===2){
+    const bins=48,wArr=new Float32Array(bins),ySum=new Float64Array(bins),cnt=new Float32Array(bins);
+    const n=mesh.count*3;
+    for(let i=0;i<n;i+=3){
+      const x=(P[i]-c[0])/ss,y=(P[i+1]-c[1])/ss,z=(P[i+2]-c[2])/ss;
+      let b=Math.floor((z-a0)/Math.max(1e-6,a1-a0)*bins);if(b<0)b=0;else if(b>=bins)b=bins-1;
+      const ax=Math.abs(x);if(ax>wArr[b])wArr[b]=ax;
+      ySum[b]+=y;cnt[b]++;
+    }
+    let maxW=0;for(let b=0;b<bins;b++)if(wArr[b]>maxW)maxW=wArr[b];
+    if(maxW>0){
+      let topW=Math.max(wArr[bins-1],wArr[bins-2]);
+      if(topW<=0)topW=maxW*.3;
+      let headZ=.84;
+      for(let b=bins-1;b>=Math.floor(bins*.55);b--){
+        if(wArr[b]>Math.max(topW*1.6,maxW*.40)){headZ=clamp((b+1)/bins,.62,.95);break}
+      }
+      let hipZ=.42;
+      for(let b=Math.floor(headZ*bins)-1;b>=Math.floor(bins*.12);b--){
+        if(wArr[b]<maxW*.70){hipZ=clamp((b+1)/bins,.30,.55);break}
+      }
+      if(hipZ>headZ*.9)hipZ=headZ*.55;
+      const shoeZ=.075,chestZ=hipZ+(headZ-hipZ)*.52,armX=maxW*.55;
+      // направление лица: носки стоп смотрят вперёд
+      let botSum=0,botCnt=0;
+      for(let b=0;b<Math.max(2,Math.round(bins*.05));b++){botSum+=ySum[b];botCnt+=cnt[b]}
+      const botMean=botCnt?botSum/botCnt:0;
+      let front=botMean>.012?1:(botMean<-.012?-1:-1);
+      // bbox головы и груди для свечения
+      let hMinY=1e9,hMaxY=-1e9,hMaxX=0,cMinY=1e9,cMaxY=-1e9;
+      for(let i=0;i<n;i+=3){
+        const x=(P[i]-c[0])/ss,y=(P[i+1]-c[1])/ss,z=(P[i+2]-c[2])/ss;
+        const hh=(z-a0)/Math.max(1e-6,a1-a0);
+        const ax=Math.abs(x);
+        if(hh>headZ){
+          if(y<hMinY)hMinY=y;if(y>hMaxY)hMaxY=y;if(ax>hMaxX)hMaxX=ax;
+        }else if(hh>hipZ&&hh<headZ){
+          if(y<cMinY)cMinY=y;if(y>cMaxY)cMaxY=y;
+        }
+      }
+      if(hMinY>hMaxY){hMinY=-.05;hMaxY=.05}
+      if(cMinY>cMaxY){cMinY=-.05;cMaxY=.05}
+      const eyeZ=headZ+.56*(1-headZ);
+      const eyeY=(front<0?hMinY:hMaxY)*.84;
+      const eyeX=Math.max(.010,hMaxX*.24);
+      const eyeR=Math.max(.005,hMaxX*.105);
+      const reactY=(front<0?cMinY:cMaxY)*.88;
+      const zc=hh=>a0+hh*(a1-a0);
+      const eyeZv=zc(eyeZ),reactZv=zc(chestZ);
+      prof.human={headZ,hipZ,shoeZ,chestZ,armX,front,eye1:[-eyeX,eyeY,eyeZv],eye2:[eyeX,eyeY,eyeZv],
+        reactor:[0,reactY,reactZv],eyeR,reactR:Math.max(.010,maxW*.09),maxW};
+    }
+  }
+  mesh.__prof=prof;return prof;
+}
 function mktGLInit(gl){
-  const vs=['attribute vec3 aP;','attribute vec3 aN;','uniform mat3 uR;','uniform float uFit;','uniform vec3 uC;','uniform float uS;','varying vec3 vN;','varying vec3 vP;',
-    'void main(){','vec3 p=(aP-uC)/uS;','vec3 q=uR*p;','vN=uR*aN;','vP=p;','gl_Position=vec4(q.xy*uFit*2.0,q.z*2.0,1.0);','}'].join('\n');
-  const fs=['precision mediump float;','varying vec3 vN;','varying vec3 vP;','uniform vec3 uBase;','uniform float uSpec;',
-    'uniform float uPaint;','uniform vec3 uP1;','uniform vec3 uP2;','uniform vec3 uP3;','uniform vec3 uPZ;','uniform float uPR;','uniform float uPA;',
-    'void main(){','vec3 n=normalize(vN);','if(!gl_FrontFacing)n=-n;',
-    'vec3 L1=normalize(vec3(-0.42,0.72,0.55));','vec3 L2=normalize(vec3(0.65,0.08,0.45));','vec3 V=vec3(0.0,0.0,1.0);',
-    'float d1=max(dot(n,L1),0.0);','float d2=max(dot(n,L2),0.0);','float fres=pow(1.0-max(dot(n,V),0.0),2.4);',
-    'vec3 H=normalize(L1+V);','float sp=pow(max(dot(n,H),0.0),46.0)*uSpec;',
-    'vec3 base=uBase;',
-    'if(uPaint>0.5){',
-    '  float ph=(uPA<0.5)?vP.x:((uPA<1.5)?vP.y:vP.z);',
-    '  float h=clamp((ph-uPZ.y)/max(0.0001,uPZ.z-uPZ.y),0.0,1.0);',
-    '  float down=1.0-smoothstep(uPZ.x-0.02,uPZ.x+0.02,h);',
-    '  vec3 col=mix(uP2,uP1,down);',
-    '  float ridge=smoothstep(0.42,0.90,n.y)*smoothstep(0.16,0.48,h);',
-    '  col=mix(col,uP3,ridge*uPR);',
-    '  float brush=sin(vP.x*33.0+vP.z*19.0)*sin(vP.y*23.0-vP.z*13.0);',
-    '  col*=1.0+0.05*brush;',
-    '  base=col;',
-    '}',
-    'vec3 col=base*(0.26+0.62*d1+0.30*d2)+vec3(0.55)*sp+vec3(0.34)*fres*0.8;','gl_FragColor=vec4(col,1.0);','}'].join('\n');
+  const vs=['attribute vec3 aP;','attribute vec3 aN;','uniform mat3 uR;','uniform float uFit;','uniform vec3 uC;','uniform float uS;',
+    'varying vec3 vN;','varying vec3 vM;','varying vec3 vP;',
+    'void main(){','vec3 p=(aP-uC)/uS;','vec3 q=uR*p;','vN=uR*aN;','vM=aN;','vP=p;','gl_Position=vec4(q.xy*uFit*2.0,q.z*2.0,1.0);','}'].join('\n');
+  const fs=['precision mediump float;','varying vec3 vN;','varying vec3 vM;','varying vec3 vP;',
+    'uniform vec3 uBase;','uniform float uSpec;',
+    'uniform float uPaint;','uniform float uStyle;','uniform float uFront;',
+    'uniform vec3 uMain;','uniform vec3 uSecond;','uniform vec3 uDark;','uniform vec3 uLight;','uniform vec3 uGlowC;',
+    'uniform vec4 uMat;','uniform vec4 uZ;','uniform vec2 uRng;','uniform float uArmX;',
+    'uniform vec4 uGA;','uniform vec4 uGB;','uniform vec3 uEye1;','uniform vec3 uEye2;','uniform vec3 uReactor;','uniform vec4 uGlowCfg;','uniform vec4 uCZ;',
+    'void main(){',
+    '  vec3 nS=normalize(vN); if(!gl_FrontFacing)nS=-nS;',
+    '  vec3 nL=normalize(vM);',
+    '  vec3 L1=normalize(vec3(-0.45,0.72,0.55));',
+    '  vec3 L2=normalize(vec3(0.62,0.10,0.50));',
+    '  vec3 L3=normalize(vec3(0.10,-0.80,0.35));',
+    '  vec3 V=vec3(0.0,0.0,1.0);',
+    '  float d1=max(dot(nS,L1),0.0);',
+    '  float d2=max(dot(nS,L2),0.0);',
+    '  float d3=max(dot(nS,L3),0.0);',
+    '  float fres=pow(1.0-max(dot(nS,V),0.0),2.2);',
+    '  vec3 H1=normalize(L1+V);',
+    '  float sp=pow(max(dot(nS,H1),0.0),46.0)*(0.10+uMat.y*1.30);',
+    '  vec3 col=uBase;',
+    '  float seam=0.0, glowAcc=0.0, shiny=0.0;',
+    '  if(uPaint>0.5){',
+    '    if(uStyle>0.5){',
+    '      float h=clamp((vP.z-uRng.x)/max(0.0001,uRng.y-uRng.x),0.0,1.0);',
+    '      float front=clamp(nL.y*uFront,0.0,1.0);',
+    '      float headT=(h-uZ.x)/max(0.001,1.0-uZ.x);',
+    '      float head=smoothstep(uZ.x-0.015,uZ.x+0.015,h);',
+    '      float shoe=1.0-smoothstep(uZ.z-0.010,uZ.z+0.010,h);',
+    '      float belowHip=1.0-smoothstep(uZ.y-0.020,uZ.y+0.020,h);',
+    '      float pants=belowHip*(1.0-shoe);',
+    '      float body=1.0-head;',
+    '      float yoke=body*smoothstep(uZ.x-0.16,uZ.x-0.06,h)*(1.0-smoothstep(uZ.x-0.015,uZ.x+0.010,h));',
+    '      float arm=smoothstep(uArmX-0.015,uArmX+0.015,abs(vP.x))*body;',
+    '      float hood=head*(1.0-smoothstep(0.12,0.50,front))*(1.0-smoothstep(0.35,0.70,headT));',
+    '      float face=head*smoothstep(0.12,0.55,front)*(1.0-smoothstep(0.68,0.95,headT));',
+    '      float chestBand=smoothstep(0.075,0.035,abs(h-uZ.w));',
+    '      float tee=body*smoothstep(0.15,0.55,front)*chestBand*smoothstep(uArmX*0.40,uArmX*0.16,abs(vP.x));',
+    '      float strap=tee*smoothstep(0.018,0.004,abs(abs(vP.x)-uArmX*0.30));',
+    '      float sole=shoe*(1.0-smoothstep(uZ.z*0.42-0.004,uZ.z*0.42+0.004,h));',
+    '      vec3 colh=uMain;',
+    '      colh=mix(colh,uDark,clamp(pants*uGB.x,0.0,1.0));',
+    '      colh=mix(colh,uSecond,clamp(face*uGA.x,0.0,1.0));',
+    '      colh=mix(colh,uSecond,clamp(hood*uGA.y+yoke*uGA.z+arm*uGA.w,0.0,1.0));',
+    '      colh=mix(colh,uLight,clamp(tee*uGB.y,0.0,1.0));',
+    '      colh=mix(colh,uDark,clamp(strap*uGB.w,0.0,1.0));',
+    '      colh=mix(colh,uLight,clamp(sole*uGB.z,0.0,1.0));',
+    '      col=colh;',
+    '      shiny=clamp(face*uGA.x+hood*uGA.y+yoke*uGA.z+arm*uGA.w,0.0,1.0);',
+    '      seam=smoothstep(0.012,0.0,abs(h-uZ.x))+smoothstep(0.012,0.0,abs(h-uZ.y))*0.8;',
+    '      float frontMask=smoothstep(0.15,0.50,front);',
+    '      float er=uGlowCfg.z;',
+    '      float ed1=length(vec2(vP.x-uEye1.x,vP.z-uEye1.z));',
+    '      float ed2=length(vec2(vP.x-uEye2.x,vP.z-uEye2.z));',
+    '      glowAcc+=(exp(-ed1*ed1/max(0.000001,er*er))+exp(-ed2*ed2/max(0.000001,er*er)))*uGlowCfg.x*frontMask*head;',
+    '      float rd=length(vec2(vP.x-uReactor.x,vP.z-uReactor.z));',
+    '      glowAcc+=exp(-rd*rd/max(0.000001,uGlowCfg.w*uGlowCfg.w))*uGlowCfg.y*frontMask*smoothstep(0.05,0.01,abs(h-uZ.w));',
+    '    }else{',
+    '      float ax=(uCZ.z<0.5)?vP.x:((uCZ.z<1.5)?vP.y:vP.z);',
+    '      float h=clamp((ax-uRng.x)/max(0.0001,uRng.y-uRng.x),0.0,1.0);',
+    '      vec3 colc=uMain;',
+    '      colc=mix(colc,uDark,0.55*(1.0-smoothstep(0.05,0.16,h)));',
+    '      colc=mix(colc,uSecond,smoothstep(0.55,0.95,h)*0.35);',
+    '      float ridge=smoothstep(0.45,0.85,nL.z)*smoothstep(0.10,0.40,h);',
+    '      colc=mix(colc,uSecond,ridge*uCZ.y*0.90);',
+    '      col=colc;',
+    '      shiny=uCZ.y*0.55;',
+    '    }',
+    '  }',
+    '  float metal=uMat.x*(0.30+0.70*shiny);',
+    '  vec3 env=mix(vec3(0.16,0.18,0.22),vec3(0.82,0.86,0.94),smoothstep(-0.6,0.9,nS.y));',
+    '  vec3 lit=col*(0.36+0.62*d1+0.24*d2+0.10*d3);',
+    '  lit+=env*col*metal*(0.30+0.55*fres);',
+    '  lit+=vec3(1.0)*sp*(0.20+uMat.y*0.70)*(0.30+0.70*shiny);',
+    '  lit+=mix(col,vec3(1.0),0.5)*fres*(0.08+metal*0.20+shiny*0.12);',
+    '  float washMask=1.0-smoothstep(-0.85,0.15,nS.y);',
+    '  lit*=1.0-uMat.w*0.30*washMask;',
+    '  float wearNoise=0.5+0.5*sin(vP.x*91.0+vP.z*57.0)*sin(vP.y*73.0-vP.x*43.0);',
+    '  float edge=smoothstep(0.30,0.95,nL.z)*wearNoise;',
+    '  lit=mix(lit,mix(uSecond,uLight,0.45),uMat.z*edge*0.30);',
+    '  lit*=1.0-0.16*seam;',
+    '  lit+=uGlowC*glowAcc*1.90;',
+    '  gl_FragColor=vec4(lit,1.0);',
+    '}'].join('\n');
   const sh=(t,src)=>{const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s)||'shader');return s};
   const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,vs));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);
   if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p)||'link');
@@ -6134,10 +6456,11 @@ function mktGL(canvas,mesh,opt){
     canvas.__gl=gl;
   }
   if(!gl)return false;
+  if(gl.isContextLost&&gl.isContextLost())return false;
   try{
     if(!canvas.__prog){
       canvas.__prog=mktGLInit(gl);canvas.__bufP=gl.createBuffer();canvas.__bufN=gl.createBuffer();
-      canvas.__loc={p:gl.getAttribLocation(canvas.__prog,'aP'),n:gl.getAttribLocation(canvas.__prog,'aN'),R:gl.getUniformLocation(canvas.__prog,'uR'),fit:gl.getUniformLocation(canvas.__prog,'uFit'),C:gl.getUniformLocation(canvas.__prog,'uC'),S:gl.getUniformLocation(canvas.__prog,'uS'),base:gl.getUniformLocation(canvas.__prog,'uBase'),spec:gl.getUniformLocation(canvas.__prog,'uSpec'),paint:gl.getUniformLocation(canvas.__prog,'uPaint'),p1:gl.getUniformLocation(canvas.__prog,'uP1'),p2:gl.getUniformLocation(canvas.__prog,'uP2'),p3:gl.getUniformLocation(canvas.__prog,'uP3'),pz:gl.getUniformLocation(canvas.__prog,'uPZ'),pr:gl.getUniformLocation(canvas.__prog,'uPR'),pa:gl.getUniformLocation(canvas.__prog,'uPA')};
+      canvas.__loc={p:gl.getAttribLocation(canvas.__prog,'aP'),n:gl.getAttribLocation(canvas.__prog,'aN'),R:gl.getUniformLocation(canvas.__prog,'uR'),fit:gl.getUniformLocation(canvas.__prog,'uFit'),C:gl.getUniformLocation(canvas.__prog,'uC'),S:gl.getUniformLocation(canvas.__prog,'uS'),base:gl.getUniformLocation(canvas.__prog,'uBase'),spec:gl.getUniformLocation(canvas.__prog,'uSpec'),paint:gl.getUniformLocation(canvas.__prog,'uPaint'),style:gl.getUniformLocation(canvas.__prog,'uStyle'),front:gl.getUniformLocation(canvas.__prog,'uFront'),main:gl.getUniformLocation(canvas.__prog,'uMain'),second:gl.getUniformLocation(canvas.__prog,'uSecond'),dark:gl.getUniformLocation(canvas.__prog,'uDark'),light:gl.getUniformLocation(canvas.__prog,'uLight'),glowc:gl.getUniformLocation(canvas.__prog,'uGlowC'),mat:gl.getUniformLocation(canvas.__prog,'uMat'),zz:gl.getUniformLocation(canvas.__prog,'uZ'),rng:gl.getUniformLocation(canvas.__prog,'uRng'),armx:gl.getUniformLocation(canvas.__prog,'uArmX'),ga:gl.getUniformLocation(canvas.__prog,'uGA'),gb:gl.getUniformLocation(canvas.__prog,'uGB'),eye1:gl.getUniformLocation(canvas.__prog,'uEye1'),eye2:gl.getUniformLocation(canvas.__prog,'uEye2'),react:gl.getUniformLocation(canvas.__prog,'uReactor'),glowcfg:gl.getUniformLocation(canvas.__prog,'uGlowCfg'),cz:gl.getUniformLocation(canvas.__prog,'uCZ')};
     }
     const L=canvas.__loc;
     gl.viewport(0,0,canvas.width,canvas.height);
@@ -6158,19 +6481,43 @@ function mktGL(canvas,mesh,opt){
     gl.uniform3f(L.base,tone.c[0],tone.c[1],tone.c[2]);gl.uniform1f(L.spec,tone.spec);
     const pl=(opt.paint&&typeof opt.paint==='object')?opt.paint:mktPaintDef(opt.paint);
     if(pl){
-      const c1=mktRGB(pl.base),c2=mktRGB(pl.body),c3=mktRGB(pl.accent);
-      const mn=mesh.min||[mesh.center[0]-mesh.size/2,mesh.center[1]-mesh.size/2,mesh.center[2]-mesh.size/2];
-      const mx=mesh.max||[mesh.center[0]+mesh.size/2,mesh.center[1]+mesh.size/2,mesh.center[2]+mesh.size/2];
-      const ext=[mx[0]-mn[0],mx[1]-mn[1],mx[2]-mn[2]];
-      let axis=2;
-      if(ext[2]<Math.max(ext[0],ext[1])*.45)axis=ext[1]>=ext[0]?1:0;
+      const prof=mktMeshProfile(mesh);
+      const human=pl.style==='humanoid'&&prof&&prof.human&&prof.axis===2;
+      const st=human?prof.human:null;
+      const C=(h)=>mktRGB(h||'#888888');
+      const main=C(pl.main),second=C(pl.second),dark=C(pl.dark),light=C(pl.light),glow=C(pl.glow);
+      const zones=pl.zones||{};
+      let headZ=st?st.headZ:.84,hipZ=st?st.hipZ:.42,shoeZ=st?st.shoeZ:.075,chestZ=st?st.chestZ:.63;
+      const adj=pl.zoneAdj||{};
+      if(st){headZ=clamp(headZ+(+adj.head||0),.55,.97);hipZ=clamp(hipZ+(+adj.hip||0),.18,.60);shoeZ=clamp(shoeZ+(+adj.shoe||0),.02,.20);chestZ=hipZ+(headZ-hipZ)*.52}
+      const front=(st?st.front:-1)*((typeof pl.flip==='boolean'&&pl.flip)?-1:1);
+      const ga=[zones.face||0,zones.hood||0,zones.yoke||0,zones.arms||0];
+      const gb=[zones.pants||0,zones.tee||0,zones.sole||0,zones.straps||0];
       gl.uniform1f(L.paint,1);
-      gl.uniform3f(L.p1,c1[0],c1[1],c1[2]);gl.uniform3f(L.p2,c2[0],c2[1],c2[2]);gl.uniform3f(L.p3,c3[0],c3[1],c3[2]);
-      gl.uniform1f(L.pa,axis);
-      gl.uniform3f(L.pz,pl.z1==null?.12:pl.z1,(mn[axis]-mesh.center[axis])/mesh.size,(mx[axis]-mesh.center[axis])/mesh.size);
-      gl.uniform1f(L.pr,pl.ridge==null?1:pl.ridge);
-      gl.uniform1f(L.spec,pl.spec==null?tone.spec:pl.spec);
-    }else gl.uniform1f(L.paint,0);
+      gl.uniform1f(L.style,human?1:0);
+      gl.uniform1f(L.front,front);
+      gl.uniform3f(L.main,main[0],main[1],main[2]);gl.uniform3f(L.second,second[0],second[1],second[2]);
+      gl.uniform3f(L.dark,dark[0],dark[1],dark[2]);gl.uniform3f(L.light,light[0],light[1],light[2]);
+      gl.uniform3f(L.glowc,glow[0],glow[1],glow[2]);
+      gl.uniform4f(L.mat,pl.metal==null?.3:pl.metal,pl.gloss==null?.35:pl.gloss,pl.wear==null?.2:pl.wear,pl.wash==null?.45:pl.wash);
+      gl.uniform4f(L.zz,headZ,hipZ,shoeZ,chestZ);
+      gl.uniform4f(L.ga,ga[0],ga[1],ga[2],ga[3]);
+      gl.uniform4f(L.gb,gb[0],gb[1],gb[2],gb[3]);
+      gl.uniform1f(L.armx,st?st.armX:.12);
+      if(human){
+        const e1=st.eye1,e2=st.eye2,rf=st.reactor;
+        gl.uniform3f(L.eye1,e1[0],e1[1],e1[2]);gl.uniform3f(L.eye2,e2[0],e2[1],e2[2]);gl.uniform3f(L.react,rf[0],rf[1],rf[2]);
+        gl.uniform4f(L.glowcfg,(pl.eyeInt==null?0:pl.eyeInt),(pl.reactInt==null?0:pl.reactInt),st.eyeR,st.reactR);
+        gl.uniform2f(L.rng,prof.a0,prof.a1);
+        gl.uniform4f(L.cz,pl.z1==null?.12:pl.z1,pl.ridge==null?.8:pl.ridge,prof.axis,0);
+      }else{
+        gl.uniform3f(L.eye1,0,0,0);gl.uniform3f(L.eye2,0,0,0);gl.uniform3f(L.react,0,0,0);
+        gl.uniform4f(L.glowcfg,0,0,0,0);
+        gl.uniform2f(L.rng,prof.a0,prof.a1);
+        gl.uniform4f(L.cz,pl.z1==null?.12:pl.z1,pl.ridge==null?.8:pl.ridge,prof.axis,0);
+      }
+      gl.uniform1f(L.spec,pl.gloss==null?tone.spec:pl.gloss);
+    }else{gl.uniform1f(L.paint,0);gl.uniform4f(L.mat,0,tone.spec||.4,0,0);gl.uniform4f(L.glowcfg,0,0,0,0)}
     gl.drawArrays(gl.TRIANGLES,0,mesh.count*3);
     return true;
   }catch(e){return false}
@@ -6249,7 +6596,7 @@ async function mkt3dEnsure(f){
     if(MKT3.fig!==f.id)return;
     MKT3.mesh=mesh;MKT3.msg='';mktPoseLoad(f);mkt3dDraw();
     if(hint)hint.textContent=mesh.total>mesh.count?'Упрощено для просмотра — крутите пальцем':'Крутите пальцем';
-    mkt3dLive(f);mktPreview();mktSyncPoseUI(f);
+    mkt3dLive(f);mktPreview();mktSyncPoseUI(f);mktPaints();
   }catch(e){MKT3.msg='bad';mkt3dDraw();if(hint)hint.textContent='Не удалось прочитать STL'}
 }
 async function mktShot(auto,keepSrc){
@@ -8085,20 +8432,102 @@ function mktTones(){
   if(MKT.kind!=='fig'||!f){host.innerHTML='';return}
   host.innerHTML=Object.keys(MK_TONES).map(k=>`<button type="button" data-tone="${k}"${(f.tone||'silver')===k?' class="on"':''}><i style="background:${MK_TONES[k].css}"></i>${MK_TONES[k].n}</button>`).join('');
 }
+const MKT_PAINT={fig:'',group:'',open:false};
+function mktPaintGroupFor(f){
+  const cur=String(f&&f.paint||'');
+  if(cur==='auto'){const a=mktPaintAuto(f);if(a)return a.group}
+  else if(cur){const g=mktPaintGroupOf(cur);if(g&&g!=='base')return g}
+  const a=mktPaintAuto(f);return a?a.group:'base';
+}
+function mktPaintMeta(f){
+  const cur=String(f&&f.paint||'');
+  if(cur==='auto'){const a=mktPaintAuto(f);return a?'· авто: '+MK_PAINTS[a.key].n+(f.paintStyle?' · своя настройка':''):'· персонаж не распознан'}
+  const p=mktFigPaint(f);
+  if(!p)return '· чистый гипс';
+  return '· '+p.n+(f.paintStyle?' · своя настройка':'');
+}
+let MKT_PREVC=null;
+function mktPaintPreview(cv,f,style,mesh){
+  const ctx=cv.getContext('2d');if(!ctx)return;
+  ctx.clearRect(0,0,cv.width,cv.height);
+  if(mesh){
+    for(let attempt=0;attempt<2;attempt++){
+      if(!MKT_PREVC||(MKT_PREVC.__gl&&MKT_PREVC.__gl.isContextLost())){
+        MKT_PREVC=document.createElement('canvas');MKT_PREVC.width=220;MKT_PREVC.height=276;
+      }
+      try{
+        if(mktGL(MKT_PREVC,mesh,{yaw:(+f.yaw||150)*MKT_DEG,pitch:(+f.pitch||7)*MKT_DEG,roll:0,fit:.92,tone:f.tone,paint:style})){
+          const gl=MKT_PREVC.__gl;
+          if(!gl||!gl.isContextLost()){ctx.drawImage(MKT_PREVC,0,0,cv.width,cv.height);return}
+        }
+      }catch(e){}
+    }
+  }
+  const g=ctx.createLinearGradient(0,0,cv.width,cv.height*.6);
+  g.addColorStop(0,style.main||'#888');g.addColorStop(.62,style.second||'#C9A45B');g.addColorStop(1,style.dark||'#222');
+  ctx.fillStyle=g;ctx.fillRect(0,0,cv.width,cv.height);
+}
+function mktPaintEditorHTML(f,style){
+  const st=f.paintStyle||{};
+  const human=style&&style.style==='humanoid';
+  const val=k=>style&&style[k]?style[k]:'#888888';
+  const pct=v=>Math.round(Math.max(0,Math.min(1,+v||0))*100);
+  const cols=[['main','Основной'],['second','Второй'],['dark','Тёмный'],['light','Светлый'],['glow','Свечение']];
+  const sld=[['metal','Металл'],['gloss','Блеск'],['wear','Потёртости'],['wash','Тени швов']];
+  if(human)sld.push(['eyeInt','Глаза'],['reactInt','Реактор']);
+  const adj=st.zoneAdj||{};
+  const zones=[['head','Шлем'],['hip','Пояс'],['shoe','Обувь']];
+  let html='<div class="mkt-paint-cols">'+cols.map(([k,n])=>'<label><span>'+n+'</span><input type="color" data-pc="'+k+'" value="'+esc(val(k))+'"></label>').join('')+'</div>';
+  html+='<div class="mkt-paint-sliders">'+sld.map(([k,n])=>'<label class="f"><span>'+n+' <b>'+pct(style&&style[k])+'%</b></span><input type="range" data-ps="'+k+'" min="0" max="100" value="'+pct(style&&style[k])+'"></label>').join('')+'</div>';
+  if(human)html+='<div class="lbl" style="margin-top:8px">Границы зон <span class="meta">· если краска легла не туда</span></div><div class="mkt-paint-sliders">'+zones.map(([k,n])=>{const v=Math.round((+adj[k]||0)*100);return '<label class="f"><span>'+n+' <b>'+(v>0?'+':'')+v+'%</b></span><input type="range" data-pz="'+k+'" min="-15" max="15" value="'+v+'"></label>'}).join('')+'</div>';
+  html+='<div class="btns" style="margin-top:8px"><button class="btn sm" type="button" id="mk-paint-flip">'+(human?'Развернуть лицо/грудь':'Развернуть узор')+'</button><button class="btn sm ghost" type="button" id="mk-paint-reset">Сбросить настройку</button></div>';
+  return html;
+}
 function mktPaints(){
-  const f=mktCur(),host=$('#mk-paints');if(!host)return;
-  const meta=$('#mk-paint-auto'),hint=$('#mk-paint-hint');
-  if(MKT.kind!=='fig'||!f){host.innerHTML='';if(meta)meta.textContent='';if(hint)hint.textContent='';return}
+  const f=mktCur();
+  const host=$('#mk-paint-vars');if(!host)return;
+  const meta=$('#mk-paint-auto'),hint=$('#mk-paint-hint'),ed=$('#mk-paint-editor');
+  if(MKT.kind!=='fig'||!f){host.innerHTML='';if(meta)meta.textContent='';if(hint)hint.textContent='';if(ed)ed.hidden=true;return}
+  if(MKT_PAINT.fig!==f.id){MKT_PAINT.fig=f.id;MKT_PAINT.group=mktPaintGroupFor(f);MKT_PAINT.open=false}
+  const group=MK_PAINT_GROUPS[MKT_PAINT.group]?MKT_PAINT.group:mktPaintGroupFor(f);
+  MKT_PAINT.group=group;
+  const gdef=MK_PAINT_GROUPS[group]||MK_PAINT_GROUPS.base;
   const cur=String(f.paint||'');
-  const auto=cur==='auto'?mktPaintAuto(f):null;
-  const autoP=auto?MK_PAINTS[auto.id]:null;
-  const btn=(k,label,cols)=>'<button type="button" data-paint="'+esc(k)+'"'+(k===cur?' class="on"':'')+' title="'+esc(label)+'"><i>'+cols.map(c=>'<b style="background:'+c+'"></b>').join('')+'</i>'+esc(label)+'</button>';
-  let html=btn('auto','✨ Авто',autoP?[autoP.base,autoP.body,autoP.accent]:['#EDE8DF','#D6C9B4','#B9A98A']);
-  html+=btn('','Без раскраски',['#EDE8DF','#EDE8DF','#EDE8DF']);
-  for(const k of MK_PAINT_KEYS){const pl=MK_PAINTS[k];html+=btn(k,pl.short,[pl.base,pl.body,pl.accent])}
-  host.innerHTML=html;
-  if(meta)meta.textContent=cur==='auto'?(auto?'· подобрано: '+MK_PAINTS[auto.id].n+(auto.via?' · слово «'+auto.via+'»':''):'· персонаж не распознан'):(mktFigPaint(f)?'· выбрано вручную':'· чистый гипс');
-  if(hint)hint.textContent=cur==='auto'?(auto?'Палитра подобрана по названию — перекрасить можно одним касанием':'Авто раскрасит, когда в названии есть персонаж — или выберите палитру'):(mktFigPaint(f)?'Роспись перекрывает цвет покрытия · «Без раскраски» вернёт чистый гипс':'Можно перекрасить модель под другой характер в один клик');
+  const gs=$('#mk-paint-group');
+  if(gs){
+    if(!gs.dataset.done){gs.innerHTML=Object.keys(MK_PAINT_GROUPS).map(k=>'<option value="'+k+'">'+esc(MK_PAINT_GROUPS[k].n)+'</option>').join('');gs.dataset.done='1'}
+    if(document.activeElement!==gs)gs.value=group;
+  }
+  const mesh=(MKT3.mesh&&MKT3.fig===f.id)?MKT3.mesh:null;
+  host.innerHTML=gdef.keys.map(k=>{
+    const pl=MK_PAINTS[k];
+    return '<button type="button" class="mkt-pv'+(cur===k?' on':'')+'" data-paint="'+esc(k)+'" title="'+esc(pl.n)+'"><canvas width="110" height="138"></canvas><b>'+esc(pl.short||pl.n)+'</b></button>';
+  }).join('');
+  const cvs=[...host.querySelectorAll('canvas')];
+  cvs.forEach((cv,i)=>mktPaintPreview(cv,f,MK_PAINTS[gdef.keys[i]],mesh));
+  if(ed){
+    ed.hidden=!MKT_PAINT.open;
+    if(MKT_PAINT.open)ed.innerHTML=mktPaintEditorHTML(f,mktFigPaint(f)||MK_PAINTS[gdef.keys[0]]);
+  }
+  const cb=$('#mk-paint-custom');if(cb)cb.setAttribute('aria-expanded',MKT_PAINT.open?'true':'false');
+  if(meta)meta.textContent=mktPaintMeta(f);
+  if(hint)hint.textContent=cur?('Выберите вариант или настройте цвета — пост и снимок 3D обновятся сразу'):'Авто ставит роспись по персонажу из названия, вручную можно выбрать схему и цвета';
+}
+function mktPaintLive(f){
+  if(!f)return;
+  mktTouch();mktPreview();mktTextsSoon();mktTilesSoon();
+  const meta=$('#mk-paint-auto');if(meta)meta.textContent=mktPaintMeta(f);
+  if(MKT3.mesh&&MKT3.fig===f.id){mkt3dDraw();mkt3dLive(f);mkt3dLiveSoon()}
+}
+function mktPaintRandom(f){
+  const pick=a=>a[Math.floor(Math.random()*a.length)];
+  const mains=['#8E1B1B','#1F4D6E','#2F6B4F','#5B3E96','#B06A3A','#24262E','#C9A227','#7C3A5A','#3A5A8C','#A01C1C','#E8E5DC','#17181C'];
+  const seconds=['#C9A45B','#D4AF37','#C9CED6','#E8F6FF','#F2B233','#9FD3C7','#E8C98C','#B9B2A4','#C9A65A'];
+  const lights=['#EDEAE2','#F2F4F6','#DCD6CA','#FFF3CF'];
+  const glows=['#8FE9FF','#FFD9A0','#B9F6FF','#FF8FE0'];
+  f.paintStyle={main:pick(mains),second:pick(seconds),dark:pick(['#1B1B20','#232120','#17181B','#2E2118']),light:pick(lights),glow:pick(glows),
+    metal:Math.round(30+Math.random()*65)/100,gloss:Math.round(20+Math.random()*65)/100,wear:Math.round(Math.random()*60)/100,wash:Math.round(30+Math.random()*40)/100};
+  persist();mktPaints();mktPaintLive(f);toast('Новый вариант росписи');
 }
 function mktStlUI(){
   const f=mktCur();
@@ -8586,7 +9015,12 @@ function mktLibFillSelects(){
   if(fs&&fs.options.length<2){for(const k of MK_FMT_ORDER){const o=document.createElement('option');o.value=k;o.textContent=MK_FMTS[k].n;fs.appendChild(o)}}
   const ps=$('#mk-lib-paint');
   if(ps&&ps.options.length<2){
-    const opts=[['auto','✨ Авто по названию'],['none','Без раскраски']].concat(MK_PAINT_KEYS.map(k=>[k,MK_PAINTS[k].n]));
+    const opts=[['auto','✨ Авто по названию'],['none','Без раскраски']];
+    for(const g in MK_PAINT_GROUPS){
+      if(g==='base')continue;
+      for(const k of MK_PAINT_GROUPS[g].keys)opts.push([k,MK_PAINT_GROUPS[g].n+' · '+(MK_PAINTS[k].short||MK_PAINTS[k].n)]);
+    }
+    for(const k of MK_PAINT_GROUPS.base.keys)opts.push([k,'Базовые · '+(MK_PAINTS[k].short||MK_PAINTS[k].n)]);
     for(const [v,n] of opts){const o=document.createElement('option');o.value=v;o.textContent=n;ps.appendChild(o)}
   }
   const th=$('#mk-lib-tones');
@@ -8633,7 +9067,7 @@ async function mktLibApply(){
     if(tpl)f.tpl=tpl;
     if(fmt){f.fmt=fmt;f.chrome=MK_FMTS[fmt].chrome!=='plain'}
     if(col)f.collection=col;
-    if(paintSel)f.paint=paintSel==='none'?'':paintSel;
+    if(paintSel){f.paint=paintSel==='none'?'':paintSel;delete f.paintStyle}
   }
   persist();
   if(paintSel){
@@ -8676,12 +9110,20 @@ async function mktMeshFor(f){
 }
 let MKT_RENDERC=null,MKT_RENDERQ=Promise.resolve();
 function mktRenderFigureBlob(f,mesh,tone){
-  if(!MKT_RENDERC){MKT_RENDERC=document.createElement('canvas');MKT_RENDERC.width=900;MKT_RENDERC.height=1100}
-  const cv=MKT_RENDERC;
   const job=()=>new Promise((res,rej)=>{
-    const ok=mktGL(cv,mesh,{yaw:(+f.yaw||150)*MKT_DEG,pitch:(+f.pitch||7)*MKT_DEG,roll:(+f.roll||0)*MKT_DEG,fit:.9,tone:tone||f.tone,paint:mktFigPaint(f)});
-    if(!ok){rej(new Error('3d'));return}
-    cv.toBlob(b=>b?res(b):rej(new Error('png')),'image/png');
+    for(let attempt=0;attempt<2;attempt++){
+      if(!MKT_RENDERC||(MKT_RENDERC.__gl&&MKT_RENDERC.__gl.isContextLost())){
+        MKT_RENDERC=document.createElement('canvas');MKT_RENDERC.width=900;MKT_RENDERC.height=1100;
+      }
+      const cv=MKT_RENDERC;
+      let ok=false;
+      try{ok=mktGL(cv,mesh,{yaw:(+f.yaw||150)*MKT_DEG,pitch:(+f.pitch||7)*MKT_DEG,roll:(+f.roll||0)*MKT_DEG,fit:.9,tone:tone||f.tone,paint:mktFigPaint(f)})}catch(e){}
+      const gl=cv.__gl;
+      if(ok&&gl&&!gl.isContextLost()){cv.toBlob(b=>b?res(b):rej(new Error('png')),'image/png');return}
+      if(gl&&gl.isContextLost()){MKT_RENDERC=null;continue}
+      break;
+    }
+    rej(new Error('3d'));
   });
   const q=MKT_RENDERQ.then(job,job);
   MKT_RENDERQ=q.then(()=>{},()=>{});
@@ -8861,11 +9303,22 @@ function mktNav(step){
 }
 function mktPaintPick(v){
   const f=mktCur();if(!f||MKT.kind!=='fig')return;
-  f.paint=v==='auto'?'auto':(MK_PAINTS[v]?v:'');
-  persist();mktPaints();mktTextsSoon();mktTilesSoon();mktPreview();
-  if(MKT3.mesh&&MKT3.fig===f.id){mkt3dDraw();mkt3dLive(f);mkt3dLiveSoon()}
+  v=String(v||'');
+  if(v==='auto'){
+    f.paint='auto';delete f.paintStyle;
+    MKT_PAINT.group=mktPaintGroupFor(f);
+    persist();mktPaints();mktPaintLive(f);
+    const pl=mktFigPaint(f);
+    toast(pl?('Авто: '+pl.n):'Авто: персонаж не распознан — выберите схему вручную');
+    return;
+  }
+  if(!MK_PAINTS[v]&&MK_PAINT_ALIAS[v]!==v)v=MK_PAINT_ALIAS[v]||v;
+  if(!MK_PAINTS[v]){toast('Схема не найдена');return}
+  f.paint=v;delete f.paintStyle;
+  MKT_PAINT.group=MK_PAINTS[v].group||MKT_PAINT.group;
+  persist();mktPaints();mktPaintLive(f);
   const pl=mktFigPaint(f);
-  toast(pl?('Раскраска: '+pl.n):(v==='auto'?'Авто: персонаж не распознан — выберите палитру':'Раскраска выключена — чистый гипс'));
+  toast(pl?('Роспись: '+pl.n):'Роспись выбрана');
 }
 function mktFitNow(){
   const item=mktCur();if(!item)return;
@@ -8877,7 +9330,9 @@ async function mktAutoStyle(){
   const f=mktCur();
   if(!f||MKT.kind!=='fig'){toast('Откройте карточку фигурки');return}
   const det=mktPaintAuto(f);
-  f.paint=det?'auto':((f.paint&&f.paint!=='auto')?f.paint:'marble');
+  f.paint=det?'auto':((f.paint&&f.paint!=='auto')?f.paint:'plaster');
+  delete f.paintStyle;
+  MKT_PAINT.group=mktPaintGroupFor(f);
   f.autofit=true;f.zoom=1;f.ox=0;f.oy=0;
   const pl=mktFigPaint(f);
   if(pl&&pl.pose&&MK_POSES[pl.pose]){const q=MK_POSES[pl.pose];f.yaw=q[0];f.pitch=q[1];f.roll=q[2]}
@@ -9054,7 +9509,27 @@ function initMkt(){
     f.tone=b.dataset.tone;mktTones();mkt3dDraw();persist();
     if(MKT3.mesh){mkt3dLive(f);mkt3dLiveSoon();mktTilesSoon()}
   });
-  on('#mk-paints','click',e=>{const b=e.target.closest('[data-paint]');if(!b)return;mktPaintPick(b.dataset.paint)});
+  on('#mk-paint-group','change',e=>{MKT_PAINT.group=e.target.value;MKT_PAINT.open=false;mktPaints()});
+  on('#mk-paint-auto-btn','click',()=>mktPaintPick('auto'));
+  on('#mk-paint-vars','click',e=>{const b=e.target.closest('[data-paint]');if(!b)return;mktPaintPick(b.dataset.paint)});
+  on('#mk-paint-custom','click',()=>{MKT_PAINT.open=!MKT_PAINT.open;mktPaints()});
+  on('#mk-paint-rand','click',()=>{const f=mktCur();if(f)mktPaintRandom(f)});
+  on('#mk-paint-editor','input',e=>{
+    const t=e.target;const f=mktCur();if(!f)return;
+    const key=t.dataset.pc||t.dataset.ps||t.dataset.pz;if(!key)return;
+    f.paintStyle=f.paintStyle||{};
+    if(t.dataset.pc)f.paintStyle[key]=t.value;
+    else if(t.dataset.ps)f.paintStyle[key]=(+t.value)/100;
+    else{f.paintStyle.zoneAdj=f.paintStyle.zoneAdj||{};f.paintStyle.zoneAdj[key]=(+t.value)/100}
+    const lb=t.parentElement&&t.parentElement.querySelector('b');
+    if(lb&&t.type==='range')lb.textContent=(t.dataset.pz&&+t.value>0?'+':'')+t.value+(t.dataset.pz?'%':'%');
+    mktPaintLive(f);
+  });
+  on('#mk-paint-editor','click',e=>{
+    const f=mktCur();if(!f)return;
+    if(e.target.closest('#mk-paint-flip')){f.paintStyle=f.paintStyle||{};f.paintStyle.flip=!mktFigPaint(f).flip;persist();mktPaints();mktPaintLive(f);return}
+    if(e.target.closest('#mk-paint-reset')){delete f.paintStyle;persist();mktPaints();mktPaintLive(f);toast('Настройка сброшена — вернулись к схеме');return}
+  });
   on('#mk-auto-style','click',mktAutoStyle);
   on('#mk-fit-now','click',mktFitNow);
   on('#mk-autofit','change',e=>{const item=mktCur();if(!item)return;item.autofit=!!e.target.checked;persist();mktFillDesign();mktDraw();mktTilesSoon()});
