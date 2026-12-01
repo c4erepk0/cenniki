@@ -5827,9 +5827,9 @@ function mktCur(){mktEnsure();const arr=MKT.kind==='combo'?store.marketing.combo
 function mktFigById(id){mktEnsure();return store.marketing.figures.find(f=>f.id===id)||null}
 function mktHandle(){mktEnsure();const h=String(store.marketing.handle||'@my_figures').trim();return h[0]==='@'?h:'@'+h}
 function mktUser(){return mktHandle().replace(/^@/,'')}
-function mktCover(f){if(!f)return'';return (f.cover&&f.photos.indexOf(f.cover)>=0)?f.cover:(f.photos[0]||'')}
+function mktCover(f){if(!f)return'';const ph=Array.isArray(f.photos)?f.photos:[];return (f.cover&&ph.indexOf(f.cover)>=0)?f.cover:(ph[0]||'')}
 function mktFigSrc(f){
-  if(!f)return{id:'',photo:false};
+  if(!f||(Array.isArray(f.items)&&!Array.isArray(f.photos)))return{id:'',photo:false};
   if(f.src==='render'&&f.render)return{id:f.render,photo:false};
   if(f.src==='photo'&&mktCover(f))return{id:mktCover(f),photo:true};
   if(f.render)return{id:f.render,photo:false};
@@ -6016,9 +6016,11 @@ function mktMediaDelete(id){
   delete store.media[id];delete MK_IMGS[id];
   try{MKT_DB.delMedia(id)}catch(e){}
 }
-async function mktPreloadItem(item){
+async function mktPreloadItem(item,kind){
+  if(!item)return;
   const ids=[];
-  if(MKT.kind==='combo'){for(const it of (item.items||[])){const f=mktFigById(it);if(!f)continue;const s=mktFigSrc(f);if(s.id)ids.push(s.id)}}
+  const k=kind||(Array.isArray(item.items)?'combo':'fig');
+  if(k==='combo'){for(const it of (item.items||[])){const f=mktFigById(it);if(!f)continue;const s=mktFigSrc(f);if(s.id)ids.push(s.id)}}
   else{const s=mktFigSrc(item);if(s.id)ids.push(s.id)}
   if(item.logo){const lg=brand().logo;if(lg)ids.push(lg)}
   await Promise.all(ids.map(id=>mktImgLoad(id)));
@@ -8415,7 +8417,7 @@ function renderMkt(){
   const hi=$('#mk-handle');if(hi&&document.activeElement!==hi)hi.value=store.marketing.handle;
   mktRenderFmts();mktRenderKind();mktRenderList();mktFillItem();mktFillDesign();mktTextsUI();mktPlace();mktDraw();
   const item=mktCur();
-  if(item)mktPreloadItem(item).then(()=>{mktDraw();mktRenderTpls()});
+  if(item)mktPreloadItem(item,MKT.kind).then(()=>{mktDraw();mktRenderTpls()});
 }
 function mktMetaRefresh(){mktMeta();}
 /* ---------- действия ---------- */
@@ -8531,7 +8533,7 @@ async function mktExport(format){
   if(!item){toast('Сначала добавьте фигурку или комбо');return}
   busy(true);
   try{
-    await mktPreloadItem(item);
+    await mktPreloadItem(item,MKT.kind);
     const fmt=MK_FMTS[format||item.fmt]||MK_FMTS[item.fmt]||MK_FMTS.ig45;
     const c=document.createElement('canvas');c.width=fmt.w;c.height=fmt.h;
     mktPaint(c.getContext('2d'),fmt.w,fmt.h,item,MKT.kind,{fmt:format||item.fmt});
@@ -8546,7 +8548,7 @@ async function mktExportAll(){
   if(!item){toast('Сначала добавьте фигурку или комбо');return}
   busy(true);
   try{
-    await mktPreloadItem(item);
+    await mktPreloadItem(item,MKT.kind);
     const files=[];
     for(const k of MK_FMT_ORDER){
       const fmt=MK_FMTS[k];
@@ -8827,7 +8829,7 @@ async function mktShare(){
   if(!item){toast('Сначала добавьте фигурку');return}
   busy(true);
   try{
-    await mktPreloadItem(item);
+    await mktPreloadItem(item,MKT.kind);
     const fmt=MK_FMTS[item.fmt]||MK_FMTS.ig45;
     const c=document.createElement('canvas');c.width=fmt.w;c.height=fmt.h;
     mktPaint(c.getContext('2d'),fmt.w,fmt.h,item,MKT.kind);
