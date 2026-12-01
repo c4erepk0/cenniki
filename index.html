@@ -6410,7 +6410,7 @@ function tplAcid(ctx,W,H,o){
     mkText(ctx,o.t.kicker,m,y,{size:W*.021,weight:800,color:A,caps:true,ls:.14,maxLines:1});y+=H*.025;
     const tS=W*.115;
     y+=mkText(ctx,o.t.title,m,y+tS*.82,{size:tS,weight:900,color:'#101010',maxW:W*.55,maxLines:3,lh:.9});
-    y+=H*.006;
+    y+=H*.022;
     mkText(ctx,o.t.sub,m,y,{size:W*.026,weight:500,color:'rgba(16,16,16,.66)',maxW:W*.46,maxLines:3,lh:1.32});
     if(o.t.badge)mkSticker(ctx,o.t.badge,W*.78,H*.30,{size:W*.024,bg:'#101010',color:A,rot:8});
     if(o.img&&o.photo)mkPhotoCover(ctx,o.img,W*.58,H*.30,W*.36,H*.62,W*.02,o);
