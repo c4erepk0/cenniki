@@ -5651,8 +5651,8 @@ function mkPaint(o){
 const MK_PAINTS={
   /* --- Железный герой: схемы по референсам Iron Man (60% красного, 30% золота, 10% свечения) --- */
   'iron-urban':mkPaint({style:'humanoid',group:'hero',n:'Железный герой · Городской',short:'Городской',css:'#8E1B1B',pose:'front',
-    main:'#B01E24',second:'#D4AF54',dark:'#2F3531',light:'#E8E4DA',glow:'#D8F4FF',metal:.26,gloss:.24,wear:.32,wash:.5,
-    zones:{face:1,hood:0,yoke:.92,arms:.95,pants:1,tee:.35,sole:0,straps:.2},
+    main:'#B01E24',second:'#D9B45C',dark:'#2F3531',light:'#EFEBE2',glow:'#D8F4FF',metal:.28,gloss:.24,wear:.32,wash:.5,
+    zones:{face:1,hood:0,yoke:.92,arms:.95,pants:1,tee:.5,sole:0,straps:.15,zip:.75,hem:.85,shoeDark:.7,string:.55},
     k:['urban','street','hoodie','худи','стрит','городской','город']}),
   'iron-classic':mkPaint({style:'humanoid',group:'hero',n:'Железный герой · Классика',short:'Классика',css:'#8E1B1B',pose:'front',
     main:'#8E1B1B',second:'#D4AF37',dark:'#1B1B20',light:'#E8E8E8',glow:'#8FE9FF',metal:.85,gloss:.75,wear:.22,wash:.45,
@@ -6382,7 +6382,7 @@ function mktGLInit(gl){
     'uniform float uPaint;','uniform float uStyle;','uniform float uFront;',
     'uniform vec3 uMain;','uniform vec3 uSecond;','uniform vec3 uDark;','uniform vec3 uLight;','uniform vec3 uGlowC;',
     'uniform vec4 uMat;','uniform vec4 uZ;','uniform vec2 uRng;','uniform float uArmX;',
-    'uniform vec4 uGA;','uniform vec4 uGB;','uniform vec3 uEye1;','uniform vec3 uEye2;','uniform vec3 uReactor;','uniform vec4 uGlowCfg;','uniform vec4 uCZ;',
+    'uniform vec4 uGA;','uniform vec4 uGB;','uniform vec4 uGX;','uniform vec3 uEye1;','uniform vec3 uEye2;','uniform vec3 uReactor;','uniform vec4 uGlowCfg;','uniform vec4 uCZ;',
     'void main(){',
     '  vec3 nS=normalize(vN); if(!gl_FrontFacing)nS=-nS;',
     '  vec3 nL=normalize(vM);',
@@ -6433,6 +6433,10 @@ function mktGLInit(gl){
     '      float pipe=smoothstep(0.005,0.0,abs(abs(vP.x)-uArmX*0.8))*pants;',
     '      pipe+=smoothstep(0.004,0.0,abs(h-uZ.y*0.62))*pants;',
     '      float rib=0.5+0.5*sin((h-uZ.y)*150.0);',
+    '      float zip=body*smoothstep(0.004,0.001,abs(abs(vP.x)-uArmX*0.34))*smoothstep(0.10,0.40,front)*smoothstep(uZ.y-0.02,uZ.y+0.02,h)*(1.0-smoothstep(uZ.x-0.05,uZ.x-0.02,h));',
+    '      float hem=body*smoothstep(0.020,0.006,abs(h-(uZ.y+0.012)))*smoothstep(0.05,0.30,front);',
+    '      float shoeDark=shoe*(1.0-smoothstep(uZ.z*0.55,uZ.z*0.95,h))*smoothstep(0.10,0.55,front);',
+    '      float string=body*smoothstep(0.008,0.002,abs(abs(vP.x)-uArmX*0.22))*smoothstep(uZ.x-0.10,uZ.x-0.05,h)*(1.0-smoothstep(uZ.x-0.02,uZ.x,h))*smoothstep(0.10,0.40,front);',
     '      float sole=shoe*(1.0-smoothstep(uZ.z*0.42-0.004,uZ.z*0.42+0.004,h));',
     '      vec3 colh=uMain;',
     '      colh=mix(colh,uDark,clamp(pants*uGB.x,0.0,1.0));',
@@ -6441,6 +6445,11 @@ function mktGLInit(gl){
     '      colh=mix(colh,uLight,clamp(waist*uGB.y,0.0,1.0));',
     '      colh=mix(colh,uSecond,clamp(pipe*uGB.w,0.0,1.0));',
     '      colh=mix(colh,uLight,clamp(sole*uGB.z,0.0,1.0));',
+    '      vec3 hemc=mix(uMain,uDark,0.65);',
+    '      colh=mix(colh,uLight,clamp(zip*uGX.x,0.0,1.0));',
+    '      colh=mix(colh,hemc,clamp(hem*uGX.y,0.0,1.0));',
+    '      colh=mix(colh,hemc,clamp(shoeDark*uGX.z,0.0,1.0));',
+    '      colh=mix(colh,uDark,clamp(string*uGX.w,0.0,1.0));',
     '      colh*=1.0-0.045*rib*pants;',
     '      col=colh;',
     '      shiny=clamp(face*uGA.x+hood*uGA.y+yoke*uGA.z+arm*uGA.w,0.0,1.0);',
@@ -6496,7 +6505,7 @@ function mktGL(canvas,mesh,opt){
   try{
     if(!canvas.__prog){
       canvas.__prog=mktGLInit(gl);canvas.__bufP=gl.createBuffer();canvas.__bufN=gl.createBuffer();
-      canvas.__loc={p:gl.getAttribLocation(canvas.__prog,'aP'),n:gl.getAttribLocation(canvas.__prog,'aN'),R:gl.getUniformLocation(canvas.__prog,'uR'),fit:gl.getUniformLocation(canvas.__prog,'uFit'),C:gl.getUniformLocation(canvas.__prog,'uC'),S:gl.getUniformLocation(canvas.__prog,'uS'),base:gl.getUniformLocation(canvas.__prog,'uBase'),spec:gl.getUniformLocation(canvas.__prog,'uSpec'),paint:gl.getUniformLocation(canvas.__prog,'uPaint'),style:gl.getUniformLocation(canvas.__prog,'uStyle'),front:gl.getUniformLocation(canvas.__prog,'uFront'),main:gl.getUniformLocation(canvas.__prog,'uMain'),second:gl.getUniformLocation(canvas.__prog,'uSecond'),dark:gl.getUniformLocation(canvas.__prog,'uDark'),light:gl.getUniformLocation(canvas.__prog,'uLight'),glowc:gl.getUniformLocation(canvas.__prog,'uGlowC'),mat:gl.getUniformLocation(canvas.__prog,'uMat'),zz:gl.getUniformLocation(canvas.__prog,'uZ'),rng:gl.getUniformLocation(canvas.__prog,'uRng'),armx:gl.getUniformLocation(canvas.__prog,'uArmX'),ga:gl.getUniformLocation(canvas.__prog,'uGA'),gb:gl.getUniformLocation(canvas.__prog,'uGB'),eye1:gl.getUniformLocation(canvas.__prog,'uEye1'),eye2:gl.getUniformLocation(canvas.__prog,'uEye2'),react:gl.getUniformLocation(canvas.__prog,'uReactor'),glowcfg:gl.getUniformLocation(canvas.__prog,'uGlowCfg'),cz:gl.getUniformLocation(canvas.__prog,'uCZ')};
+      canvas.__loc={p:gl.getAttribLocation(canvas.__prog,'aP'),n:gl.getAttribLocation(canvas.__prog,'aN'),R:gl.getUniformLocation(canvas.__prog,'uR'),fit:gl.getUniformLocation(canvas.__prog,'uFit'),C:gl.getUniformLocation(canvas.__prog,'uC'),S:gl.getUniformLocation(canvas.__prog,'uS'),base:gl.getUniformLocation(canvas.__prog,'uBase'),spec:gl.getUniformLocation(canvas.__prog,'uSpec'),paint:gl.getUniformLocation(canvas.__prog,'uPaint'),style:gl.getUniformLocation(canvas.__prog,'uStyle'),front:gl.getUniformLocation(canvas.__prog,'uFront'),main:gl.getUniformLocation(canvas.__prog,'uMain'),second:gl.getUniformLocation(canvas.__prog,'uSecond'),dark:gl.getUniformLocation(canvas.__prog,'uDark'),light:gl.getUniformLocation(canvas.__prog,'uLight'),glowc:gl.getUniformLocation(canvas.__prog,'uGlowC'),mat:gl.getUniformLocation(canvas.__prog,'uMat'),zz:gl.getUniformLocation(canvas.__prog,'uZ'),rng:gl.getUniformLocation(canvas.__prog,'uRng'),armx:gl.getUniformLocation(canvas.__prog,'uArmX'),ga:gl.getUniformLocation(canvas.__prog,'uGA'),gb:gl.getUniformLocation(canvas.__prog,'uGB'),eye1:gl.getUniformLocation(canvas.__prog,'uEye1'),eye2:gl.getUniformLocation(canvas.__prog,'uEye2'),react:gl.getUniformLocation(canvas.__prog,'uReactor'),glowcfg:gl.getUniformLocation(canvas.__prog,'uGlowCfg'),cz:gl.getUniformLocation(canvas.__prog,'uCZ'),gx:gl.getUniformLocation(canvas.__prog,'uGX')};
     }
     const L=canvas.__loc;
     gl.viewport(0,0,canvas.width,canvas.height);
@@ -6539,6 +6548,7 @@ function mktGL(canvas,mesh,opt){
       gl.uniform4f(L.zz,headZ,hipZ,shoeZ,chestZ);
       gl.uniform4f(L.ga,ga[0],ga[1],ga[2],ga[3]);
       gl.uniform4f(L.gb,gb[0],gb[1],gb[2],gb[3]);
+      gl.uniform4f(L.gx,zones.zip||0,zones.hem||0,zones.shoeDark||0,zones.string||0);
       gl.uniform1f(L.armx,st?st.armX:.12);
       if(human){
         const e1=st.eye1,e2=st.eye2,rf=st.reactor;
@@ -6553,7 +6563,7 @@ function mktGL(canvas,mesh,opt){
         gl.uniform4f(L.cz,pl.z1==null?.12:pl.z1,pl.ridge==null?.8:pl.ridge,prof.axis,0);
       }
       gl.uniform1f(L.spec,pl.gloss==null?tone.spec:pl.gloss);
-    }else{gl.uniform1f(L.paint,0);gl.uniform4f(L.mat,0,tone.spec||.4,0,0);gl.uniform4f(L.glowcfg,0,0,0,0)}
+    }else{gl.uniform1f(L.paint,0);gl.uniform4f(L.mat,0,tone.spec||.4,0,0);gl.uniform4f(L.glowcfg,0,0,0,0);gl.uniform4f(L.gx,0,0,0,0)}
     gl.drawArrays(gl.TRIANGLES,0,mesh.count*3);
     return true;
   }catch(e){return false}
