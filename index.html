@@ -1254,13 +1254,13 @@ button.mkt-var-item:hover{background:var(--sand)}
     </div>
     <div class="stack">
       <div class="card">
-        <div class="sec-h"><span class="eyebrow">Мастерская</span><h2>Фигурки и комбо</h2><p>Карточка фигурки или комбо, оформление под Авито, Instagram, сторис и печать. «Коллекция» — импорт STL пачкой, серии, покрытия и пакетный экспорт.</p></div>
+        <div class="sec-h"><span class="eyebrow">Мастерская</span><h2>Фигурки и комбо</h2><p>Карточка фигурки или комбо, оформление под Авито, Instagram, сторис и печать. «Коллекция» — импорт STL/3MF пачкой, серии, покрытия и пакетный экспорт.</p></div>
         <label class="f"><span>Мастерская / аккаунт</span><input type="text" id="mk-handle" maxlength="30" placeholder="@my_figures" autocomplete="off"></label>
         <div class="btns" style="margin-top:8px"><button class="btn sm" type="button" id="mk-lib-open">Коллекция · <span id="mk-lib-n">0</span></button><span class="meta" style="align-self:center">поиск, серии, пакетная обработка</span></div>
         <div class="seg" id="mk-kind"><button type="button" data-k="fig">Фигурки</button><button type="button" data-k="combo">Комбо</button></div>
         <div class="mkt-figs" id="mk-figs" style="margin-top:10px"></div>
         <div class="btns"><button class="btn pri sm" type="button" id="mk-add">+ Новая фигурка</button></div>
-        <p class="hint" id="mk-empty">Своих фигурок ещё нет. Нажмите «+ Новая фигурка», загрузите фото и STL — пост соберётся здесь.</p>
+        <p class="hint" id="mk-empty">Своих фигурок ещё нет. Нажмите «+ Новая фигурка», загрузите фото и STL/3MF — пост соберётся здесь.</p>
       </div>
 
       <div class="card" id="mk-item" hidden>
@@ -1294,10 +1294,10 @@ button.mkt-var-item:hover{background:var(--sand)}
         </div>
 
         <div id="mk-stl-box-wrap">
-          <div class="lbl">STL-файл <span class="meta">гипс и покрытия</span></div>
+          <div class="lbl">3D-модель <span class="meta">STL или 3MF с раскраской</span></div>
           <div id="mk-stl-empty">
-            <div class="btns"><button class="btn pri sm" type="button" id="mk-stl-add">Загрузить STL</button><button class="btn sm" type="button" id="mk-stl-multi">Импорт нескольких</button><span class="meta" style="align-self:center">.stl до 80 МБ</span></div>
-            <input type="file" id="mk-stl-multi-file" accept=".stl,model/stl,application/sla,application/octet-stream" multiple hidden>
+            <div class="btns"><button class="btn pri sm" type="button" id="mk-stl-add">Загрузить STL / 3MF</button><button class="btn sm" type="button" id="mk-stl-multi">Импорт нескольких</button><span class="meta" style="align-self:center">STL / 3MF до 80 МБ</span></div>
+            <input type="file" id="mk-stl-multi-file" accept=".stl,.3mf,model/stl,model/3mf,application/sla,application/octet-stream" multiple hidden>
             <p class="hint">STL превратится в 3D-модель: её можно крутить и снимать в пост. Несколько файлов сразу — в «Коллекции».</p>
           </div>
           <div id="mk-stl-box" hidden>
@@ -1320,13 +1320,13 @@ button.mkt-var-item:hover{background:var(--sand)}
             </div>
             <div class="btns" style="margin-top:10px">
               <button class="btn pri sm" type="button" id="mk-shot">Снимок 3D → в пост</button>
-              <button class="btn sm" type="button" id="mk-stl-dl">Скачать STL</button>
+              <button class="btn sm" type="button" id="mk-stl-dl">Скачать модель</button>
               <button class="btn sm" type="button" id="mk-stl-reset">Сбросить ракурс</button>
-              <button class="btn sm dng" type="button" id="mk-stl-del">Убрать STL</button>
+              <button class="btn sm dng" type="button" id="mk-stl-del">Убрать модель</button>
             </div>
-            <p class="hint" id="mk-stl-note">Сам STL и полные снимки хранятся на этом устройстве (IndexedDB); через Atom синхронизируются карточки и превью.</p>
+            <p class="hint" id="mk-stl-note">Сам файл модели и полные снимки хранятся на этом устройстве (IndexedDB); через Atom синхронизируются карточки и превью. 3MF показывает раскраску из файла сразу; выберите схему росписи, чтобы перекрасить.</p>
           </div>
-          <input type="file" id="mk-stl-file" accept=".stl,model/stl,application/sla,application/octet-stream" hidden>
+          <input type="file" id="mk-stl-file" accept=".stl,.3mf,model/stl,model/3mf,application/sla,application/octet-stream" hidden>
         </div>
       </div>
 
@@ -1406,9 +1406,9 @@ button.mkt-var-item:hover{background:var(--sand)}
       </div>
       <div class="mkt-lib-top">
         <input type="search" id="mk-lib-q" placeholder="Поиск: название, серия, покрытие, раскраска" autocomplete="off">
-        <button class="btn pri sm" type="button" id="mk-lib-import">+ Импорт STL</button>
+        <button class="btn pri sm" type="button" id="mk-lib-import">+ Импорт STL / 3MF</button>
         <button class="btn sm dng" type="button" id="mk-lib-stop" hidden>Остановить</button>
-        <input type="file" id="mk-lib-files" accept=".stl,model/stl,application/sla,application/octet-stream" multiple hidden>
+        <input type="file" id="mk-lib-files" accept=".stl,.3mf,model/stl,model/3mf,application/sla,application/octet-stream" multiple hidden>
         <span class="meta" id="mk-lib-progress"></span>
       </div>
       <div class="mkt-lib-grid" id="mk-lib-grid"></div>
@@ -1430,7 +1430,7 @@ button.mkt-var-item:hover{background:var(--sand)}
           <button class="btn sm dng" type="button" id="mk-lib-del">Удалить</button>
         </div>
       </div>
-      <p class="hint">Импорт: выберите несколько STL — приложение создаст карточки, снимки 3D и разложит их по серии. Новая модель получает авто-раскраску по названию; в «Применить» можно перекрасить пачкой (для этого понадобится STL на этом устройстве). Экспорт: PNG + подписи в ZIP.</p>
+      <p class="hint">Импорт: выберите несколько STL/3MF — приложение создаст карточки, снимки 3D и разложит их по серии. Новая модель получает авто-раскраску по названию; в «Применить» можно перекрасить пачкой (для этого понадобится модель на этом устройстве). Экспорт: PNG + подписи в ZIP.</p>
     </div>
   </div>
 </section>
@@ -5619,7 +5619,7 @@ function bindInsert(){
 
 /* ====================== Маркетинг: редактор постов ====================== */
 /* Полноценный редактор маркетинга: карточки фигурок и комбо, форматы Авито/Instagram/сторис/печать,
-   девять макетов 2026 года, 3D-снимок из STL, готовые тексты объявлений и подписей. Фото и снимки
+   девять макетов 2026 года, 3D-снимок из STL/3MF, готовые тексты объявлений и подписей. Фото и снимки
    лежат в store.media (общие через Atom), сам STL — в IndexedDB на этом устройстве. */
 const MK_TONES={
   gips:{n:'Гипс',css:'#EDE8DF',c:[.93,.92,.88],spec:.10},
@@ -6300,6 +6300,165 @@ function mktParseSTL(buf){
   }
   return mktMeshFrom(P.subarray(0,w*9),N.subarray(0,w*9),w,total,mn,mx);
 }
+/* ---------- 3MF: ZIP + модель с материалами ---------- */
+async function mkt3mfUnzip(buf){
+  const dv=new DataView(buf),u8=new Uint8Array(buf);
+  let eocd=-1;
+  for(let i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-65558);i--){
+    if(dv.getUint32(i,true)===0x06054b50){eocd=i;break}
+  }
+  if(eocd<0)throw new Error('3mf zip');
+  const count=dv.getUint16(eocd+10,true),cdOff=dv.getUint32(eocd+16,true);
+  const entries=new Map();let p=cdOff;
+  for(let i=0;i<count;i++){
+    if(p+46>buf.byteLength||dv.getUint32(p,true)!==0x02014b50)break;
+    const method=dv.getUint16(p+10,true),csize=dv.getUint32(p+20,true),usize=dv.getUint32(p+24,true);
+    const nameLen=dv.getUint16(p+28,true),extraLen=dv.getUint16(p+30,true),commentLen=dv.getUint16(p+32,true);
+    const local=dv.getUint32(p+42,true);
+    const name=new TextDecoder().decode(u8.subarray(p+46,p+46+nameLen));
+    if(local+30>buf.byteLength)break;
+    const lNameLen=dv.getUint16(local+26,true),lExtraLen=dv.getUint16(local+28,true);
+    const dataOff=local+30+lNameLen+lExtraLen;
+    entries.set(name,{method,data:u8.subarray(dataOff,dataOff+csize),usize});
+    p+=46+nameLen+extraLen+commentLen;
+  }
+  return entries;
+}
+async function mkt3mfEntry(entry){
+  if(!entry)return null;
+  if(entry.method===0)return entry.data.buffer.slice(entry.data.byteOffset,entry.data.byteOffset+entry.data.byteLength);
+  if(typeof DecompressionStream==='undefined')throw new Error('3mf unzip unsupported');
+  const ds=new DecompressionStream('deflate-raw');
+  const stream=new Blob([entry.data]).stream().pipeThrough(ds);
+  return await new Response(stream).arrayBuffer();
+}
+function mkt3mfColor(txt){
+  const m=String(txt||'').trim().match(/^#?([0-9a-f]{6})([0-9a-f]{2})?$/i);
+  if(!m)return null;
+  const n=parseInt(m[1],16);
+  return [((n>>16)&255)/255,((n>>8)&255)/255,(n&255)/255];
+}
+function mkt3mfMatMul(a,b){
+  // 3x4 row-major: x'=m0*x+m3*y+m6*z+m9
+  const r=new Array(12).fill(0);
+  for(let row=0;row<3;row++){
+    for(let col=0;col<4;col++){
+      let v=0;
+      for(let k=0;k<3;k++)v+=a[row*3+k]*b[k*3+col];
+      if(col===3)v+=a[row*3+3];
+      r[row*3+col]=v;
+    }
+  }
+  return r;
+}
+function mkt3mfApply(m,x,y,z){
+  if(!m)return [x,y,z];
+  return [m[0]*x+m[3]*y+m[6]*z+m[9],m[1]*x+m[4]*y+m[7]*z+m[10],m[2]*x+m[5]*y+m[8]*z+m[11]];
+}
+function mkt3mfTransform(txt){
+  if(!txt)return null;
+  const a=String(txt).trim().split(/\s+/).map(Number);
+  return a.length===12&&a.every(Number.isFinite)?a:null;
+}
+function mkt3mfNode(root,local){
+  if(!root)return [];
+  const out=[];
+  for(const el of root.getElementsByTagName('*'))if(el.localName===local)out.push(el);
+  return out;
+}
+async function mktParse3MF(buf){
+  const entries=await mkt3mfUnzip(buf);
+  let model=null,modelName='';
+  for(const [name] of entries){if(/\.model$/i.test(name)){modelName=name;break}}
+  if(!modelName)throw new Error('3mf model');
+  const xml=new TextDecoder().decode(await mkt3mfEntry(entries.get(modelName)));
+  const doc=new DOMParser().parseFromString(xml,'application/xml');
+  if(!doc||!doc.documentElement)throw new Error('3mf xml');
+  const res=mkt3mfNode(doc,'resources')[0];
+  if(!res)throw new Error('3mf resources');
+  const objects={},groups={};
+  for(const el of res.children){
+    const ln=el.localName,id=el.getAttribute('id');
+    if(ln==='object'){objects[id]=el;continue}
+    if(ln==='basematerials'||ln==='colorgroup'){
+      const colors=[];
+      for(const ch of el.children){
+        const col=ch.getAttribute('displaycolor')||ch.getAttribute('color');
+        colors.push(mkt3mfColor(col));
+      }
+      if(colors.some(Boolean))groups[id]=colors;
+    }
+  }
+  const items=mkt3mfNode(mkt3mfNode(doc,'build')[0],'item');
+  if(!items.length){
+    // fallback: every object at root
+    for(const it of Object.keys(objects))items.push({getAttribute:k=>k==='objectid'?it:null});
+  }
+  const P=[],C=[];let total=0;
+  const stack=new Set();
+  function colorOf(obj,pid,p1){
+    const g=groups[pid];if(!g||!g.length)return null;
+    const c=g[p1==null?0:Math.max(0,Math.min(g.length-1,p1))];
+    return c||null;
+  }
+  function addMesh(obj,m){
+    let mesh=null;
+    for(const ch of obj.children)if(ch.localName==='mesh'){mesh=ch;break}
+    if(!mesh)return;
+    const verts=mkt3mfNode(mesh,'vertex').map(v=>mkt3mfApply(m,+v.getAttribute('x')||0,+v.getAttribute('y')||0,+v.getAttribute('z')||0));
+    const tris=mkt3mfNode(mesh,'triangle');
+    const dpid=obj.getAttribute('pid'),dp1=obj.getAttribute('pindex');
+    for(const tr of tris){
+      const a=+tr.getAttribute('v1'),b=+tr.getAttribute('v2'),c=+tr.getAttribute('v3');
+      if(!(a>=0&&b>=0&&c>=0&&verts[a]&&verts[b]&&verts[c]))continue;
+      const tpid=tr.getAttribute('pid')||dpid;
+      const tp1=tr.getAttribute('p1')!=null?+tr.getAttribute('p1'):(dp1!=null?+dp1:0);
+      const col=colorOf(obj,tpid,tp1);
+      P.push(verts[a][0],verts[a][1],verts[a][2],verts[b][0],verts[b][1],verts[b][2],verts[c][0],verts[c][1],verts[c][2]);
+      if(col){C.push(col[0],col[1],col[2],col[0],col[1],col[2],col[0],col[1],col[2]);hasColor=true}else C.push(0.72,0.73,0.75,0.72,0.73,0.75,0.72,0.73,0.75);
+      total++;
+    }
+  }
+  function walk(obj,m,depth){
+    if(!obj||depth>16)return;
+    const key=obj.getAttribute('id')+'|'+(m?m.join(','):'');
+    if(stack.has(key))return;stack.add(key);
+    addMesh(obj,m);
+    for(const ch of obj.children){
+      if(ch.localName!=='components')continue;
+      for(const comp of ch.children){
+        if(comp.localName!=='component')continue;
+        const oid=comp.getAttribute('objectid');
+        const cm=mkt3mfMatMul(m||[1,0,0,0,1,0,0,0,1,0,0,0],mkt3mfTransform(comp.getAttribute('transform'))||[1,0,0,0,1,0,0,0,1,0,0,0]);
+        walk(objects[oid],cm,depth+1);
+      }
+    }
+    stack.delete(key);
+  }
+  for(const it of items){
+    const oid=it.getAttribute('objectid');walk(objects[oid],mkt3mfTransform(it.getAttribute('transform')),0);
+  }
+  if(!total)throw new Error('3mf empty');
+  const step=Math.max(1,Math.ceil(total/450000));
+  const keep=Math.ceil(total/step),pos=new Float32Array(keep*9),nrm=new Float32Array(keep*9),col=new Float32Array(keep*9);
+  const mn=[1e30,1e30,1e30],mx=[-1e30,-1e30,-1e30];let w=0;
+  for(let t=0;t<total;t+=step){
+    const o=w*9,src=t*9;
+    for(let k=0;k<9;k++){pos[o+k]=P[src+k];col[o+k]=C[src+k];}
+    for(let k=0;k<3;k++){const x=P[src+k*3],y=P[src+k*3+1],z=P[src+k*3+2];if(x<mn[0])mn[0]=x;if(x>mx[0])mx[0]=x;if(y<mn[1])mn[1]=y;if(y>mx[1])mx[1]=y;if(z<mn[2])mn[2]=z;if(z>mx[2])mx[2]=z}
+    mktFaceN(pos,nrm,o);w++;
+  }
+  const mesh=mktMeshFrom(pos,nrm,w,total,mn,mx);
+  if(hasColor)mesh.col=col;
+  return mesh;
+}
+async function mktParseModel(buf,kind){
+  if(kind==='3mf'||kind==='3MF')return await mktParse3MF(buf);
+  return mktParseSTL(buf);
+}
+function mktModelKind(file){
+  return /\.3mf$/i.test(file&&file.name||'')||/3mf/i.test(file&&file.type||'')?'3mf':'stl';
+}
 function mktM3(a,b){const o=[];for(let r=0;r<3;r++)for(let c=0;c<3;c++){let s=0;for(let k=0;k<3;k++)s+=a[r*3+k]*b[k*3+c];o[r*3+c]=s}return o}
 function mktRotMat(yaw,pitch,roll){
   const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
@@ -6379,11 +6538,11 @@ function mktMeshProfile(mesh){
   mesh.__prof=prof;return prof;
 }
 function mktGLInit(gl){
-  const vs=['attribute vec3 aP;','attribute vec3 aN;','uniform mat3 uR;','uniform float uFit;','uniform vec3 uC;','uniform float uS;',
-    'varying vec3 vN;','varying vec3 vM;','varying vec3 vP;',
-    'void main(){','vec3 p=(aP-uC)/uS;','vec3 q=uR*p;','vN=uR*aN;','vM=aN;','vP=p;','gl_Position=vec4(q.xy*uFit*2.0,q.z*2.0,1.0);','}'].join('\n');
-  const fs=['precision mediump float;','varying vec3 vN;','varying vec3 vM;','varying vec3 vP;',
-    'uniform vec3 uBase;','uniform float uSpec;',
+  const vs=['attribute vec3 aP;','attribute vec3 aN;','attribute vec3 aC;','uniform mat3 uR;','uniform float uFit;','uniform vec3 uC;','uniform float uS;',
+    'varying vec3 vN;','varying vec3 vM;','varying vec3 vP;','varying vec3 vC;',
+    'void main(){','vec3 p=(aP-uC)/uS;','vec3 q=uR*p;','vN=uR*aN;','vM=aN;','vP=p;','vC=aC;','gl_Position=vec4(q.xy*uFit*2.0,q.z*2.0,1.0);','}'].join('\n');
+  const fs=['precision mediump float;','varying vec3 vN;','varying vec3 vM;','varying vec3 vP;','varying vec3 vC;',
+    'uniform vec3 uBase;','uniform float uSpec;','uniform float uVC;',
     'uniform float uPaint;','uniform float uStyle;','uniform float uFront;',
     'uniform vec3 uMain;','uniform vec3 uSecond;','uniform vec3 uDark;','uniform vec3 uLight;','uniform vec3 uGlowC;',
     'uniform vec4 uMat;','uniform vec4 uZ;','uniform vec2 uRng;','uniform float uArmX;',
@@ -6478,6 +6637,7 @@ function mktGLInit(gl){
     '      shiny=uCZ.y*0.55;',
     '    }',
     '  }',
+    '  if(uVC>0.5){col=vC;shiny=0.0;seam=0.0;glowAcc=0.0;}',
     '  float metal=uMat.x*(0.30+0.70*shiny);',
     '  vec3 env=mix(vec3(0.16,0.18,0.22),vec3(0.82,0.86,0.94),smoothstep(-0.6,0.9,nS.y));',
     '  vec3 lit=col*(0.36+0.62*d1+0.24*d2+0.10*d3);',
@@ -6500,6 +6660,7 @@ function mktGLInit(gl){
 }
 function mktGL(canvas,mesh,opt){
   opt=opt||{};
+  const useVC=!!mesh.col&&!opt.forcePaint;
   let gl=canvas.__gl;
   if(gl===undefined){
     try{gl=canvas.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:false,preserveDrawingBuffer:true})||canvas.getContext('experimental-webgl')}catch(e){gl=null}
@@ -6509,8 +6670,8 @@ function mktGL(canvas,mesh,opt){
   if(gl.isContextLost&&gl.isContextLost())return false;
   try{
     if(!canvas.__prog){
-      canvas.__prog=mktGLInit(gl);canvas.__bufP=gl.createBuffer();canvas.__bufN=gl.createBuffer();
-      canvas.__loc={p:gl.getAttribLocation(canvas.__prog,'aP'),n:gl.getAttribLocation(canvas.__prog,'aN'),R:gl.getUniformLocation(canvas.__prog,'uR'),fit:gl.getUniformLocation(canvas.__prog,'uFit'),C:gl.getUniformLocation(canvas.__prog,'uC'),S:gl.getUniformLocation(canvas.__prog,'uS'),base:gl.getUniformLocation(canvas.__prog,'uBase'),spec:gl.getUniformLocation(canvas.__prog,'uSpec'),paint:gl.getUniformLocation(canvas.__prog,'uPaint'),style:gl.getUniformLocation(canvas.__prog,'uStyle'),front:gl.getUniformLocation(canvas.__prog,'uFront'),main:gl.getUniformLocation(canvas.__prog,'uMain'),second:gl.getUniformLocation(canvas.__prog,'uSecond'),dark:gl.getUniformLocation(canvas.__prog,'uDark'),light:gl.getUniformLocation(canvas.__prog,'uLight'),glowc:gl.getUniformLocation(canvas.__prog,'uGlowC'),mat:gl.getUniformLocation(canvas.__prog,'uMat'),zz:gl.getUniformLocation(canvas.__prog,'uZ'),rng:gl.getUniformLocation(canvas.__prog,'uRng'),armx:gl.getUniformLocation(canvas.__prog,'uArmX'),ga:gl.getUniformLocation(canvas.__prog,'uGA'),gb:gl.getUniformLocation(canvas.__prog,'uGB'),eye1:gl.getUniformLocation(canvas.__prog,'uEye1'),eye2:gl.getUniformLocation(canvas.__prog,'uEye2'),react:gl.getUniformLocation(canvas.__prog,'uReactor'),glowcfg:gl.getUniformLocation(canvas.__prog,'uGlowCfg'),cz:gl.getUniformLocation(canvas.__prog,'uCZ'),gx:gl.getUniformLocation(canvas.__prog,'uGX')};
+      canvas.__prog=mktGLInit(gl);canvas.__bufP=gl.createBuffer();canvas.__bufN=gl.createBuffer();canvas.__bufC=gl.createBuffer();
+      canvas.__loc={p:gl.getAttribLocation(canvas.__prog,'aP'),n:gl.getAttribLocation(canvas.__prog,'aN'),c:gl.getAttribLocation(canvas.__prog,'aC'),vc:gl.getUniformLocation(canvas.__prog,'uVC'),R:gl.getUniformLocation(canvas.__prog,'uR'),fit:gl.getUniformLocation(canvas.__prog,'uFit'),C:gl.getUniformLocation(canvas.__prog,'uC'),S:gl.getUniformLocation(canvas.__prog,'uS'),base:gl.getUniformLocation(canvas.__prog,'uBase'),spec:gl.getUniformLocation(canvas.__prog,'uSpec'),paint:gl.getUniformLocation(canvas.__prog,'uPaint'),style:gl.getUniformLocation(canvas.__prog,'uStyle'),front:gl.getUniformLocation(canvas.__prog,'uFront'),main:gl.getUniformLocation(canvas.__prog,'uMain'),second:gl.getUniformLocation(canvas.__prog,'uSecond'),dark:gl.getUniformLocation(canvas.__prog,'uDark'),light:gl.getUniformLocation(canvas.__prog,'uLight'),glowc:gl.getUniformLocation(canvas.__prog,'uGlowC'),mat:gl.getUniformLocation(canvas.__prog,'uMat'),zz:gl.getUniformLocation(canvas.__prog,'uZ'),rng:gl.getUniformLocation(canvas.__prog,'uRng'),armx:gl.getUniformLocation(canvas.__prog,'uArmX'),ga:gl.getUniformLocation(canvas.__prog,'uGA'),gb:gl.getUniformLocation(canvas.__prog,'uGB'),eye1:gl.getUniformLocation(canvas.__prog,'uEye1'),eye2:gl.getUniformLocation(canvas.__prog,'uEye2'),react:gl.getUniformLocation(canvas.__prog,'uReactor'),glowcfg:gl.getUniformLocation(canvas.__prog,'uGlowCfg'),cz:gl.getUniformLocation(canvas.__prog,'uCZ'),gx:gl.getUniformLocation(canvas.__prog,'uGX')};
     }
     const L=canvas.__loc;
     gl.viewport(0,0,canvas.width,canvas.height);
@@ -6519,10 +6680,13 @@ function mktGL(canvas,mesh,opt){
     if(canvas.__mesh!==mesh){
       gl.bindBuffer(gl.ARRAY_BUFFER,canvas.__bufP);gl.bufferData(gl.ARRAY_BUFFER,mesh.pos,gl.STATIC_DRAW);
       gl.bindBuffer(gl.ARRAY_BUFFER,canvas.__bufN);gl.bufferData(gl.ARRAY_BUFFER,mesh.nrm,gl.STATIC_DRAW);
+      if(mesh.col){gl.bindBuffer(gl.ARRAY_BUFFER,canvas.__bufC);gl.bufferData(gl.ARRAY_BUFFER,mesh.col,gl.STATIC_DRAW)}
       canvas.__mesh=mesh;
     }
     gl.bindBuffer(gl.ARRAY_BUFFER,canvas.__bufP);gl.enableVertexAttribArray(L.p);gl.vertexAttribPointer(L.p,3,gl.FLOAT,false,0,0);
     gl.bindBuffer(gl.ARRAY_BUFFER,canvas.__bufN);gl.enableVertexAttribArray(L.n);gl.vertexAttribPointer(L.n,3,gl.FLOAT,false,0,0);
+    if(useVC){gl.bindBuffer(gl.ARRAY_BUFFER,canvas.__bufC);gl.enableVertexAttribArray(L.c);gl.vertexAttribPointer(L.c,3,gl.FLOAT,false,0,0);gl.uniform1f(L.vc,1)}
+    else{gl.disableVertexAttribArray(L.c);gl.uniform1f(L.vc,0)}
     gl.uniformMatrix3fv(L.R,false,mktRotMat(opt.yaw||0,opt.pitch||0,opt.roll||0));
     gl.uniform1f(L.fit,opt.fit||.88);
     gl.uniform3f(L.C,mesh.center[0],mesh.center[1],mesh.center[2]);
@@ -6543,7 +6707,7 @@ function mktGL(canvas,mesh,opt){
       const front=(st?st.front:-1)*((typeof pl.flip==='boolean'&&pl.flip)?-1:1);
       const ga=[zones.face||0,zones.hood||0,zones.yoke||0,zones.arms||0];
       const gb=[zones.pants||0,zones.tee||0,zones.sole||0,zones.straps||0];
-      gl.uniform1f(L.paint,1);
+      gl.uniform1f(L.paint,useVC?0:1);
       gl.uniform1f(L.style,pl.style==='humanoid'?1:(pl.style==='graffiti'?2:0));
       gl.uniform1f(L.front,front);
       gl.uniform3f(L.main,main[0],main[1],main[2]);gl.uniform3f(L.second,second[0],second[1],second[2]);
@@ -6569,6 +6733,7 @@ function mktGL(canvas,mesh,opt){
       }
       gl.uniform1f(L.spec,pl.gloss==null?tone.spec:pl.gloss);
     }else{gl.uniform1f(L.paint,0);gl.uniform4f(L.mat,0,tone.spec||.4,0,0);gl.uniform4f(L.glowcfg,0,0,0,0);gl.uniform4f(L.gx,0,0,0,0)}
+    if(useVC)gl.uniform4f(L.mat,0,0.18,0,0);
     gl.drawArrays(gl.TRIANGLES,0,mesh.count*3);
     return true;
   }catch(e){return false}
@@ -6578,7 +6743,7 @@ function mkt3dDraw(){
   const w=cv.clientWidth||320,h=cv.clientHeight||270,dpr=Math.min(2,window.devicePixelRatio||1);
   const W=Math.round(w*dpr),H=Math.round(h*dpr);
   if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
-  if(MKT3.mesh&&!MKT3.msg){const f=mktCur();mktGL(cv,MKT3.mesh,{yaw:MKT3.yaw,pitch:MKT3.pitch,roll:MKT3.roll,fit:.9,tone:(f&&f.tone)||'silver',paint:mktFigPaint(f)})}
+  if(MKT3.mesh&&!MKT3.msg){const f=mktCur();mktGL(cv,MKT3.mesh,{yaw:MKT3.yaw,pitch:MKT3.pitch,roll:MKT3.roll,fit:.9,tone:(f&&f.tone)||'silver',paint:mktFigPaint(f),forcePaint:!!(f&&f.paint&&f.paint!=='auto')})}
   else{const gl=cv.__gl;if(gl){gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)}}
 }
 function mkt3dSchedule(){if(MKT3.raf)return;MKT3.raf=requestAnimationFrame(()=>{MKT3.raf=0;mkt3dDraw()})}
@@ -6594,14 +6759,14 @@ function mktSyncPoseUI(f){
   const vals=[['mk-yaw',f.yaw==null?150:f.yaw,'°'],['mk-pitch',f.pitch==null?7:f.pitch,'°'],['mk-roll',f.roll==null?0:f.roll,'°']];
   for(const [id,v,u] of vals){const el=$('#'+id);if(el&&document.activeElement!==el)el.value=v;const lb=$('#'+id+'-v');if(lb)lb.textContent=Math.round(v)+u}
   const st=$('#mk-3dpos-state');
-  if(st)st.textContent=MKT.kind==='fig'&&MKT3.mesh?'Крутите вьюер или меняйте ползунки — пост обновляется сразу':'Загрузите STL на этом устройстве, чтобы крутить модель';
+  if(st)st.textContent=MKT.kind==='fig'&&MKT3.mesh?'Крутите вьюер или меняйте ползунки — пост обновляется сразу':'Загрузите STL/3MF на этом устройстве, чтобы крутить модель';
 }
 function mkt3dLive(f){
   f=f||mktCur();
   if(!f||MKT.kind!=='fig')return;
   const snap=$('#mk-snap');
   if(snap&&MKT3.mesh&&MKT3.fig===f.id){
-    const ok=mktGL(snap,MKT3.mesh,{yaw:MKT3.yaw,pitch:MKT3.pitch,roll:MKT3.roll,fit:.9,tone:f.tone||'silver',paint:mktFigPaint(f)});
+    const ok=mktGL(snap,MKT3.mesh,{yaw:MKT3.yaw,pitch:MKT3.pitch,roll:MKT3.roll,fit:.9,tone:f.tone||'silver',paint:mktFigPaint(f),forcePaint:!!(f.paint&&f.paint!=='auto')});
     if(ok){delete snap.__mkTrim;MKT3.snap=snap;MKT3.snapFig=f.id}
     mktPoseStore(f);
     mktPreview();
@@ -6646,18 +6811,18 @@ async function mkt3dEnsure(f){
   MKT3.fig=f.id;MKT3.mesh=null;MKT3.msg='loading';MKT3.snap=null;MKT3.snapFig='';mktPoseLoad(f);mkt3dDraw();
   if(hint)hint.textContent='Загружаю модель…';
   const blob=await MKT_DB.get('stl:'+f.id);
-  if(!blob){MKT3.msg='missing';mkt3dDraw();if(hint)hint.textContent='Файл STL остался на другом устройстве';return}
+  if(!blob){MKT3.msg='missing';mkt3dDraw();if(hint)hint.textContent='Файл модели остался на другом устройстве';return}
   try{
-    const mesh=mktParseSTL(await blob.arrayBuffer());
+    const mesh=await mktParseModel(await blob.arrayBuffer(),f.stl&&f.stl.kind);
     if(MKT3.fig!==f.id)return;
     MKT3.mesh=mesh;MKT3.msg='';mktPoseLoad(f);mkt3dDraw();
     if(hint)hint.textContent=mesh.total>mesh.count?'Упрощено для просмотра — крутите пальцем':'Крутите пальцем';
     mkt3dLive(f);mktPreview();mktSyncPoseUI(f);mktPaints();
-  }catch(e){MKT3.msg='bad';mkt3dDraw();if(hint)hint.textContent='Не удалось прочитать STL'}
+  }catch(e){MKT3.msg='bad';mkt3dDraw();if(hint)hint.textContent='Не удалось прочитать файл модели'}
 }
 async function mktShot(auto,keepSrc){
   const f=mktCur();
-  if(!f||MKT.kind!=='fig'||!MKT3.mesh){if(!auto)toast('Сначала загрузите STL');return false}
+  if(!f||MKT.kind!=='fig'||!MKT3.mesh){if(!auto)toast('Сначала загрузите модель');return false}
   const cv=$('#mk-3d');if(!cv)return false;
   const w0=cv.width,h0=cv.height;
   cv.width=960;cv.height=1200;
@@ -8737,7 +8902,7 @@ function mktRenderKind(){
   const empty=$('#mk-empty');
   if(empty)empty.textContent=MKT.kind==='combo'
     ?'Комбо ещё нет. Создайте фигурки, затем нажмите «+ Новое комбо» и выберите 2–4 штуки — цена и выгода посчитаются сами.'
-    :'Своих фигурок ещё нет. Нажмите «+ Новая фигурка», загрузите фото и STL — пост соберётся здесь.';
+    :'Своих фигурок ещё нет. Нажмите «+ Новая фигурка», загрузите фото и STL/3MF — пост соберётся здесь.';
 }
 function mktRenderList(){
   const host=$('#mk-figs');if(!host)return;
@@ -8754,7 +8919,7 @@ function mktRenderList(){
   }else{
     html=arr.map(f=>{
       const src=mktFigThumb(f);
-      const meta=[f.collection?String(f.collection):'',f.cm?f.cm+' см':'',f.price?mktMoney(f.price):'',f.stl?'STL':''].filter(Boolean).join(' · ');
+      const meta=[f.collection?String(f.collection):'',f.cm?f.cm+' см':'',f.price?mktMoney(f.price):'',(f.stl?(f.stl.kind==='3mf'?'3MF':'STL'):'')].filter(Boolean).join(' · ');
       return `<button type="button" class="mkt-fig${f.id===MKT.sel?' on':''}" data-id="${esc(f.id)}"><span class="th">${src?`<img src="${src}" alt="">`:'◇'}</span><span class="tx"><b>${esc(f.name||'Без названия')}</b><small>${esc(meta||'фото и STL')}</small></span></button>`;
     }).join('');
   }
@@ -8884,7 +9049,7 @@ function mktStlUI(){
   $('#mk-stl-name').textContent=f.stl.name||'модель.stl';
   $('#mk-stl-info').textContent=[mktMB(f.stl.size),f.stl.tris?mktNum(f.stl.tris)+' треуг.':''].filter(Boolean).join(' · ');
   const nt=$('#mk-stl-note');
-  if(nt)nt.textContent=MKT_DB.fallback?'Файл сохранён только до перезагрузки: браузер не дал постоянное хранилище.':'Сам STL и полные снимки хранятся на этом устройстве (IndexedDB); через Atom синхронизируются карточки и превью.';
+  if(nt)nt.textContent=MKT_DB.fallback?'Файл сохранён только до перезагрузки: браузер не дал постоянное хранилище.':'Сам файл модели и полные снимки хранятся на этом устройстве (IndexedDB); через Atom синхронизируются карточки и превью.';
   mktTones();mktPaints();mkt3dEnsure(f);
 }
 function mktPicks(){
@@ -9210,7 +9375,7 @@ async function mktAdd(kind){
   persist();renderMkt();
   setTimeout(()=>{const el=$('#mk-item');if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'});
     const n=MKT.kind==='combo'?$('#mk-cname'):$('#mk-name');if(n)n.focus()},140);
-  toast(MKT.kind==='combo'?'Комбо добавлено — отметьте фигурки':'Фигурка добавлена — загрузите фото и STL');
+  toast(MKT.kind==='combo'?'Комбо добавлено — отметьте фигурки':'Фигурка добавлена — загрузите фото и STL/3MF');
 }
 async function mktMakeCombo(){
   if(MKT.kind!=='fig')return;
@@ -9266,41 +9431,43 @@ async function mktDelPhoto(id){
   persist();mktRefresh();
 }
 async function mktUploadSTL(file){
-  if(MKT.kind!=='fig'){toast('STL — только для фигурки');return}
+  if(MKT.kind!=='fig'){toast('3D-модель — только для фигурки');return}
   const f=mktCur();if(!f||!file)return;
-  if(file.size>80*1024*1024){toast('STL больше 80 МБ — не подойдёт');return}
+  if(file.size>80*1024*1024){toast('Файл больше 80 МБ — не подойдёт');return}
   busy(true);
   try{
+    const kind=mktModelKind(file);
     const buf=await file.arrayBuffer();
-    const mesh=mktParseSTL(buf);
-    await MKT_DB.put('stl:'+f.id,new Blob([buf],{type:'model/stl'}));
-    f.stl={name:file.name,size:file.size,tris:mesh.total,added:Date.now()};
+    const mesh=await mktParseModel(buf,kind);
+    await MKT_DB.put('stl:'+f.id,new Blob([buf],{type:kind==='3mf'?'model/3mf':'model/stl'}));
+    f.stl={name:file.name,size:file.size,tris:mesh.total,kind,colors:!!mesh.col,added:Date.now()};
+    if(mesh.col){f.paint='';f.paintStyle=null}
     if(!MK_TONES[f.tone])f.tone='gips';
     if(!String(f.name||'').trim()){const nm=mktPrettyName(file.name);if(nm)f.name=nm.slice(0,40)}
     MKT3.fig=f.id;MKT3.mesh=mesh;MKT3.msg='';
     persist();
     await mktShot(true);
-    mktRefresh();toast('STL загружен: '+mktNum(mesh.total)+' треуг.');
-  }catch(e){toast('Не получилось прочитать STL — файл повреждён или это не STL')}
+    mktRefresh();toast((kind==='3mf'?'3MF загружен':'STL загружен')+': '+mktNum(mesh.total)+' треуг.'+(mesh.col?' · раскраска из файла':' · без материалов'));
+  }catch(e){toast('Не получилось прочитать файл — проверьте STL/3MF')}
   busy(false);
 }
 async function mktDownloadSTL(){
   if(MKT.kind!=='fig')return;
   const f=mktCur();if(!f||!f.stl)return;
   const blob=await MKT_DB.get('stl:'+f.id);
-  if(!blob){toast('Файл STL не найден на этом устройстве');return}
-  return saveFile(safeName(f.stl.name||f.name||'figurka')+'.stl',blob);
+  if(!blob){toast('Файл модели не найден на этом устройстве');return}
+  return saveFile(safeName(f.stl.name||f.name||'figurka'),blob);
 }
 async function mktRemoveSTL(){
   if(MKT.kind!=='fig')return;
   const f=mktCur();if(!f||!f.stl)return;
-  if(!(await confirmBox('Убрать STL?','Модель и её снимок пропадут из карточки. Фото останутся.','Убрать',true)))return;
+  if(!(await confirmBox('Убрать модель?','Модель и её снимок пропадут из карточки. Фото останутся.','Убрать',true)))return;
   f.stl=null;
   if(f.render){const old=f.render;f.render='';if(!store.marketing.figures.some(x=>x!==f&&x.render===old))mktMediaDelete(old)}
   if(f.src==='render')f.src=mktCover(f)?'photo':'render';
   MKT3.fig='';MKT3.mesh=null;MKT3.msg='';
   try{await MKT_DB.del('stl:'+f.id)}catch(e){}
-  persist();mktRefresh();toast('STL убран');
+  persist();mktRefresh();toast('Модель убрана');
 }
 async function mktExport(format){
   const item=mktCur();
@@ -9451,7 +9618,7 @@ async function mktMeshFor(f){
   if(!f||!f.stl)return null;
   if(MKT3.fig===f.id&&MKT3.mesh)return MKT3.mesh;
   const blob=await MKT_DB.get('stl:'+f.id);if(!blob)return null;
-  return mktParseSTL(await blob.arrayBuffer());
+  return await mktParseModel(await blob.arrayBuffer(),f.stl&&f.stl.kind);
 }
 let MKT_RENDERC=null,MKT_RENDERQ=Promise.resolve();
 function mktRenderFigureBlob(f,mesh,tone){
@@ -9462,7 +9629,7 @@ function mktRenderFigureBlob(f,mesh,tone){
       }
       const cv=MKT_RENDERC;
       let ok=false;
-      try{ok=mktGL(cv,mesh,{yaw:(+f.yaw||150)*MKT_DEG,pitch:(+f.pitch||7)*MKT_DEG,roll:(+f.roll||0)*MKT_DEG,fit:.9,tone:tone||f.tone,paint:mktFigPaint(f)})}catch(e){}
+      try{ok=mktGL(cv,mesh,{yaw:(+f.yaw||150)*MKT_DEG,pitch:(+f.pitch||7)*MKT_DEG,roll:(+f.roll||0)*MKT_DEG,fit:.9,tone:tone||f.tone,paint:mktFigPaint(f),forcePaint:!!(f.paint&&f.paint!=='auto')})}catch(e){}
       const gl=cv.__gl;
       if(ok&&gl&&!gl.isContextLost()){cv.toBlob(b=>b?res(b):rej(new Error('png')),'image/png');return}
       if(gl&&gl.isContextLost()){MKT_RENDERC=null;continue}
@@ -9476,8 +9643,8 @@ function mktRenderFigureBlob(f,mesh,tone){
 }
 async function mktLibIngest(fileList){
   if(MKT_LIB.busy){toast('Импорт уже идёт');return}
-  const list=[...fileList].filter(f=>/\.stl$/i.test(f.name)||/stl/i.test(f.type||''));
-  if(!list.length){toast('Выберите STL-файлы');return}
+  const list=[...fileList].filter(f=>/\.(stl|3mf)$/i.test(f.name)||/stl|3mf/i.test(f.type||''));
+  if(!list.length){toast('Выберите STL или 3MF файлы');return}
   MKT_LIB.busy=true;MKT_LIB.stop=false;
   const stop=$('#mk-lib-stop');if(stop){stop.hidden=false;stop.textContent='Остановить'}
   const col=String($('#mk-lib-col').value||'').trim();
@@ -9493,12 +9660,14 @@ async function mktLibIngest(fileList){
     mktLibProg('Импорт '+(i+1)+' / '+list.length+' · '+file.name);
     try{
       if(file.size>80*1024*1024)throw new Error('файл больше 80 МБ');
+      const kind=mktModelKind(file);
       const buf=await file.arrayBuffer();
-      const mesh=mktParseSTL(buf);
-      if(!mesh||!mesh.count)throw new Error('пустой или повреждённый STL');
+      const mesh=await mktParseModel(buf,kind);
+      if(!mesh||!mesh.count)throw new Error('пустой или повреждённый файл');
       const fig=mktNewFigure({name:(mktPrettyName(file.name)||'Фигурка').slice(0,40),tone:'gips',collection:col,tpl:tpl,fmt:fmt});
-      await MKT_DB.put('stl:'+fig.id,new Blob([buf],{type:'model/stl'}));
-      fig.stl={name:file.name,size:file.size,tris:mesh.total,added:Date.now()};
+      await MKT_DB.put('stl:'+fig.id,new Blob([buf],{type:kind==='3mf'?'model/3mf':'model/stl'}));
+      fig.stl={name:file.name,size:file.size,tris:mesh.total,kind,colors:!!mesh.col,added:Date.now()};
+      if(mesh.col){fig.paint='';fig.paintStyle=null}
       const blob=await mktRenderFigureBlob(fig,mesh,fig.tone);
       fig.render=await mktStoreImg(blob,'render',1200);
       fig.src='render';mktSnapInvalidate(fig);
@@ -9591,7 +9760,7 @@ async function mktLibSeries(){
     const csv=rows.map(r=>r.map(mktCsvCell).join(';')).join('\r\n');
     files.push({name:'подписи.csv',data:new TextEncoder().encode('\ufeff'+csv)});
     busy(false);
-    if(!n){toast('Не получилось: нужен STL и хотя бы одно покрытие');return}
+    if(!n){toast('Не получилось: нужна модель и хотя бы одно покрытие');return}
     return saveFile('серия-покрытий-'+new Date().toISOString().slice(0,10)+'.zip',buildZip(files));
   }catch(e){busy(false);toast('Не получилось собрать серию')}
   finally{MKT.kind=kind0}
@@ -9755,7 +9924,7 @@ function mktBind3D(){
 async function mktBuildViews(){
   const f=mktCur();
   if(!f||MKT.kind!=='fig'){toast('Выберите фигурку');return}
-  if(!f.stl){toast('Для витрины нужен STL-файл фигурки');return}
+  if(!f.stl){toast('Для витрины нужна STL/3MF-модель фигурки');return}
   busy(true);
   try{
     const mesh=await mktMeshFor(f);if(!mesh){toast('Не удалось прочитать модель');busy(false);return}
@@ -9830,7 +9999,7 @@ function initMkt(){
   on('#mk-accent-reset','click',()=>{const item=mktCur();if(!item)return;item.accent='';persist();mktFillDesign();mktDraw();mktTilesSoon()});
   on('#mk-src','click',e=>{
     const b=e.target.closest('button');if(!b)return;const item=mktCur();if(!item)return;
-    if(b.dataset.v==='render'&&!item.render){toast('Сначала загрузите STL и сделайте снимок 3D');return}
+    if(b.dataset.v==='render'&&!item.render){toast('Сначала загрузите модель и сделайте снимок 3D');return}
     item.src=b.dataset.v;persist();mktFillDesign();mktDraw();mktTilesSoon();
   });
   on('#mk-zoom','input',e=>{const item=mktCur();if(!item)return;item.zoom=(+e.target.value)/100;$('#mk-zoom-v').textContent=e.target.value+'%';mktTouch();mktPreview();mktTilesSoon()});
