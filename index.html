@@ -684,8 +684,43 @@ input[type=checkbox]{accent-color:var(--accent)}
 .mkt-copy{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 .mkt-text{width:100%;min-height:132px;resize:vertical;font:12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--sand-2);border-radius:12px;padding:10px;border:0;color:var(--ink)}
 .mkt-note{font-size:12px;color:var(--ink-3);margin:4px 0 0}
+/* коллекция, пакетная работа, ракурсы */
+.mkt-modal{position:fixed;inset:0;z-index:80;background:rgba(12,11,9,.62);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:14px}
+.mkt-modal[hidden]{display:none}
+.mkt-modal-box{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.35);width:100%;max-width:980px;max-height:92vh;overflow:auto;padding:16px 16px 18px}
+.mkt-lib-top{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 10px}
+.mkt-lib-top input[type=search]{flex:1 1 220px;min-width:160px;border:0;background:var(--sand-2);border-radius:12px;padding:10px 12px;font:inherit;font-size:14px;color:var(--ink)}
+.mkt-lib-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-height:46vh;overflow:auto;padding:2px 4px 4px 2px}
+.mkt-lib-item{position:relative;display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 26px 8px 8px;cursor:pointer;background:var(--sand-2);min-height:60px}
+.mkt-lib-item.on{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 30%,transparent)}
+.mkt-lib-item .th{width:44px;height:44px;border-radius:8px;background:var(--surface);display:grid;place-items:center;overflow:hidden;flex:none;font-size:16px;color:var(--ink-3)}
+.mkt-lib-item .th img{width:100%;height:100%;object-fit:cover;display:block}
+.mkt-lib-item .tx{min-width:0;flex:1}
+.mkt-lib-item b{display:block;font-size:12.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mkt-lib-item small{display:block;font-size:11px;line-height:1.25;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.mkt-lib-item input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px;flex:none;margin:0}
+.mkt-lib-item .go{position:absolute;right:4px;top:4px;min-width:0;padding:2px 6px;font-size:11px;opacity:.55}
+.mkt-lib-item .go:hover{opacity:1}
+.mkt-lib-batch{border-top:1px solid var(--line);margin-top:12px;padding-top:10px;display:flex;flex-direction:column;gap:8px}
+.mkt-lib-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;align-items:end}
+.mkt-lib-row .f{margin:0}
+.mkt-lib-tones{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.mkt-lib-tones label{display:inline-flex;align-items:center;gap:5px;background:var(--sand-2);border-radius:999px;padding:5px 9px;font-size:12px;color:var(--ink);cursor:pointer}
+.mkt-lib-tones label.on{background:var(--btn);color:var(--btn-ink)}
+.mkt-lib-tones i{width:11px;height:11px;border-radius:50%;display:inline-block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.mkt-poses{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}
+.mkt-poses button{border:1px solid var(--line);background:var(--sand-2);border-radius:999px;padding:5px 11px;font:inherit;font-size:12px;color:var(--ink);cursor:pointer;min-height:32px}
+.mkt-poses button:active{background:var(--btn);color:var(--btn-ink)}
+.mkt-modal-sum{font-size:12px;color:var(--ink-3);margin-top:4px}
+body.mkt-lib-open{overflow:hidden}
 @media (max-width:919px){
   #tab-marketing.mkt-no-item>.grid2>.sticky{order:2}
+}
+@media (max-width:640px){
+  .mkt-modal{align-items:flex-end;padding:0}
+  .mkt-modal-box{max-height:94vh;border-radius:20px 20px 0 0;padding:14px}
+  .mkt-lib-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-height:42vh}
+  .mkt-lib-row{grid-template-columns:1fr 1fr}
 }
 .mkt-audit{display:flex;flex-direction:column;gap:4px;margin:6px 0 0}
 .mkt-audit-item{display:flex;gap:8px;font-size:12.5px;line-height:1.3;color:var(--ink-2);align-items:flex-start}
@@ -1192,15 +1227,16 @@ button.mkt-var-item:hover{background:var(--sand)}
             </div>
           </div>
         </div>
-        <div class="btns" style="margin-top:12px"><button class="btn pri sm" type="button" id="mk-dl">Скачать PNG</button><button class="btn sm" type="button" id="mk-dl-all">Все форматы · ZIP</button></div>
+        <div class="btns" style="margin-top:12px"><button class="btn pri sm" type="button" id="mk-dl">Скачать PNG</button><button class="btn sm" type="button" id="mk-dl-all">Все форматы · ZIP</button><button class="btn sm" type="button" id="mk-share">Поделиться</button></div>
         <p class="hint" id="mk-move-hint" hidden>Двигайте модель на макете пальцем, щипок — масштаб, два пальца — поворот 3D. Всё сохраняется само.</p>
         <p class="hint">Формат — под площадку. «Интерфейс» показывает, как пост увидят в ленте, сторис или в объявлении Авито. «Зоны» — безопасные поля.</p>
       </div>
     </div>
     <div class="stack">
       <div class="card">
-        <div class="sec-h"><span class="eyebrow">Мастерская</span><h2>Фигурки и комбо</h2><p>Карточка фигурки или комбо из нескольких, затем оформление под Авито, Instagram, сторис и печать.</p></div>
+        <div class="sec-h"><span class="eyebrow">Мастерская</span><h2>Фигурки и комбо</h2><p>Карточка фигурки или комбо, оформление под Авито, Instagram, сторис и печать. «Коллекция» — импорт STL пачкой, серии, покрытия и пакетный экспорт.</p></div>
         <label class="f"><span>Мастерская / аккаунт</span><input type="text" id="mk-handle" maxlength="30" placeholder="@my_figures" autocomplete="off"></label>
+        <div class="btns" style="margin-top:8px"><button class="btn sm" type="button" id="mk-lib-open">Коллекция · <span id="mk-lib-n">0</span></button><span class="meta" style="align-self:center">поиск, серии, пакетная обработка</span></div>
         <div class="seg" id="mk-kind"><button type="button" data-k="fig">Фигурки</button><button type="button" data-k="combo">Комбо</button></div>
         <div class="mkt-figs" id="mk-figs" style="margin-top:10px"></div>
         <div class="btns"><button class="btn pri sm" type="button" id="mk-add">+ Новая фигурка</button></div>
@@ -1208,9 +1244,10 @@ button.mkt-var-item:hover{background:var(--sand)}
       </div>
 
       <div class="card" id="mk-item" hidden>
-        <div class="row-h"><div class="sec-h" style="margin:0"><span class="eyebrow" id="mk-item-eyebrow">Фигурка</span><h2 id="mk-item-h">Новая фигурка</h2></div><div class="btns"><button class="btn sm" type="button" id="mk-to-combo" hidden>В комбо</button><button class="btn sm dng" type="button" id="mk-item-del">Удалить</button></div></div>
+        <div class="row-h"><div class="sec-h" style="margin:0"><span class="eyebrow" id="mk-item-eyebrow">Фигурка</span><h2 id="mk-item-h">Новая фигурка</h2></div><div class="btns"><span class="meta" id="mk-nav" style="align-self:center"></span><button class="btn sm ghost" type="button" id="mk-prev" aria-label="Предыдущая">‹</button><button class="btn sm ghost" type="button" id="mk-next" aria-label="Следующая">›</button><button class="btn sm" type="button" id="mk-to-combo" hidden>В комбо</button><button class="btn sm dng" type="button" id="mk-item-del">Удалить</button></div></div>
         <div id="mk-fields-fig">
           <label class="f"><span>Название</span><input type="text" id="mk-name" maxlength="40" placeholder="Дракон Игнис" autocomplete="off"></label>
+          <label class="f"><span>Серия / коллекция</span><input type="text" id="mk-collection" maxlength="30" placeholder="Герои полки" autocomplete="off"></label>
           <div class="row">
             <label class="f"><span>Размер, см</span><input type="text" id="mk-cm" maxlength="8" inputmode="decimal" placeholder="12" autocomplete="off"></label>
             <label class="f"><span>Цена, ₽</span><input type="text" id="mk-price" maxlength="12" inputmode="decimal" placeholder="2 900" autocomplete="off"></label>
@@ -1237,14 +1274,16 @@ button.mkt-var-item:hover{background:var(--sand)}
         </div>
 
         <div id="mk-stl-box-wrap">
-          <div class="lbl">STL-файл</div>
+          <div class="lbl">STL-файл <span class="meta">гипс и покрытия</span></div>
           <div id="mk-stl-empty">
-            <div class="btns"><button class="btn pri sm" type="button" id="mk-stl-add">Загрузить STL</button><span class="meta" style="align-self:center">.stl до 80 МБ</span></div>
-            <p class="hint">STL превратится в 3D-модель: её можно крутить и снимать в пост.</p>
+            <div class="btns"><button class="btn pri sm" type="button" id="mk-stl-add">Загрузить STL</button><button class="btn sm" type="button" id="mk-stl-multi">Импорт нескольких</button><span class="meta" style="align-self:center">.stl до 80 МБ</span></div>
+            <input type="file" id="mk-stl-multi-file" accept=".stl,model/stl,application/sla,application/octet-stream" multiple hidden>
+            <p class="hint">STL превратится в 3D-модель: её можно крутить и снимать в пост. Несколько файлов сразу — в «Коллекции».</p>
           </div>
           <div id="mk-stl-box" hidden>
             <div class="mkt-3d-wrap" id="mk-3d-wrap"><canvas id="mk-3d" class="mkt-3d"></canvas><span class="mkt-3d-hint" id="mk-3d-hint">Крутите пальцем</span></div>
             <div class="mkt-stl-row"><b id="mk-stl-name"></b><span id="mk-stl-info"></span></div>
+            <div class="lbl" style="margin-top:12px">Материал и покрытие</div>
             <div class="mkt-tones" id="mk-tones"></div>
             <div class="btns" style="margin-top:10px">
               <button class="btn pri sm" type="button" id="mk-shot">Снимок 3D → в пост</button>
@@ -1252,14 +1291,14 @@ button.mkt-var-item:hover{background:var(--sand)}
               <button class="btn sm" type="button" id="mk-stl-reset">Сбросить ракурс</button>
               <button class="btn sm dng" type="button" id="mk-stl-del">Убрать STL</button>
             </div>
-            <p class="hint" id="mk-stl-note">Сам файл хранится на этом устройстве; в общие данные Atom уходят превью и карточка.</p>
+            <p class="hint" id="mk-stl-note">Сам STL и полные снимки хранятся на этом устройстве (IndexedDB); через Atom синхронизируются карточки и превью.</p>
           </div>
           <input type="file" id="mk-stl-file" accept=".stl,model/stl,application/sla,application/octet-stream" hidden>
         </div>
       </div>
 
       <div class="card" id="mk-design" hidden>
-        <div class="sec-h"><span class="eyebrow">Оформление</span><h2>Макет</h2><p>30 макетов в шести стилях: базовые, новогодние, неоновая серия под разные ситуации, брендинг из видео и ещё пара экспериментов. Модель двигается и крутится прямо в макете.</p></div>
+        <div class="sec-h"><span class="eyebrow">Оформление</span><h2>Макет</h2><p>30 макетов в шести стилях: базовые, новогодние, неоновая серия, брендинг из видео и эксперименты. Модель двигается и крутится прямо в макете, покрытие — «гипс», «состаренный», «мрамор» и другие.</p></div>
         <div class="lbl" style="margin-top:0">Макет</div>
         <div class="seg" id="mk-tplcat" style="margin:0 0 8px"></div>
         <div class="mkt-tpls" id="mk-tpls"></div>
@@ -1295,6 +1334,7 @@ button.mkt-var-item:hover{background:var(--sand)}
             <label class="f"><span>Наклон <b id="mk-pitch-v">7°</b></span><input type="range" id="mk-pitch" min="-60" max="60" step="5" value="7"></label>
             <label class="f"><span>Крен <b id="mk-roll-v">0°</b></span><input type="range" id="mk-roll" min="-45" max="45" step="5" value="0"></label>
           </div>
+          <div class="mkt-poses" id="mk-poses"><button type="button" data-pose="front">Фронт</button><button type="button" data-pose="three">3/4</button><button type="button" data-pose="side">Профиль</button><button type="button" data-pose="back">Спина</button><button type="button" data-pose="top">Сверху</button></div>
           <div class="btns"><button class="btn sm" type="button" id="mk-3d-reset">Сбросить 3D</button><span class="meta" id="mk-3dpos-state" style="align-self:center"></span></div>
           <p class="hint">Модель крутится прямо в посте: ползунки или два пальца на макете (щипок — масштаб). Композиция и тень пересобираются сразу.</p>
         </div>
@@ -1320,6 +1360,41 @@ button.mkt-var-item:hover{background:var(--sand)}
         <div class="mkt-copy"><button class="btn sm" type="button" id="mk-copy-insta">Скопировать подпись</button></div>
         <p class="mkt-note">Текст меняется вместе с карточкой. Для комбо в объявление попадёт состав и выгода.</p>
       </div>
+    </div>
+  </div>
+
+  <div class="mkt-modal" id="mk-lib" hidden>
+    <div class="mkt-modal-box" role="dialog" aria-modal="true" aria-label="Коллекция фигурок">
+      <div class="row-h">
+        <div class="sec-h" style="margin:0"><span class="eyebrow">Коллекция</span><h2>Все фигурки</h2><p class="mkt-modal-sum" id="mk-lib-sum"></p></div>
+        <button class="btn sm ghost" type="button" id="mk-lib-x">Закрыть</button>
+      </div>
+      <div class="mkt-lib-top">
+        <input type="search" id="mk-lib-q" placeholder="Поиск: название, серия, покрытие" autocomplete="off">
+        <button class="btn pri sm" type="button" id="mk-lib-import">+ Импорт STL</button>
+        <button class="btn sm dng" type="button" id="mk-lib-stop" hidden>Остановить</button>
+        <input type="file" id="mk-lib-files" accept=".stl,model/stl,application/sla,application/octet-stream" multiple hidden>
+        <span class="meta" id="mk-lib-progress"></span>
+      </div>
+      <div class="mkt-lib-grid" id="mk-lib-grid"></div>
+      <div class="mkt-lib-batch">
+        <div class="row-h" style="margin:0"><span class="lbl" style="margin:0">Выбрано: <b id="mk-lib-sel">0</b></span>
+          <div class="btns"><button class="btn sm ghost" type="button" id="mk-lib-all">Выбрать все</button><button class="btn sm ghost" type="button" id="mk-lib-none">Снять</button></div>
+        </div>
+        <div class="mkt-lib-row">
+          <label class="f"><span>Серия (импорт / выбранным)</span><input type="text" id="mk-lib-col" maxlength="30" placeholder="Герои полки" autocomplete="off"></label>
+          <label class="f"><span>Макет</span><select id="mk-lib-tpl"><option value="">не менять</option></select></label>
+          <label class="f"><span>Формат</span><select id="mk-lib-fmt"><option value="">не менять</option></select></label>
+          <button class="btn sm" type="button" id="mk-lib-apply">Применить</button>
+        </div>
+        <div class="mkt-lib-row">
+          <div class="f" style="grid-column:1/-1"><span class="lbl" style="margin:0">Серия по покрытиям</span><div class="mkt-lib-tones" id="mk-lib-tones"></div></div>
+          <button class="btn sm" type="button" id="mk-lib-series">Серия по покрытиям</button>
+          <button class="btn sm pri" type="button" id="mk-lib-export">Экспорт выбранных · ZIP</button>
+          <button class="btn sm dng" type="button" id="mk-lib-del">Удалить</button>
+        </div>
+      </div>
+      <p class="hint">Импорт: выберите несколько STL — приложение создаст карточки, снимки 3D и разложит их по серии. Экспорт: PNG + подписи в ZIP. Сам STL хранится на этом устройстве, карточки и превью синхронизируются через Atom.</p>
     </div>
   </div>
 </section>
@@ -5511,11 +5586,20 @@ function bindInsert(){
    девять макетов 2026 года, 3D-снимок из STL, готовые тексты объявлений и подписей. Фото и снимки
    лежат в store.media (общие через Atom), сам STL — в IndexedDB на этом устройстве. */
 const MK_TONES={
+  gips:{n:'Гипс',css:'#EDE8DF',c:[.93,.92,.88],spec:.10},
+  'gips-old':{n:'Состаренный гипс',css:'#D6C9B4',c:[.82,.76,.66],spec:.10},
+  marble:{n:'Мрамор',css:'#E3E0D8',c:[.90,.89,.85],spec:.24},
+  terracotta:{n:'Терракота',css:'#B56A4A',c:[.66,.42,.32],spec:.16},
   silver:{n:'Серебро',css:'#C9CACE',c:[.80,.80,.83],spec:.62},
   graphite:{n:'Графит',css:'#4C4D52',c:[.24,.25,.28],spec:.85},
   bronze:{n:'Бронза',css:'#B07A45',c:[.70,.48,.27],spec:.70},
-  white:{n:'Белый',css:'#EDEDEA',c:[.93,.93,.92],spec:.30}
+  white:{n:'Матовый белый',css:'#EDEDEA',c:[.93,.93,.92],spec:.30}
 };
+function mktToneName(t){return (MK_TONES[t]||MK_TONES.gips).n}
+function mktFinishName(t){
+  const map={gips:'гипс','gips-old':'состаренный гипс',marble:'мрамор',terracotta:'терракота',silver:'серебро',graphite:'графит',bronze:'бронза',white:'матовый белый'};
+  return map[t]||String(t||'');
+}
 const MK_FMTS={
   avito:{n:'Авито 4:3',w:1200,h:900,chrome:'avito',hint:'главное фото объявления'},
   avito11:{n:'Авито 1:1',w:1200,h:1200,chrome:'avito',hint:'квадрат для галереи'},
@@ -5578,8 +5662,8 @@ const MKT_DB={db:null,mem:new Map(),fallback:false,
     if(this.db)return Promise.resolve(this.db);
     if(!window.indexedDB)return Promise.reject(new Error('no-idb'));
     return new Promise((res,rej)=>{
-      const rq=indexedDB.open('cenniki-stl',1);
-      rq.onupgradeneeded=()=>{const db=rq.result;if(!db.objectStoreNames.contains('files'))db.createObjectStore('files')};
+      const rq=indexedDB.open('cenniki-stl',2);
+      rq.onupgradeneeded=()=>{const db=rq.result;if(!db.objectStoreNames.contains('files'))db.createObjectStore('files');if(!db.objectStoreNames.contains('media'))db.createObjectStore('media')};
       rq.onsuccess=()=>{this.db=rq.result;res(this.db)};
       rq.onerror=()=>rej(rq.error||new Error('idb'));
       rq.onblocked=()=>rej(new Error('idb-blocked'));
@@ -5593,7 +5677,10 @@ const MKT_DB={db:null,mem:new Map(),fallback:false,
     try{const db=await this.open();const b=await new Promise((res,rej)=>{const tx=db.transaction('files','readonly');const rq=tx.objectStore('files').get(k);rq.onsuccess=()=>res(rq.result||null);rq.onerror=()=>rej(rq.error)});return b||this.mem.get(k)||null}
     catch(e){return this.mem.get(k)||null}
   },
-  async del(k){try{const db=await this.open();await new Promise((res,rej)=>{const tx=db.transaction('files','readwrite');tx.objectStore('files').delete(k);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})}catch(e){}this.mem.delete(k)}
+  async del(k){try{const db=await this.open();await new Promise((res,rej)=>{const tx=db.transaction('files','readwrite');tx.objectStore('files').delete(k);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})}catch(e){}this.mem.delete(k)},
+  async putMedia(k,v){const db=await this.open();return new Promise((res,rej)=>{const tx=db.transaction('media','readwrite');tx.objectStore('media').put(v,k);tx.oncomplete=()=>res(true);tx.onerror=()=>rej(tx.error)})},
+  async getMedia(k){try{const db=await this.open();return await new Promise((res,rej)=>{const tx=db.transaction('media','readonly');const rq=tx.objectStore('media').get(k);rq.onsuccess=()=>res(rq.result||null);rq.onerror=()=>rej(rq.error)})}catch(e){return null}},
+  async delMedia(k){try{const db=await this.open();await new Promise((res,rej)=>{const tx=db.transaction('media','readwrite');tx.objectStore('media').delete(k);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})}catch(e){}}
 };
 
 /* ---------- данные ---------- */
@@ -5608,11 +5695,11 @@ function mktEnsure(){
 }
 function mktFixFig(f){
   if(!Array.isArray(f.photos))f.photos=[];
-  if(!MK_TONES[f.tone])f.tone='silver';
+  if(!MK_TONES[f.tone])f.tone='gips';
   if(!f.tpl){f.tpl=(f.bg==='graphite'||f.bg==='light')?f.bg:'red'}
   if(!MK_TPLS.some(t=>t.k===f.tpl))f.tpl='red';
   if(!MK_FMTS[f.fmt])f.fmt='ig45';
-  if(f.accent==null)f.accent='';if(f.badge==null)f.badge='';if(f.kicker==null)f.kicker='';
+  if(f.accent==null)f.accent='';if(f.badge==null)f.badge='';if(f.kicker==null)f.kicker='';if(f.collection==null)f.collection='';
   if(f.postTitle==null)f.postTitle='';if(f.postSub==null)f.postSub='';if(f.oldPrice==null)f.oldPrice='';if(f.caption==null)f.caption='';
   if(!f.cta)f.cta='Забрать фигурку';
   if(f.zoom==null)f.zoom=1;if(f.ox==null)f.ox=0;if(f.oy==null)f.oy=0;
@@ -5633,7 +5720,7 @@ function mktFixCombo(c){
 }
 function mktNewFigure(over){
   return Object.assign({id:uid(),name:'',cm:'',price:'',oldPrice:'',desc:'',kicker:'',postTitle:'',postSub:'',
-    cta:'Забрать фигурку',badge:'',accent:'',photos:[],cover:'',render:'',stl:null,tone:'silver',
+    cta:'Забрать фигурку',badge:'',accent:'',collection:'',photos:[],cover:'',render:'',stl:null,tone:'gips',
     tpl:'red',fmt:'ig45',src:'render',zoom:1,ox:0,oy:0,yaw:150,pitch:7,roll:0,rot:0,flip:false,logo:false,chrome:true,caption:''},over||{});
 }
 function mktNewCombo(over){
@@ -5693,7 +5780,10 @@ function mktFacts(item){
   const off=(old>price&&price)?Math.round((1-price/old)*100):0;
   const benefit=old>price?old-price:0;
   const figs=isCombo?(item.items||[]).map(mktFigById).filter(Boolean):[];
-  return {rawName,name,cm,price,old,off,benefit,desc,isCombo,figs,handle:mktHandle(),user:mktUser()};
+  const collection=String(item.collection||'').trim();
+  const tone=String(item.tone||'gips');
+  const finish=isCombo?'':mktFinishName(tone);
+  return {rawName,name,cm,price,old,off,benefit,desc,isCombo,figs,collection,tone,finish,handle:mktHandle(),user:mktUser()};
 }
 function mktPlural(n,forms){
   n=Math.abs(Math.round(+n||0));const a=n%100,b=a%10;
@@ -5707,27 +5797,27 @@ function mktPriceLineText(f){
 }
 function mktDescLine(f){
   if(f.desc)return f.desc;
-  return [f.cm?f.cm+' см':'','ручная работа, каждая фигурка получается особенной'].filter(Boolean).join(' · ');
+  return [f.cm?f.cm+' см':'',f.finish||'', 'ручная работа, каждая фигурка получается особенной'].filter(Boolean).join(' · ');
 }
 function mktTitleVariants(item){
   const f=mktFacts(item),out=[];
-  const suffix=[f.cm?f.cm+' см':'','ручная работа'].filter(Boolean).join(' · ');
+  const suffix=[f.cm?f.cm+' см':'',f.finish||'','ручная работа'].filter(Boolean).join(' · ');
   if(f.isCombo){
     out.push({t:'Собери свою коллекцию выгоднее',s:[f.figs.length?(f.figs.length+' '+mktPlural(f.figs.length,['фигурка','фигурки','фигурок'])):'несколько фигурок','одна цена',f.benefit?'выгода '+f.benefit+' ₽':''].filter(Boolean).join(' · ')});
     out.push({t:'Комбо, которое хочется забрать целиком',s:f.figs.map(x=>mktPrettyName(x.name)).filter(Boolean).join(' + ').slice(0,90)});
     out.push({t:'Подарок, который останется на полке',s:'Набор фигурок ручной работы'+ (f.cm?' · '+f.cm+' см':'')});
   }else{
     out.push({t:f.name+' — герой для твоей полки',s:mktDescLine(f).slice(0,90)});
-    out.push({t:'Подарок, который не забудут',s:[f.name,suffix].filter(Boolean).join(' · ').slice(0,90)});
+    out.push({t:'Подарок, который не забудут',s:[f.name,f.collection?'серия «'+f.collection+'»':'',suffix].filter(Boolean).join(' · ').slice(0,90)});
     if(f.off)out.push({t:f.name+' — сейчас −'+f.off+'%',s:'Было '+f.old.toLocaleString('ru-RU')+' ₽, сейчас '+f.price.toLocaleString('ru-RU')+' ₽'});
-    else out.push({t:f.name+' — ручная работа',s:[f.cm?f.cm+' см':'','каждая фигурка получается особенной'].filter(Boolean).join(' · ')});
+    else out.push({t:f.name+' — ручная работа',s:[f.cm?f.cm+' см':'',f.finish||'','каждая фигурка получается особенной'].filter(Boolean).join(' · ')});
   }
   return out.map(v=>({t:v.t.slice(0,60),s:(v.s||'').slice(0,90)}));
 }
 function mktCaptionVariants(item){
   const f=mktFacts(item),price=mktPriceLineText(f),tag='#фигурки #ручнаяработа #подарок #интерьер #коллекция #3дпечать';
   const comp=f.isCombo&&f.figs.length?('В наборе: '+f.figs.map(x=>mktPrettyName(x.name)).filter(Boolean).join(' · ')):'';
-  const descLine=f.desc||[f.cm?f.cm+' см':'','ручная работа, каждая фигурка получается особенной'].filter(Boolean).join(' · ');
+  const descLine=[f.collection?'Серия «'+f.collection+'»':'',f.desc||[f.cm?f.cm+' см':'',f.finish||'','ручная работа, каждая фигурка получается особенной'].filter(Boolean).join(' · ')].filter(Boolean).join(' · ');
   const c1=['Смотри, какой '+f.name+' получился 👀',descLine,price,'Напиши «хочу» — расскажу про наличие и бережно упакую.',f.handle,tag];
   const c2=['Ищешь подарок, который не забудут? Вот '+f.name,descLine,price,'Соберу в подарок: упакую и добавлю открытку.',f.handle,tag];
   const c3=['Новая работа в мастерской: '+f.name,comp||descLine,price,'Забрать можно в директ — подскажу по срокам и доставке.',f.handle,tag];
@@ -5792,31 +5882,43 @@ function mktBenefit(c){const old=mktPriceNum(c.oldPrice)||mktComboOld(c),p=mktPr
 
 /* ---------- картинки ---------- */
 function mktImgNow(id){const c=id&&MK_IMGS[id];return c&&c.ok?c.im:null}
-function mktImgLoad(id){
-  return new Promise(res=>{
-    if(!id)return res(null);
-    const c=MK_IMGS[id];
-    if(c&&c.ok)return res(c.im);
-    if(c&&c.bad)return res(null);
-    const m=mediaGet(id);if(!m){MK_IMGS[id]={ok:false,bad:true,im:null};return res(null)}
-    const keys=Object.keys(MK_IMGS);
-    if(keys.length>14)for(const k of keys.slice(0,keys.length-14))delete MK_IMGS[k];
-    const rec=MK_IMGS[id]={ok:false,bad:false,im:null};
+async function mktImgLoad(id){
+  if(!id)return null;
+  const c=MK_IMGS[id];
+  if(c&&c.ok)return c.im;
+  if(c&&c.bad)return null;
+  const m=mediaGet(id);if(!m){MK_IMGS[id]={ok:false,bad:true,im:null};return null}
+  let src=m.src;
+  if(!src){try{src=await MKT_DB.getMedia(id)}catch(e){}}
+  if(!src)src=m.t||'';
+  if(!src){MK_IMGS[id]={ok:false,bad:true,im:null};return null}
+  const keys=Object.keys(MK_IMGS);
+  if(keys.length>14)for(const k of keys.slice(0,keys.length-14))delete MK_IMGS[k];
+  const rec=MK_IMGS[id]={ok:false,bad:false,im:null};
+  return await new Promise(res=>{
     const im=new Image();
     rec.im=im;
     im.onload=()=>{rec.ok=true;mktPreview();mktTilesSoon();res(im)};
     im.onerror=()=>{rec.bad=true;res(null)};
-    im.src=m.src;
+    im.src=src;
   });
 }
 async function mktStoreImg(blob,kind,max){
   const r=await shrinkImage(blob,max,kind==='render'?'image/png':'image/jpeg');
   let th='';
-  try{th=(await shrinkImage(blob,320,kind==='render'?'image/png':'image/jpeg')).dataUrl}catch(e){}
+  try{th=(await shrinkImage(blob,240,'image/webp')).dataUrl}catch(e){}
   const id='m'+uid();
-  store.media[id]={src:r.dataUrl,w:r.w,h:r.h,kind};
-  if(th)store.media[id].t=th;
+  const meta={w:r.w,h:r.h,kind};if(th)meta.t=th;
+  let stored=false;
+  try{await MKT_DB.putMedia(id,r.dataUrl);stored=true}catch(e){}
+  if(!stored)meta.src=r.dataUrl;
+  store.media[id]=meta;
   return id;
+}
+function mktMediaDelete(id){
+  if(!id)return;
+  delete store.media[id];delete MK_IMGS[id];
+  try{MKT_DB.delMedia(id)}catch(e){}
 }
 async function mktPreloadItem(item){
   const ids=[];
@@ -5998,7 +6100,7 @@ async function mktSave3DNow(f){
     if(!blob)return;
     const old=f.render;
     f.render=await mktStoreImg(blob,'render',1200);
-    if(old&&old!==f.render&&!store.marketing.figures.some(x=>x!==f&&x.render===old)&&!store.tags.some(t=>t.photo===old))delete store.media[old];
+    if(old&&old!==f.render&&!store.marketing.figures.some(x=>x!==f&&x.render===old)&&!store.tags.some(t=>t.photo===old))mktMediaDelete(old);
     persist();mktPhotos();mktFigList();
   }catch(e){}
 }
@@ -6036,7 +6138,7 @@ async function mktShot(auto,keepSrc){
     const old=f.render;
     f.render=await mktStoreImg(blob,'render',1200);
     if(!keepSrc)f.src='render';
-    if(old&&old!==f.render&&!store.marketing.figures.some(x=>x!==f&&x.render===old)&&!store.tags.some(t=>t.photo===old))delete store.media[old];
+    if(old&&old!==f.render&&!store.marketing.figures.some(x=>x!==f&&x.render===old)&&!store.tags.some(t=>t.photo===old))mktMediaDelete(old);
     persist();mktPhotos();mktRefresh();
     if(!auto)toast('Снимок 3D — теперь он в посте');
     return true;
@@ -7311,7 +7413,7 @@ function mkNeonTexts(ctx,W,H,o,A,place){
     mkText(ctx,t.kicker,x,y,{size:U*.019,weight:800,color:'#FF4FD8',caps:true,maxLines:1});y+=U*.03;
     const tS=land?U*.075:U*.068;
     y+=mkText(ctx,t.title,x,y+tS*.8,{size:tS,weight:900,color:'#fff',maxW:tw,maxLines:2,lh:.95});
-    mkText(ctx,t.sub,x,y+U*.02,{size:U*.022,weight:500,color:'rgba(255,255,255,.62)',maxW:tw,maxLines:2,lh:1.3});
+    mkText(ctx,t.sub,x,y+U*.05,{size:U*.022,weight:500,color:'rgba(255,255,255,.62)',maxW:tw,maxLines:2,lh:1.3});
     if(t.price){const pw=mkPrice(ctx,t.price,x,H*.92,{size:U*.07,color:A});if(t.oldPrice)mkOldPrice(ctx,t.oldPrice,x+pw+U*.02,H*.915,{size:U*.023,color:'rgba(255,255,255,.4)'})}
     mkPill(ctx,t.cta,W-m,H*.9,{size:U*.022,align:'right',stroke:true,bg:A,color:A});
   }else{
@@ -7349,7 +7451,7 @@ function tplNeonSale(ctx,W,H,o){
   mkText(ctx,t.kicker,tx,y,{size:U*.019,weight:800,color:'#FF4FD8',caps:true,maxLines:1});y+=U*.03;
   const tS=land?U*.078:U*.068;
   y+=mkText(ctx,t.title,tx,y+tS*.8,{size:tS,weight:900,color:'#fff',maxW:tw,maxLines:2,lh:.95});
-  mkText(ctx,t.sub,tx,y+U*.02,{size:U*.022,weight:500,color:'rgba(255,255,255,.6)',maxW:tw,maxLines:2,lh:1.3});
+  mkText(ctx,t.sub,tx,y+U*.05,{size:U*.022,weight:500,color:'rgba(255,255,255,.6)',maxW:tw,maxLines:2,lh:1.3});
   if(t.oldPrice)mkOldPrice(ctx,t.oldPrice,tx,H*.79,{size:U*.034,color:'rgba(255,255,255,.5)'});
   if(benefit)mkText(ctx,'Экономия '+benefit.toLocaleString('ru-RU')+' ₽',tx,H*.835,U*.02,{weight:700,color:mkHexA(A,.85),maxLines:1});
   if(t.price)mkPrice(ctx,t.price,tx,H*.9,{size:U*.09,color:A});
@@ -7388,7 +7490,7 @@ function tplNeonStock(ctx,W,H,o){
   mkText(ctx,t.kicker,tx,y,{size:U*.019,weight:800,color:'#FF4FD8',caps:true,maxLines:1});y+=U*.032;
   const tS=land?U*.078:U*.066;
   y+=mkText(ctx,t.title,tx,y+tS*.8,{size:tS,weight:900,color:'#fff',maxW:tw,maxLines:2,lh:.95});
-  mkText(ctx,t.sub,tx,y+U*.02,{size:U*.022,weight:500,color:'rgba(255,255,255,.62)',maxW:tw,maxLines:2,lh:1.3});
+  mkText(ctx,t.sub,tx,y+U*.05,{size:U*.022,weight:500,color:'rgba(255,255,255,.62)',maxW:tw,maxLines:2,lh:1.3});
   const facts=[o.item.cm?o.item.cm+' см':'','ручная работа'].filter(Boolean);
   let fx=tx;
   facts.forEach(c=>{const w=mkPill(ctx,c,fx,y+U*.09,{size:U*.018,bg:'rgba(255,255,255,.07)',color:A});fx+=w.w+U*.012});
@@ -7574,7 +7676,7 @@ function tplMarker(ctx,W,H,o){
   let y=land?H*.22:H*.24;
   const tS=land?U*.085:U*.075;
   y+=mkText(ctx,t.title,m,y+tS*.8,{size:tS,weight:900,color:'#2E241D',maxW:tw,maxLines:3,lh:.95});
-  mkText(ctx,t.sub,m,y+U*.02,{size:U*.024,weight:500,color:'rgba(46,36,29,.65)',maxW:tw,maxLines:2,lh:1.3});
+  mkText(ctx,t.sub,m,y+U*.05,{size:U*.024,weight:500,color:'rgba(46,36,29,.65)',maxW:tw,maxLines:2,lh:1.3});
   if(t.price)mkPrice(ctx,t.price,m,H*.9,{size:U*.085,color:'#2E241D'});
   if(t.oldPrice)mkOldPrice(ctx,t.oldPrice,land?W*.42:W-m,H*.79,{size:U*.026,color:'rgba(46,36,29,.45)',align:land?'left':'right'});
   mkPill(ctx,t.cta,W-m,H*.93,{size:U*.022,align:'right',bg:A,color:'#fff'});
@@ -7609,7 +7711,7 @@ function tplStickerwall(ctx,W,H,o){
   mkText(ctx,t.kicker,m,y,U*.019,{weight:800,color:'rgba(255,255,255,.65)',caps:true,maxLines:1});y+=U*.03;
   const tS=land?U*.08:U*.07;
   y+=mkText(ctx,t.title,m,y+tS*.8,{size:tS,weight:900,color:'#fff',maxW:tw,maxLines:2,lh:.95});
-  mkText(ctx,t.sub,m,y+U*.015,{size:U*.022,weight:500,color:'rgba(255,255,255,.65)',maxW:tw,maxLines:2,lh:1.3});
+  mkText(ctx,t.sub,m,y+U*.05,{size:U*.022,weight:500,color:'rgba(255,255,255,.65)',maxW:tw,maxLines:2,lh:1.3});
   mkPill(ctx,t.cta,W-m,H*.94,{size:U*.021,align:'right',bg:'#F7EFE1',color:'#141414'});
 }
 function tplLogoCard(ctx,W,H,o){
@@ -7680,7 +7782,7 @@ function tplDuotone(ctx,W,H,o){
   mkText(ctx,t.kicker,tx,y,U*.019,{weight:800,color:'#fff',caps:true,maxLines:1});y+=U*.03;
   const tS=land?U*.1:U*.115;
   y+=mkText(ctx,t.title,tx,y+tS*.82,{size:tS,weight:900,color:'#fff',maxW:tw,maxLines:3,lh:.9});
-  mkText(ctx,t.sub,tx,y+U*.02,U*.024,{weight:500,color:'rgba(255,255,255,.65)',maxW:tw,maxLines:2,lh:1.3});
+  mkText(ctx,t.sub,tx,y+U*.05,U*.024,{weight:500,color:'rgba(255,255,255,.65)',maxW:tw,maxLines:2,lh:1.3});
   if(t.price)mkPrice(ctx,t.price,tx,H*.9,{size:U*.08,color:'#fff'});
   mkPill(ctx,t.cta,W-m,H*.93,{size:U*.022,align:'right',bg:'#fff',color:'#141414'});
   if(t.badge)mkSticker(ctx,t.badge,W*.2,H*.12,{size:U*.022,bg:A,color:'#fff',rot:-8});
@@ -7781,12 +7883,13 @@ function mktRenderList(){
   }else{
     html=arr.map(f=>{
       const src=mktFigThumb(f);
-      const meta=[f.cm?f.cm+' см':'',f.price?mktMoney(f.price):'',f.stl?'STL':''].filter(Boolean).join(' · ');
+      const meta=[f.collection?String(f.collection):'',f.cm?f.cm+' см':'',f.price?mktMoney(f.price):'',f.stl?'STL':''].filter(Boolean).join(' · ');
       return `<button type="button" class="mkt-fig${f.id===MKT.sel?' on':''}" data-id="${esc(f.id)}"><span class="th">${src?`<img src="${src}" alt="">`:'◇'}</span><span class="tx"><b>${esc(f.name||'Без названия')}</b><small>${esc(meta||'фото и STL')}</small></span></button>`;
     }).join('');
   }
   host.innerHTML=html+`<button type="button" class="mkt-fig new" data-new="1"><span class="th">+</span><span class="tx"><b>${MKT.kind==='combo'?'Новое':'Новая фигурка'}</b><small>${MKT.kind==='combo'?'2–4 фигурки':'фото + STL'}</small></span></button>`;
   const add=$('#mk-add');if(add)add.hidden=!!arr.length;
+  const ln=$('#mk-lib-n');if(ln)ln.textContent=String(mktList('fig').length);
 }
 function mktPhotos(){
   const f=mktCur();const host=$('#mk-photos');if(!host)return;
@@ -7813,7 +7916,7 @@ function mktStlUI(){
   $('#mk-stl-name').textContent=f.stl.name||'модель.stl';
   $('#mk-stl-info').textContent=[mktMB(f.stl.size),f.stl.tris?mktNum(f.stl.tris)+' треуг.':''].filter(Boolean).join(' · ');
   const nt=$('#mk-stl-note');
-  if(nt)nt.textContent=MKT_DB.fallback?'Файл сохранён только до перезагрузки: браузер не дал постоянное хранилище.':'Сам файл хранится на этом устройстве; в общие данные Atom уходят превью и карточка.';
+  if(nt)nt.textContent=MKT_DB.fallback?'Файл сохранён только до перезагрузки: браузер не дал постоянное хранилище.':'Сам STL и полные снимки хранятся на этом устройстве (IndexedDB); через Atom синхронизируются карточки и превью.';
   mktTones();mkt3dEnsure(f);
 }
 function mktPicks(){
@@ -7921,6 +8024,7 @@ function mktRenderTpls(){
   cvs.forEach((cv,i)=>{cv.width=tw;cv.height=th;mktPaint(ctxs[i],tw,th,item,MKT.kind,{tpl:list[i].k})});
 }
 function mktFillItem(){
+  mktRenderNav();
   const item=mktCur();
   const card=$('#mk-item');if(card)card.hidden=!item;
   if(!item)return;
@@ -7937,7 +8041,7 @@ function mktFillItem(){
     set('mk-cname',item.name);set('mk-cprice',item.price);set('mk-cold',item.oldPrice);
     mktPicks();
   }else{
-    set('mk-name',item.name);set('mk-cm',item.cm);set('mk-price',item.price);set('mk-oldprice',item.oldPrice);
+    set('mk-name',item.name);set('mk-collection',item.collection);set('mk-cm',item.cm);set('mk-price',item.price);set('mk-oldprice',item.oldPrice);
     mktPhotos();mktStlUI();
   }
   set('mk-desc',item.desc);set('mk-cta',item.cta);
@@ -8007,6 +8111,8 @@ function mktAvitoText(item){
     lines.push(f.desc||mktDescLine(f));
     lines.push('');
     lines.push(mktPriceLineText(f));
+    if(f.finish)lines.push('Материал: '+f.finish+'.');
+    if(f.collection)lines.push('Серия: «'+f.collection+'».');
     lines.push('Ручная работа: каждая фигурка получается немного особенной — точь-в-точь вторую не повторить.');
     if(f.cm)lines.push('Размер: '+f.cm+' см. Хороший вариант и для коллекции, и для подарка.');
   }
@@ -8157,7 +8263,7 @@ async function mktDeleteItem(){
     store.marketing.figures=store.marketing.figures.filter(x=>x.id!==item.id);
     for(const id of ids){
       const used=store.marketing.figures.some(x=>x.photos.indexOf(id)>=0||x.render===id)||store.tags.some(t=>t.photo===id||t.ipic===id);
-      if(!used)delete store.media[id];
+      if(!used)mktMediaDelete(id);
     }
     for(const c of store.marketing.combos)c.items=(c.items||[]).filter(x=>x!==item.id);
     try{await MKT_DB.del('stl:'+item.id)}catch(e){}
@@ -8186,7 +8292,7 @@ async function mktDelPhoto(id){
   f.photos=f.photos.filter(x=>x!==id);
   if(f.cover===id)f.cover=f.photos[0]||'';
   const used=store.marketing.figures.some(x=>x.id!==f.id&&(x.photos.indexOf(id)>=0||x.render===id));
-  if(!used)delete store.media[id];
+  if(!used)mktMediaDelete(id);
   persist();mktRefresh();
 }
 async function mktUploadSTL(file){
@@ -8199,7 +8305,7 @@ async function mktUploadSTL(file){
     const mesh=mktParseSTL(buf);
     await MKT_DB.put('stl:'+f.id,new Blob([buf],{type:'model/stl'}));
     f.stl={name:file.name,size:file.size,tris:mesh.total,added:Date.now()};
-    if(!MK_TONES[f.tone])f.tone='silver';
+    if(!MK_TONES[f.tone])f.tone='gips';
     if(!String(f.name||'').trim()){const nm=mktPrettyName(file.name);if(nm)f.name=nm.slice(0,40)}
     MKT3.fig=f.id;MKT3.mesh=mesh;MKT3.msg='';
     persist();
@@ -8220,7 +8326,7 @@ async function mktRemoveSTL(){
   const f=mktCur();if(!f||!f.stl)return;
   if(!(await confirmBox('Убрать STL?','Модель и её снимок пропадут из карточки. Фото останутся.','Убрать',true)))return;
   f.stl=null;
-  if(f.render){const old=f.render;f.render='';if(!store.marketing.figures.some(x=>x!==f&&x.render===old))delete store.media[old]}
+  if(f.render){const old=f.render;f.render='';if(!store.marketing.figures.some(x=>x!==f&&x.render===old))mktMediaDelete(old)}
   if(f.src==='render')f.src=mktCover(f)?'photo':'render';
   MKT3.fig='';MKT3.mesh=null;MKT3.msg='';
   try{await MKT_DB.del('stl:'+f.id)}catch(e){}
@@ -8259,6 +8365,273 @@ async function mktExportAll(){
     return saveFile('маркетинг-'+safeName(item.name||'пост')+'-все-форматы.zip',buildZip(files));
   }catch(e){busy(false);toast('Не получилось собрать ZIP')}
 }
+/* ---------- коллекция: поиск, импорт STL, пакетная обработка ---------- */
+const MKT_LIB={sel:new Set(),q:'',tones:new Set(['gips','gips-old']),busy:false,stop:false};
+function mktLibOpen(){
+  const box=$('#mk-lib');if(!box)return;
+  box.hidden=false;document.body.classList.add('mkt-lib-open');
+  mktLibRender();
+  const q=$('#mk-lib-q');if(q)setTimeout(()=>{try{q.focus()}catch(e){}},80);
+}
+function mktLibClose(){
+  const box=$('#mk-lib');if(!box)return;
+  box.hidden=true;document.body.classList.remove('mkt-lib-open');
+}
+function mktLibFiltered(){
+  const q=String(MKT_LIB.q||'').trim().toLowerCase();
+  const arr=mktList('fig');
+  if(!q)return arr.slice();
+  return arr.filter(f=>[f.name,f.collection,mktToneName(f.tone),f.desc].join(' ').toLowerCase().includes(q));
+}
+function mktLibProg(text){const el=$('#mk-lib-progress');if(el)el.textContent=text||''}
+function mktLibFillSelects(){
+  const ts=$('#mk-lib-tpl'),fs=$('#mk-lib-fmt');
+  if(ts&&ts.options.length<2){for(const t of MK_TPLS){const o=document.createElement('option');o.value=t.k;o.textContent=t.n;ts.appendChild(o)}}
+  if(fs&&fs.options.length<2){for(const k of MK_FMT_ORDER){const o=document.createElement('option');o.value=k;o.textContent=MK_FMTS[k].n;fs.appendChild(o)}}
+  const th=$('#mk-lib-tones');
+  if(th&&!th.dataset.done){
+    th.dataset.done='1';
+    th.innerHTML=Object.keys(MK_TONES).map(k=>'<label data-libtone="'+k+'"'+(MKT_LIB.tones.has(k)?' class="on"':'')+'><input type="checkbox" '+(MKT_LIB.tones.has(k)?'checked':'')+'><i style="background:'+MK_TONES[k].css+'"></i>'+esc(MK_TONES[k].n)+'</label>').join('');
+  }
+}
+function mktLibRender(){
+  const host=$('#mk-lib-grid');if(!host)return;
+  mktLibFillSelects();
+  const all=mktList('fig'),ids=new Set(all.map(f=>f.id));
+  for(const id of [...MKT_LIB.sel])if(!ids.has(id))MKT_LIB.sel.delete(id);
+  const arr=mktLibFiltered();
+  $('#mk-lib-n').textContent=String(all.length);
+  $('#mk-lib-sum').textContent=all.length?all.length+' '+mktPlural(all.length,['фигурка','фигурки','фигурок'])+' · выбрано '+MKT_LIB.sel.size+(MKT_LIB.q?' · найдено '+arr.length:''):'Пока пусто. Импортируйте STL — карточки создадутся сами.';
+  $('#mk-lib-sel').textContent=String(MKT_LIB.sel.size);
+  if(!arr.length){host.innerHTML='<p class="hint" style="grid-column:1/-1">Ничего не найдено. Измените поиск или импортируйте STL.</p>';return}
+  host.innerHTML=arr.map(f=>{
+    const on=MKT_LIB.sel.has(f.id),src=mktFigThumb(f);
+    const meta=[f.collection?'серия «'+f.collection+'»':'',f.cm?f.cm+' см':'',f.price?mktMoney(f.price):'',mktToneName(f.tone)].filter(Boolean).join(' · ');
+    return '<div class="mkt-lib-item'+(on?' on':'')+'" data-id="'+esc(f.id)+'">'
+      +'<input type="checkbox" data-sel aria-label="Выбрать" '+(on?'checked':'')+'>'
+      +'<span class="th">'+(src?'<img src="'+src+'" alt="">':'◇')+'</span>'
+      +'<span class="tx"><b>'+esc(f.name||'Без названия')+'</b><small>'+esc(meta||'фото и STL')+'</small></span>'
+      +'<button type="button" class="btn sm ghost go" data-open="'+esc(f.id)+'" title="Открыть карточку">→</button></div>';
+  }).join('');
+}
+function mktLibToggle(id,on){
+  if(!id)return;
+  if(on===undefined)on=!MKT_LIB.sel.has(id);
+  if(on)MKT_LIB.sel.add(id);else MKT_LIB.sel.delete(id);
+  const row=document.querySelector('#mk-lib-grid [data-id="'+id+'"]');
+  if(row){row.classList.toggle('on',on);const cb=row.querySelector('[data-sel]');if(cb)cb.checked=on}
+  $('#mk-lib-sel').textContent=String(MKT_LIB.sel.size);
+}
+function mktLibApply(){
+  const ids=[...MKT_LIB.sel];if(!ids.length){toast('Выберите фигурки');return}
+  const tpl=$('#mk-lib-tpl').value,fmt=$('#mk-lib-fmt').value,col=String($('#mk-lib-col').value||'').trim();
+  for(const id of ids){const f=mktFigById(id);if(!f)continue;
+    if(tpl)f.tpl=tpl;
+    if(fmt){f.fmt=fmt;f.chrome=MK_FMTS[fmt].chrome!=='plain'}
+    if(col)f.collection=col;
+  }
+  persist();mktLibRender();renderMkt();toast('Применено к '+ids.length+' фигуркам');
+}
+function mktLibFileBase(f){
+  const nm=[f.collection?String(f.collection).trim():'',String(f.name||'').trim()||'figurka'].filter(Boolean).join('-');
+  return safeName(nm)||'figurka';
+}
+function mktCsvCell(v){return '"'+String(v==null?'':v).replace(/"/g,'""').replace(/\r?\n/g,' / ')+'"'}
+async function mktMeshFor(f){
+  if(!f||!f.stl)return null;
+  if(MKT3.fig===f.id&&MKT3.mesh)return MKT3.mesh;
+  const blob=await MKT_DB.get('stl:'+f.id);if(!blob)return null;
+  return mktParseSTL(await blob.arrayBuffer());
+}
+async function mktRenderFigureBlob(f,mesh,tone){
+  const cv=document.createElement('canvas');cv.width=900;cv.height=1100;
+  const ok=mktGL(cv,mesh,{yaw:(+f.yaw||150)*MKT_DEG,pitch:(+f.pitch||7)*MKT_DEG,roll:(+f.roll||0)*MKT_DEG,fit:.9,tone:tone||f.tone});
+  if(!ok)throw new Error('3d');
+  return await new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej(new Error('png')),'image/png'));
+}
+async function mktLibIngest(fileList){
+  if(MKT_LIB.busy){toast('Импорт уже идёт');return}
+  const list=[...fileList].filter(f=>/\.stl$/i.test(f.name)||/stl/i.test(f.type||''));
+  if(!list.length){toast('Выберите STL-файлы');return}
+  MKT_LIB.busy=true;MKT_LIB.stop=false;
+  const stop=$('#mk-lib-stop');if(stop){stop.hidden=false;stop.textContent='Остановить'}
+  const col=String($('#mk-lib-col').value||'').trim();
+  const cur=mktCur();
+  let tpl=(cur&&cur.tpl)||'neon-stock',fmt=(cur&&cur.fmt)||'ig45';
+  if(!MK_TPLS.some(t=>t.k===tpl))tpl='neon-stock';
+  if(!MK_FMTS[fmt])fmt='ig45';
+  const kind0=MKT.kind;MKT.kind='fig';
+  let ok=0,fail=0,lastId='';
+  for(let i=0;i<list.length;i++){
+    if(MKT_LIB.stop)break;
+    const file=list[i];
+    mktLibProg('Импорт '+(i+1)+' / '+list.length+' · '+file.name);
+    try{
+      if(file.size>80*1024*1024)throw new Error('файл больше 80 МБ');
+      const buf=await file.arrayBuffer();
+      const mesh=mktParseSTL(buf);
+      if(!mesh||!mesh.count)throw new Error('пустой или повреждённый STL');
+      const fig=mktNewFigure({name:(mktPrettyName(file.name)||'Фигурка').slice(0,40),tone:'gips',collection:col,tpl:tpl,fmt:fmt});
+      await MKT_DB.put('stl:'+fig.id,new Blob([buf],{type:'model/stl'}));
+      fig.stl={name:file.name,size:file.size,tris:mesh.total,added:Date.now()};
+      const blob=await mktRenderFigureBlob(fig,mesh,fig.tone);
+      fig.render=await mktStoreImg(blob,'render',1200);
+      fig.src='render';
+      store.marketing.figures.push(fig);
+      MKT.sel=fig.id;lastId=fig.id;persist();ok++;
+    }catch(e){fail++;console.warn('mkt import',file.name,e)}
+    await new Promise(r=>setTimeout(r,i%4===3?120:20));
+  }
+  MKT_LIB.busy=false;
+  if(stop)stop.hidden=true;
+  mktLibProg('');
+  MKT.kind=kind0;
+  if(lastId&&mktFigById(lastId)){MKT.kind='fig';MKT.sel=lastId}else{MKT.sel=null;mktEnsureSel()}
+  renderMkt();mktLibRender();
+  toast('Импортировано: '+ok+(fail?' · ошибок: '+fail:'')+(ok?' — проверьте серию и подписи':''));
+}
+async function mktLibExportSelected(){
+  const ids=[...MKT_LIB.sel];
+  if(!ids.length){toast('Выберите фигурки для экспорта');return}
+  const kind0=MKT.kind;MKT.kind='fig';busy(true);
+  try{
+    const files=[],rows=[['Файл','Название','Серия','Покрытие','Цена','Подпись']];
+    const tplSel=$('#mk-lib-tpl').value,fmtSel=$('#mk-lib-fmt').value,seen={};
+    const uniq=b=>{seen[b]=(seen[b]||0)+1;return seen[b]>1?b+'-'+seen[b]:b};
+    let n=0;
+    for(const id of ids){
+      const f=mktFigById(id);if(!f)continue;
+      const s=mktFigSrc(f);
+      if(s.id){try{await mktImgLoad(s.id)}catch(e){}}
+      const fmtKey=fmtSel||f.fmt,tplKey=tplSel||f.tpl;
+      const fmt=MK_FMTS[fmtKey]||MK_FMTS[f.fmt]||MK_FMTS.ig45;
+      const c=document.createElement('canvas');c.width=fmt.w;c.height=fmt.h;
+      mktPaint(c.getContext('2d'),fmt.w,fmt.h,f,'fig',{tpl:tplKey,fmt:fmtKey});
+      const blob=await new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error('png')),'image/png'));
+      const base=uniq(mktLibFileBase(f));
+      files.push({name:'images/'+base+'.png',data:await u8(blob)});
+      const cap=mktInstaText(f);
+      files.push({name:'captions/'+base+'.txt',data:new TextEncoder().encode(cap)});
+      rows.push([base+'.png',f.name||'',f.collection||'',mktToneName(f.tone),f.price||'',cap]);
+      n++;
+    }
+    const csv=rows.map(r=>r.map(mktCsvCell).join(';')).join('\r\n');
+    files.push({name:'подписи.csv',data:new TextEncoder().encode('\ufeff'+csv)});
+    busy(false);
+    if(!n){toast('Нечего экспортировать');return}
+    return saveFile('коллекция-'+new Date().toISOString().slice(0,10)+'.zip',buildZip(files));
+  }catch(e){busy(false);toast('Не получилось собрать ZIP')}
+  finally{MKT.kind=kind0}
+}
+async function mktLibSeries(){
+  const ids=[...MKT_LIB.sel],tones=[...MKT_LIB.tones];
+  if(!ids.length){toast('Выберите фигурки');return}
+  if(!tones.length){toast('Отметьте хотя бы одно покрытие');return}
+  const kind0=MKT.kind;MKT.kind='fig';busy(true);
+  try{
+    const files=[],rows=[['Файл','Название','Серия','Покрытие','Цена','Подпись']];
+    const tplSel=$('#mk-lib-tpl').value,fmtSel=$('#mk-lib-fmt').value,seen={};
+    const uniq=b=>{seen[b]=(seen[b]||0)+1;return seen[b]>1?b+'-'+seen[b]:b};
+    let n=0,fail=0;
+    for(const id of ids){
+      const f=mktFigById(id);if(!f||!f.stl)continue;
+      let mesh=null;
+      try{mesh=await mktMeshFor(f)}catch(e){}
+      if(!mesh){fail++;continue}
+      const fmtKey=fmtSel||f.fmt,tplKey=tplSel||f.tpl;
+      const fmt=MK_FMTS[fmtKey]||MK_FMTS[f.fmt]||MK_FMTS.ig45;
+      for(const tone of tones){
+        if(!MK_TONES[tone])continue;
+        let tmp=Object.assign({},f,{tone,caption:'',id:'tmp-'+f.id+'-'+tone}),tempId='';
+        try{
+          if(tone!==f.tone||!f.render){
+            const blob=await mktRenderFigureBlob(f,mesh,tone);
+            tempId=await mktStoreImg(blob,'render',1200);
+            tmp.render=tempId;tmp.src='render';
+            await mktImgLoad(tempId).catch(()=>null);
+          }
+          const c=document.createElement('canvas');c.width=fmt.w;c.height=fmt.h;
+          mktPaint(c.getContext('2d'),fmt.w,fmt.h,tmp,'fig',{tpl:tplKey,fmt:fmtKey});
+          const blob=await new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error('png')),'image/png'));
+          const base=uniq(mktLibFileBase(f)+'-'+safeName(mktFinishName(tone)));
+          files.push({name:'images/'+base+'.png',data:await u8(blob)});
+          const cap=mktInstaText(tmp);
+          files.push({name:'captions/'+base+'.txt',data:new TextEncoder().encode(cap)});
+          rows.push([base+'.png',f.name||'',f.collection||'',mktToneName(tone),f.price||'',cap]);
+          n++;
+        }catch(e){fail++}
+        if(tempId)mktMediaDelete(tempId);
+      }
+    }
+    const csv=rows.map(r=>r.map(mktCsvCell).join(';')).join('\r\n');
+    files.push({name:'подписи.csv',data:new TextEncoder().encode('\ufeff'+csv)});
+    busy(false);
+    if(!n){toast('Не получилось: нужен STL и хотя бы одно покрытие');return}
+    return saveFile('серия-покрытий-'+new Date().toISOString().slice(0,10)+'.zip',buildZip(files));
+  }catch(e){busy(false);toast('Не получилось собрать серию')}
+  finally{MKT.kind=kind0}
+}
+async function mktLibDelete(){
+  const ids=[...MKT_LIB.sel];
+  if(!ids.length){toast('Выберите фигурки');return}
+  if(!(await confirmBox('Удалить выбранные?','Карточки, снимки и STL пропадут с этого устройства. Комбо, где они были, останутся без них.','Удалить',true)))return;
+  const kind0=MKT.kind;MKT.kind='fig';
+  for(const id of ids){
+    const f=mktFigById(id);if(!f)continue;
+    if(f.render&&!store.marketing.figures.some(x=>x!==f&&x.render===f.render))mktMediaDelete(f.render);
+    store.marketing.figures=store.marketing.figures.filter(x=>x.id!==id);
+    for(const c of store.marketing.combos)c.items=(c.items||[]).filter(x=>x!==id);
+    try{await MKT_DB.del('stl:'+id)}catch(e){}
+    if(MKT.sel===id)MKT.sel=null;
+  }
+  persist();MKT.kind=kind0;mktEnsureSel();renderMkt();mktLibRender();toast('Удалено: '+ids.length);
+}
+async function mktShare(){
+  const item=mktCur();
+  if(!item){toast('Сначала добавьте фигурку');return}
+  busy(true);
+  try{
+    await mktPreloadItem(item);
+    const fmt=MK_FMTS[item.fmt]||MK_FMTS.ig45;
+    const c=document.createElement('canvas');c.width=fmt.w;c.height=fmt.h;
+    mktPaint(c.getContext('2d'),fmt.w,fmt.h,item,MKT.kind);
+    const blob=await new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error('png')),'image/png'));
+    const name=safeName(item.name||'post')+'-'+safeName(fmt.n)+'.png';
+    const text=mktInstaText(item);
+    busy(false);
+    let file=null;
+    try{file=new File([blob],name,{type:'image/png'})}catch(e){}
+    if(file&&navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){
+      try{await navigator.share({files:[file],text,title:item.name||'Пост'});return}catch(e){if(e&&e.name==='AbortError')return}
+    }
+    mktCopy(text,'Подпись');
+    toast('PNG сохранён, подпись скопирована — вставьте в соцсеть');
+    return saveFile(name,blob);
+  }catch(e){busy(false);toast('Не получилось поделиться')}
+}
+function mktRenderNav(){
+  const el=$('#mk-nav'),arr=mktList(MKT.kind);
+  if(el){const i=arr.findIndex(x=>x.id===MKT.sel);el.textContent=arr.length?((i<0?0:i+1)+' / '+arr.length):''}
+  const pd=$('#mk-prev'),nd=$('#mk-next');
+  if(pd)pd.disabled=arr.length<2;if(nd)nd.disabled=arr.length<2;
+}
+function mktNav(step){
+  const arr=mktList(MKT.kind);if(arr.length<2)return;
+  const i=arr.findIndex(x=>x.id===MKT.sel);
+  const next=((i<0?0:i)+step+arr.length)%arr.length;
+  MKT.sel=arr[next].id;renderMkt();
+}
+const MK_POSES={front:[150,7,0],three:[110,7,0],side:[-60,7,0],back:[-120,7,0],top:[150,35,0]};
+function mktPosePreset(name){
+  const p=MK_POSES[name]||MK_POSES.front;
+  MKT3.yaw=p[0]*MKT_DEG;MKT3.pitch=p[1]*MKT_DEG;MKT3.roll=p[2]*MKT_DEG;
+  mkt3dDraw();
+  const f=mktCur();if(f&&MKT.kind==='fig'){
+    mktPoseStore(f);mktSyncPoseUI(f);mkt3dLive(f);persist();mktTilesSoon();
+    toast('Ракурс: '+({front:'фронт',three:'3/4',side:'профиль',back:'спина',top:'сверху'}[name]||name));
+  }
+}
+
 function mktCopy(text,what){
   if(!text){toast('Сначала заполните карточку');return}
   const done=()=>toast(what+' скопирован');
@@ -8321,7 +8694,7 @@ function initMkt(){
   on('#mk-handle','input',e=>{store.marketing.handle=e.target.value.trim()||'@my_figures';mktTouch();mktChrome();mktPreview();mktTextsSoon()});
   on('#mk-handle','change',()=>{mktRenderList();mktChrome()});
   const FIELDS=[
-    ['mk-name','name','fig'],['mk-cm','cm','fig'],['mk-price','price','fig'],['mk-oldprice','oldPrice','fig'],
+    ['mk-name','name','fig'],['mk-collection','collection','fig'],['mk-cm','cm','fig'],['mk-price','price','fig'],['mk-oldprice','oldPrice','fig'],
     ['mk-cname','name','combo'],['mk-cprice','price','combo'],['mk-cold','oldPrice','combo'],
     ['mk-desc','desc','both'],['mk-cta','cta','both'],
     ['mk-kicker','kicker','both'],['mk-title','postTitle','both'],['mk-sub','postSub','both'],['mk-badge','badge','both']
@@ -8426,6 +8799,34 @@ function initMkt(){
   });
   on('#mk-copy-avito','click',()=>mktCopy($('#mk-avito-text').value,'Текст для Авито'));
   on('#mk-copy-insta','click',()=>mktCopy($('#mk-insta-text').value,'Подпись'));
+  on('#mk-prev','click',()=>mktNav(-1));
+  on('#mk-next','click',()=>mktNav(1));
+  on('#mk-share','click',mktShare);
+  on('#mk-poses','click',e=>{const b=e.target.closest('[data-pose]');if(!b)return;mktPosePreset(b.dataset.pose)});
+  on('#mk-stl-multi','click',()=>{mktLibOpen();setTimeout(()=>{const f=$('#mk-lib-files');if(f)f.click()},120)});
+  on('#mk-lib-open','click',mktLibOpen);
+  on('#mk-lib-x','click',mktLibClose);
+  on('#mk-lib','click',e=>{if(e.target.id==='mk-lib')mktLibClose()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){const box=$('#mk-lib');if(box&&!box.hidden)mktLibClose()}});
+  on('#mk-lib-import','click',()=>{const f=$('#mk-lib-files');if(f)f.click()});
+  on('#mk-lib-files','change',e=>{const fs=[...e.target.files];e.target.value='';if(fs.length)mktLibIngest(fs)});
+  on('#mk-lib-stop','click',()=>{MKT_LIB.stop=true;const b=$('#mk-lib-stop');if(b)b.textContent='Останавливаю…'});
+  on('#mk-lib-q','input',e=>{MKT_LIB.q=e.target.value;mktLibRender()});
+  on('#mk-lib-grid','change',e=>{const cb=e.target.closest('[data-sel]');if(!cb)return;const row=cb.closest('[data-id]');if(row)mktLibToggle(row.dataset.id,cb.checked)});
+  on('#mk-lib-grid','click',e=>{
+    const open=e.target.closest('[data-open]');
+    if(open){const id=open.dataset.open;MKT.kind='fig';MKT.sel=id;mktLibClose();renderMkt();return}
+    if(e.target.closest('[data-sel]'))return;
+    const row=e.target.closest('[data-id]');if(!row)return;
+    const cb=row.querySelector('[data-sel]');if(cb){cb.checked=!cb.checked;mktLibToggle(row.dataset.id,cb.checked)}
+  });
+  on('#mk-lib-all','click',()=>{for(const f of mktLibFiltered())MKT_LIB.sel.add(f.id);mktLibRender()});
+  on('#mk-lib-none','click',()=>{MKT_LIB.sel.clear();mktLibRender()});
+  on('#mk-lib-apply','click',mktLibApply);
+  on('#mk-lib-export','click',mktLibExportSelected);
+  on('#mk-lib-series','click',mktLibSeries);
+  on('#mk-lib-del','click',mktLibDelete);
+  on('#mk-lib-tones','change',e=>{const cb=e.target.closest('input');if(!cb)return;const lab=cb.closest('[data-libtone]');if(!lab)return;const k=lab.dataset.libtone;if(cb.checked)MKT_LIB.tones.add(k);else MKT_LIB.tones.delete(k);lab.classList.toggle('on',cb.checked)});
   mktBind3D();mktBindCanvasDrag();
   if(document.fonts&&document.fonts.load){
     Promise.all(['900 40px "Golos Text"','800 40px "Golos Text"','700 40px "Golos Text"','500 20px "Golos Text"','700 40px "Playfair Display"','800 30px "Golos Text"'].map(f=>document.fonts.load(f).catch(()=>null))).then(()=>{mktPreview();mktTilesSoon()});
