@@ -687,6 +687,21 @@ input[type=checkbox]{accent-color:var(--accent)}
 @media (max-width:919px){
   #tab-marketing.mkt-no-item>.grid2>.sticky{order:2}
 }
+.mkt-audit{display:flex;flex-direction:column;gap:4px;margin:6px 0 0}
+.mkt-audit-item{display:flex;gap:8px;font-size:12.5px;line-height:1.3;color:var(--ink-2);align-items:flex-start}
+.mkt-audit-item>span:first-child{font-weight:800;width:14px;flex:none}
+.mkt-audit-item.ok>span:first-child{color:#2F6B4F}
+.mkt-audit-item.warn>span:first-child{color:#B8913A}
+.mkt-audit-item.bad>span:first-child{color:#C8322B}
+.mkt-var{display:flex;flex-direction:column;gap:6px}
+.mkt-var-item{position:relative;border:0;background:var(--sand-2);border-radius:12px;padding:10px 12px;text-align:left;font:inherit;color:var(--ink);width:100%}
+button.mkt-var-item{cursor:pointer}
+button.mkt-var-item:hover{background:var(--sand)}
+.mkt-var-item b{display:block;font-size:13.5px;line-height:1.25;padding-right:8px}
+.mkt-var-item small{display:block;font-size:12px;color:var(--ink-2);margin-top:3px;white-space:pre-wrap}
+.mkt-var-go{display:block;margin-top:5px;font-size:11px;color:var(--gold-d);font-weight:600}
+.mkt-var-btns{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.mkt-var-cap{display:block;font-size:12.5px;line-height:1.35;white-space:pre-wrap}
 @media (max-width:759px){
   .mkt-stage{padding:8px}
   .mkt-3d{height:230px}
@@ -1288,8 +1303,16 @@ input[type=checkbox]{accent-color:var(--accent)}
       </div>
 
       <div class="card" id="mk-texts" hidden>
-        <div class="sec-h"><span class="eyebrow">Тексты</span><h2>Готовый текст объявления</h2><p>Собрано из карточки: заголовок, описание и хештеги. Можно скопировать в Авито или Instagram.</p></div>
-        <div class="row-h"><span class="lbl" style="margin:0">Для Авито</span><span class="meta" id="mk-avito-count"></span></div>
+        <div class="sec-h"><span class="eyebrow">Тексты</span><h2>Тексты и маркетинг-аудит</h2><p>Проверка по-человечески: что мешает посту продавать, готовые заголовки и подписи, объявление для Авито.</p></div>
+        <div class="row-h"><span class="lbl" style="margin:0">Маркетинг-аудит</span><span class="chip" id="mk-audit-score"></span></div>
+        <div class="mkt-audit" id="mk-audit"></div>
+        <div class="btns" style="margin:8px 0 14px"><button class="btn sm pri" type="button" id="mk-audit-fix">Улучшить автоматически</button></div>
+        <div class="lbl" style="margin-top:0">Готовые заголовки</div>
+        <div class="mkt-var" id="mk-var-titles"></div>
+        <div class="lbl">Подписи для Instagram</div>
+        <div class="mkt-var" id="mk-var-caps"></div>
+        <div class="lbl">Объявление для Авито</div>
+        <div class="row-h"><span class="meta">Заголовок, описание и хештеги</span><span class="meta" id="mk-avito-count"></span></div>
         <textarea class="mkt-text" id="mk-avito-text" readonly></textarea>
         <div class="mkt-copy"><button class="btn sm" type="button" id="mk-copy-avito">Скопировать для Авито</button></div>
         <div class="row-h" style="margin-top:14px"><span class="lbl" style="margin:0">Для Instagram / Telegram</span><span class="meta" id="mk-insta-count"></span></div>
@@ -5526,7 +5549,7 @@ const MK_TPLS=[
   {k:'neon-new',n:'Неон · новинка',d:'NEW DROP 2026',accent:'#4FE3FF',g:'neon'},
   {k:'neon-sale',n:'Неон · скидка',d:'процент и старая цена',accent:'#FF4FD8',g:'neon'},
   {k:'neon-review',n:'Неон · отзыв',d:'звёзды и цитата',accent:'#7CFFD4',g:'neon'},
-  {k:'neon-stock',n:'Неон · наличие',d:'наличие, доставка',accent:'#4FE3FF',g:'neon'},
+  {k:'neon-stock',n:'Неон · наличие',d:'цена, факты, спокойный CTA',accent:'#4FE3FF',g:'neon'},
   {k:'brandboard',n:'Бренд-борд',d:'борд с палитрой и вордмарком',accent:'#8C6A43',g:'brand'},
   {k:'manifest',n:'Манифест',d:'крупный слоган из видео',accent:'#D9A441',g:'brand'},
   {k:'marker',n:'Маркер',d:'рукописные обводки',accent:'#E4572E',g:'brand'},
@@ -5546,7 +5569,7 @@ const MK_CTPLS=[
 const MK_SWATCHES=['#C8322B','#FF4D2E','#B8913A','#D8FF3E','#8A7CFF','#00AAFF','#2F6B4F','#141414'];
 const MK_QUICK_BADGES=['ХИТ','NEW','-20%','КОМБО','РУЧНАЯ РАБОТА','В НАЛИЧИИ','ПОДАРОК'];
 const MK_IMGS={};
-let MKT={kind:'fig',sel:null,guides:false,move:false,cat:'all'};
+let MKT={kind:'fig',sel:null,guides:false,move:false,cat:'all',vars:null};
 const MKT3={fig:'',mesh:null,yaw:.56,pitch:.12,roll:0,msg:'',raf:0,snap:null,snapFig:''};
 const MKT_DEG=Math.PI/180;
 let MKT_3DSAVE=null,MKT3_LIVE=0;
@@ -5590,7 +5613,7 @@ function mktFixFig(f){
   if(!MK_TPLS.some(t=>t.k===f.tpl))f.tpl='red';
   if(!MK_FMTS[f.fmt])f.fmt='ig45';
   if(f.accent==null)f.accent='';if(f.badge==null)f.badge='';if(f.kicker==null)f.kicker='';
-  if(f.postTitle==null)f.postTitle='';if(f.postSub==null)f.postSub='';if(f.oldPrice==null)f.oldPrice='';
+  if(f.postTitle==null)f.postTitle='';if(f.postSub==null)f.postSub='';if(f.oldPrice==null)f.oldPrice='';if(f.caption==null)f.caption='';
   if(!f.cta)f.cta='Забрать фигурку';
   if(f.zoom==null)f.zoom=1;if(f.ox==null)f.ox=0;if(f.oy==null)f.oy=0;
   if(f.yaw==null)f.yaw=32;if(f.pitch==null)f.pitch=7;if(f.roll==null)f.roll=0;
@@ -5611,7 +5634,7 @@ function mktFixCombo(c){
 function mktNewFigure(over){
   return Object.assign({id:uid(),name:'',cm:'',price:'',oldPrice:'',desc:'',kicker:'',postTitle:'',postSub:'',
     cta:'Забрать фигурку',badge:'',accent:'',photos:[],cover:'',render:'',stl:null,tone:'silver',
-    tpl:'red',fmt:'ig45',src:'render',zoom:1,ox:0,oy:0,yaw:32,pitch:7,roll:0,rot:0,flip:false,logo:false,chrome:true},over||{});
+    tpl:'red',fmt:'ig45',src:'render',zoom:1,ox:0,oy:0,yaw:32,pitch:7,roll:0,rot:0,flip:false,logo:false,chrome:true,caption:''},over||{});
 }
 function mktNewCombo(over){
   return Object.assign({id:uid(),name:'',items:[],price:'',oldPrice:'',desc:'',kicker:'',postTitle:'',postSub:'',
@@ -5638,6 +5661,124 @@ function mktMoney(s){
   const n=mktPriceNum(s);
   if(n&&String(n)===s.replace(/\s+/g,''))return n.toLocaleString('ru-RU')+' ₽';
   return s+' ₽';
+}
+const MK_JUNK=['base','nobase','hd','4k','high','highpoly','lowpoly','final','ver','version','model','stl','print','printable','fix','fixed','copy','untitled','no','без','основы','базы','база','новый'];
+function mktPrettyName(raw){
+  let s=String(raw||'').trim();
+  if(!s)return '';
+  const tech=/[+_]|\.(stl|obj|3mf|zip)$/i.test(s);
+  s=s.replace(/\.(stl|obj|3mf|zip)$/i,'').replace(/[+_]+/g,' ').replace(/\s+/g,' ').trim();
+  const keep=[];
+  for(const w0 of s.split(' ')){
+    const w=w0.trim();if(!w)continue;
+    const clean=w.toLowerCase().replace(/[^\p{L}\p{N}-]/gu,'');
+    if(!clean||MK_JUNK.includes(clean)||/^v\d+$/.test(clean))continue;
+    keep.push(w);
+  }
+  s=keep.join(' ').trim();
+  if(!s)return String(raw||'').trim();
+  const letters=s.replace(/[^\p{L}]/gu,'');
+  if(tech||(letters&&letters===letters.toLowerCase())){
+    s=s.split(' ').map(w=>w?w[0].toUpperCase()+w.slice(1):w).join(' ');
+  }
+  return s.slice(0,40);
+}
+function mktFacts(item){
+  const isCombo=MKT.kind==='combo';
+  const rawName=String(item.name||'').trim();
+  const name=mktPrettyName(rawName)||(isCombo?'комбо':'новая фигурка');
+  const cm=String(item.cm||'').trim();
+  const price=mktPriceNum(item.price),old=mktPriceNum(item.oldPrice);
+  const desc=String(item.desc||'').trim();
+  const off=(old>price&&price)?Math.round((1-price/old)*100):0;
+  const benefit=old>price?old-price:0;
+  const figs=isCombo?(item.items||[]).map(mktFigById).filter(Boolean):[];
+  return {rawName,name,cm,price,old,off,benefit,desc,isCombo,figs,handle:mktHandle(),user:mktUser()};
+}
+function mktPlural(n,forms){
+  n=Math.abs(Math.round(+n||0));const a=n%100,b=a%10;
+  return forms[(a>10&&a<20)?2:(b===1?0:(b>=2&&b<=4?1:2))];
+}
+function mktPriceLineText(f){
+  if(!f.price)return 'Цена по запросу';
+  let s='Цена: '+f.price.toLocaleString('ru-RU')+' ₽';
+  if(f.old&&f.old>f.price)s+=' (было '+f.old.toLocaleString('ru-RU')+' ₽)';
+  return s;
+}
+function mktDescLine(f){
+  if(f.desc)return f.desc;
+  return [f.cm?f.cm+' см':'','ручная работа, каждая фигурка получается особенной'].filter(Boolean).join(' · ');
+}
+function mktTitleVariants(item){
+  const f=mktFacts(item),out=[];
+  const suffix=[f.cm?f.cm+' см':'','ручная работа'].filter(Boolean).join(' · ');
+  if(f.isCombo){
+    out.push({t:'Собери свою коллекцию выгоднее',s:[f.figs.length?(f.figs.length+' '+mktPlural(f.figs.length,['фигурка','фигурки','фигурок'])):'несколько фигурок','одна цена',f.benefit?'выгода '+f.benefit+' ₽':''].filter(Boolean).join(' · ')});
+    out.push({t:'Комбо, которое хочется забрать целиком',s:f.figs.map(x=>mktPrettyName(x.name)).filter(Boolean).join(' + ').slice(0,90)});
+    out.push({t:'Подарок, который останется на полке',s:'Набор фигурок ручной работы'+ (f.cm?' · '+f.cm+' см':'')});
+  }else{
+    out.push({t:f.name+' — герой для твоей полки',s:mktDescLine(f).slice(0,90)});
+    out.push({t:'Подарок, который не забудут',s:[f.name,suffix].filter(Boolean).join(' · ').slice(0,90)});
+    if(f.off)out.push({t:f.name+' — сейчас −'+f.off+'%',s:'Было '+f.old.toLocaleString('ru-RU')+' ₽, сейчас '+f.price.toLocaleString('ru-RU')+' ₽'});
+    else out.push({t:f.name+' — ручная работа',s:[f.cm?f.cm+' см':'','каждая фигурка получается особенной'].filter(Boolean).join(' · ')});
+  }
+  return out.map(v=>({t:v.t.slice(0,60),s:(v.s||'').slice(0,90)}));
+}
+function mktCaptionVariants(item){
+  const f=mktFacts(item),price=mktPriceLineText(f),tag='#фигурки #ручнаяработа #подарок #интерьер #коллекция #3дпечать';
+  const comp=f.isCombo&&f.figs.length?('В наборе: '+f.figs.map(x=>mktPrettyName(x.name)).filter(Boolean).join(' · ')):'';
+  const descLine=f.desc||[f.cm?f.cm+' см':'','ручная работа, каждая фигурка получается особенной'].filter(Boolean).join(' · ');
+  const c1=['Смотри, какой '+f.name+' получился 👀',descLine,price,'Напиши «хочу» — расскажу про наличие и бережно упакую.',f.handle,tag];
+  const c2=['Ищешь подарок, который не забудут? Вот '+f.name,descLine,price,'Соберу в подарок: упакую и добавлю открытку.',f.handle,tag];
+  const c3=['Новая работа в мастерской: '+f.name,comp||descLine,price,'Забрать можно в директ — подскажу по срокам и доставке.',f.handle,tag];
+  return [c1,c2,c3].map(x=>x.filter(Boolean).join('\n').replace(/\n{3,}/g,'\n\n').trim());
+}
+function mktAudit(item){
+  const f=mktFacts(item),issues=[];
+  const add=(ok,level,text)=>issues.push({ok,level:ok?'ok':level,text});
+  const tech=!!f.rawName&&f.rawName!==f.name;
+  add(!tech,'bad',tech?'Служебное имя «'+f.rawName+'» — стоит переименовать по-человечески':'Название читается по-человечески');
+  add(f.price>0,'bad',f.price>0?'Цена указана — её видно в макете и тексте':'Нет цены: покупателю сложнее решиться');
+  add(!!f.desc,'warn',f.desc?'Есть живое описание':'Добавьте одну фразу о фигурке — за что её хочется взять');
+  add(!item.postTitle||String(item.postTitle).length<=60,'warn',!item.postTitle||String(item.postTitle).length<=60?'Заголовок не перегружен':'Заголовок длиннее 60 символов — сократите');
+  const cap=String(item.caption||'').trim()||mktCaptionVariants(item)[0];
+  add(cap.length>=80,'warn',cap.length>=80?'Подпись содержательная':'Подпись короткая — добавьте пользу и призыв');
+  add(/напиш|забер|заказ|директ|хочу|пиши|упакую/i.test(cap),'warn','В подписи есть призыв к действию');
+  const img=f.isCombo?f.figs.some(x=>x.render||(x.photos||[]).length):!!(item.render||(item.photos||[]).length);
+  add(img,'warn',img?'Есть картинка для поста':'Добавьте фото или 3D-снимок');
+  if(f.isCombo)add((item.items||[]).length>=2,'warn',(item.items||[]).length>=2?'В комбо несколько фигурок':'В комбо пока одна фигурка');
+  const ok=issues.filter(x=>x.ok).length;
+  return {score:Math.round(ok/issues.length*100),issues};
+}
+function mktAuditFix(){
+  const item=mktCur();if(!item)return;
+  const f=mktFacts(item);
+  if(f.rawName&&f.rawName!==f.name&&f.name)item.name=f.name;
+  if(!String(item.desc||'').trim())item.desc=mktDescLine(f);
+  if(!String(item.cta||'').trim())item.cta=MKT.kind==='combo'?'Забрать комбо':'Забрать в коллекцию';
+  if(f.off&&!String(item.badge||'').trim())item.badge='−'+f.off+'%';
+  if(MKT.kind==='fig'){
+    if(!String(item.caption||'').trim())item.caption=mktCaptionVariants(item)[0];
+    if(!String(item.postTitle||'').trim()){const v=mktTitleVariants(item)[0];item.postTitle=v.t;item.postSub=v.s}
+  }
+  persist();mktFillItem();mktFillDesign();mktTextsUI();mktChrome();mktDraw();mktTilesSoon();toast('Тексты и название улучшены — проверьте аудит');
+}
+function mktRenderAudit(){
+  const host=$('#mk-audit'),score=$('#mk-audit-score'),item=mktCur();
+  if(!host)return;
+  if(!item){host.innerHTML='';if(score)score.textContent='';return}
+  const a=mktAudit(item);
+  if(score){score.textContent=a.score+' / 100';score.className='chip '+(a.score>=80?'ok':a.score>=50?'warn':'err')}
+  host.innerHTML=a.issues.map(x=>'<div class="mkt-audit-item '+x.level+'"><span>'+(x.ok?'✓':x.level==='bad'?'✕':'!')+'</span><span>'+esc(x.text)+'</span></div>').join('');
+}
+function mktRenderVariants(){
+  const item=mktCur(),titles=$('#mk-var-titles'),caps=$('#mk-var-caps');
+  if(!titles||!caps)return;
+  if(!item){titles.innerHTML='';caps.innerHTML='';return}
+  const tv=mktTitleVariants(item),cv=mktCaptionVariants(item);
+  MKT.vars={t:tv,c:cv};
+  titles.innerHTML=tv.map((v,i)=>'<button type="button" class="mkt-var-item" data-var-title="'+i+'"><b>'+esc(v.t)+'</b><small>'+esc(v.s)+'</small><span class="mkt-var-go">Взять в пост →</span></button>').join('');
+  caps.innerHTML=cv.map((v,i)=>'<div class="mkt-var-item"><small class="mkt-var-cap">'+esc(v)+'</small><div class="mkt-var-btns"><button class="btn sm" type="button" data-var-cap-use="'+i+'">В подпись</button><button class="btn sm" type="button" data-var-cap-copy="'+i+'">Скопировать</button></div></div>').join('');
 }
 function mktMB(n){n=+n||0;return n>=1048576?(n/1048576).toFixed(1).replace('.',',')+' МБ':Math.max(1,Math.round(n/1024))+' КБ'}
 function mktNum(n){try{return (+n||0).toLocaleString('ru-RU')}catch(e){return String(n)}}
@@ -5905,7 +6046,7 @@ async function mktShot(auto,keepSrc){
 /* ---------- тексты карточки ---------- */
 const MK_AUTO={
   'neon-new':{k:'NEW DROP · 2026',t:'caps'},'neon-sale':{k:'СКИДКА · ТОЛЬКО СЕЙЧАС',t:'caps'},
-  'neon-review':{k:'ОТЗЫВ ПОКУПАТЕЛЯ',t:'fig'},'neon-stock':{k:'В НАЛИЧИИ · ДОСТАВКА',t:'fig'},
+  'neon-review':{k:'ОТЗЫВ ПОКУПАТЕЛЯ',t:'fig'},'neon-stock':{k:'РУЧНАЯ РАБОТА · ГОТОВО',t:'fig'},
   brandboard:{k:'BRAND IDENTITY · 2026',t:'name'},manifest:{k:'МАНИФЕСТ · 2026',t:'caps'},
   marker:{k:'РУЧНАЯ РАБОТА',t:'fig'},stickerwall:{k:'NEW · ХИТ · РУЧНАЯ РАБОТА',t:'name'},
   'logo-card':{k:'HANDMADE FIGURES',t:'name'},duotone:{k:'КОЛЛЕКЦИЯ · 2026',t:'caps'},
@@ -5920,7 +6061,7 @@ function mktTexts(item,kind){
     const figs=(item.items||[]).map(id=>mktFigById(id)).filter(Boolean);
     const names=figs.map(f=>String(f.name||'Фигурка').trim());
     const n=figs.length;
-    name=name||('Комбо из '+n+' фигурок');
+    name=mktPrettyName(name)||(n>1?'Комбо из '+n+' '+mktPlural(n,['фигурка','фигурки','фигурок']):'Комбо');
     autoTitle=name;
     autoSub=desc||(names.join(' · ')||'Несколько фигурок по одной цене');
     autoKicker='КОМБО · ВЫГОДНО';
@@ -5929,11 +6070,11 @@ function mktTexts(item,kind){
     oldPrice=String(item.oldPrice||'').trim()||(mktComboOld(item)?mktComboOld(item):'');
     meta=names.slice(0,4).join(' · ');
   } else {
-    name=name||'Новая фигурка';
+    name=mktPrettyName(name)||'Новая фигурка';
     const tpl=item.tpl||'red';
     const AI=MK_AUTO[tpl];
     const mode=AI?AI.t:((tpl==='graphite'||tpl==='acid'||tpl==='brutal'||tpl==='sale')?'caps':(tpl==='editorial'?'name':'fig'));
-    autoTitle=mode==='caps'?name.toUpperCase():(mode==='name'?name:'Фигурка «'+name+'»');
+    autoTitle=mode==='caps'?name.toUpperCase():(mode==='name'||/^фигурка/i.test(name)?name:'Фигурка «'+name+'»');
     autoSub=desc||('Ручная работа'+(cm?' · '+cm+' см':''));
     autoKicker=(AI&&AI.k)||({red:'РУЧНАЯ РАБОТА · 2026',graphite:'РУЧНАЯ РАБОТА',light:'ФИГУРКА РУЧНОЙ РАБОТЫ',acid:'NEW DROP · 2026',
       glass:'КОЛЛЕКЦИЯ 2026',editorial:'HANDMADE FIGURES',market:'РУЧНАЯ РАБОТА · В НАЛИЧИИ',brutal:'РУЧНАЯ РАБОТА',sale:'СКИДКА · ТОЛЬКО СЕЙЧАС'})[tpl]||'РУЧНАЯ РАБОТА';
@@ -7225,19 +7366,24 @@ function tplNeonReview(ctx,W,H,o){
 function tplNeonStock(ctx,W,H,o){
   const land=W>H,U=Math.min(W,H),m=W*.055,A=o.accent||'#4FE3FF',t=o.t;
   mkNeonBg(ctx,W,H,o,A);
-  const cx=(land?W*.7:W*.56)+o.ox*W*.12,base=(land?H*.84:H*.82)+o.oy*H*.06;
-  mkNeonModel(ctx,W,H,o,cx,base,(land?H*.56:H*.46)*o.zoom);
+  const cx=(land?W*.72:W*.58)+o.ox*W*.12,base=(land?H*.86:H*.8)+o.oy*H*.06;
+  mkNeonModel(ctx,W,H,o,cx,base,(land?H*.58:H*.5)*o.zoom);
   mkHandle(ctx,o,m,H*.05,U*.021,'rgba(255,255,255,.75)');
-  const tx=m,tw=land?W*.38:W*.5;
-  let y=land?H*.18:H*.12;
-  mkText(ctx,t.kicker,tx,y,{size:U*.019,weight:800,color:'#FF4FD8',caps:true,maxLines:1});y+=U*.035;
-  const tS=land?U*.08:U*.065;
+  if(t.badge)mkSticker(ctx,t.badge,W-m,H*.11,{size:U*.021,bg:A,color:'#07070C',rot:7});
+  const tx=m,tw=land?W*.4:W*.46;
+  let y=land?H*.16:H*.11;
+  mkText(ctx,t.kicker,tx,y,U*.019,{weight:800,color:'#FF4FD8',caps:true,maxLines:1});y+=U*.032;
+  const tS=land?U*.08:U*.062;
   y+=mkText(ctx,t.title,tx,y+tS*.8,{size:tS,weight:900,color:'#fff',maxW:tw,maxLines:3,lh:.95});
-  mkText(ctx,t.sub,tx,y+U*.02,{size:U*.022,weight:500,color:'rgba(255,255,255,.62)',maxW:tw,maxLines:2,lh:1.3});
-  const chips=['В НАЛИЧИИ','ДОСТАВКА','ПОДАРОК'];
-  chips.forEach((c,i)=>mkPill(ctx,c,tx,y+U*.09+i*U*.055,{size:U*.019,bg:'rgba(255,255,255,.08)',color:A}));
-  if(t.price)mkPrice(ctx,t.price,tx,H*.88,{size:U*.075,color:A});
-  mkPill(ctx,t.cta,W-m,H*.92,{size:U*.023,align:'right',stroke:true,bg:A,color:A});
+  mkText(ctx,t.sub,tx,y+U*.02,U*.022,{weight:500,color:'rgba(255,255,255,.62)',maxW:tw,maxLines:2,lh:1.3});
+  const facts=[o.item.cm?o.item.cm+' см':'','ручная работа'].filter(Boolean);
+  facts.forEach((c,i)=>mkPill(ctx,c,tx,y+U*.085+i*U*.052,{size:U*.018,bg:'rgba(255,255,255,.07)',color:A}));
+  const py=H*.86;
+  mkText(ctx,'ЦЕНА',tx,py-U*.045,U*.015,{weight:800,color:'rgba(255,255,255,.5)',caps:true,maxLines:1});
+  if(t.price){const pw=mkPrice(ctx,t.price,tx,py,{size:U*.07,color:A});if(t.oldPrice)mkOldPrice(ctx,t.oldPrice,tx+pw+U*.02,py-U*.004,{size:U*.023,color:'rgba(255,255,255,.4)'})}
+  else mkText(ctx,'по запросу',tx,py,U*.05,{weight:700,color:A});
+  mkText(ctx,'Подскажу наличие и упакую',tx,py+U*.035,U*.016,{weight:500,color:'rgba(255,255,255,.45)',maxW:tw,maxLines:1});
+  mkPill(ctx,t.cta,W-m,H*.9,{size:U*.022,align:'right',stroke:true,bg:A,color:A});
 }
 function tplComboNeon(ctx,W,H,o){
   const land=W>H,U=Math.min(W,H),m=W*.055,A=o.accent||'#4FE3FF',t=o.t,items=(o.items||[]).slice(0,4);
@@ -7830,45 +7976,35 @@ function mktMeta(){
   const gd=$('#mk-guides');if(gd)gd.setAttribute('aria-pressed',MKT.guides?'true':'false');
 }
 function mktAvitoText(item){
-  const t=mktTexts(item,MKT.kind),lines=[];
-  if(MKT.kind==='combo'){
-    const figs=(item.items||[]).map(mktFigById).filter(Boolean);
-    lines.push('Комбо: '+t.title);
+  const f=mktFacts(item),lines=[];
+  if(f.isCombo){
+    lines.push('Заголовок: '+((f.figs.length>1?'Комбо из '+f.figs.length+' фигурок':'Комбо')+' — ручная работа').slice(0,50));
     lines.push('');
-    figs.forEach((f,i)=>lines.push((i+1)+'. '+(f.name||'Фигурка')+(f.cm?' — '+f.cm+' см':'')+(f.price?' — '+mktMoney(f.price):'')));
-    if(t.rawPrice){lines.push('');lines.push('Цена комбо: '+mktMoney(t.rawPrice)+(t.rawOld?' (по отдельности '+mktMoney(t.rawOld)+')':'')+(mktBenefit(item)?'. Выгода '+mktBenefit(item)+' ₽':''))}
-    if(t.desc)lines.push('',t.desc);
+    lines.push('Собрал комбо, чтобы было выгоднее и интереснее:');
+    f.figs.forEach((x,i)=>lines.push((i+1)+'. '+mktPrettyName(x.name)+(x.cm?' — '+x.cm+' см':'')+(x.price?' — '+mktMoney(x.price):'')));
+    lines.push('');
+    if(f.price)lines.push(mktPriceLineText(f),'');
+    lines.push('Все фигурки — ручная работа, каждая получается немного особенной.');
+    if(f.benefit)lines.push('По отдельности — '+f.old.toLocaleString('ru-RU')+' ₽, в комбо — '+f.price.toLocaleString('ru-RU')+' ₽. Экономия '+f.benefit.toLocaleString('ru-RU')+' ₽.');
   }else{
-    const head=(t.name+(t.cm?', '+t.cm+' см':'')+', ручная работа');
-    lines.push('Заголовок: '+head.slice(0,50));
+    lines.push('Заголовок: '+((f.name+(f.cm?', '+f.cm+' см':'')+', ручная работа')).slice(0,50));
     lines.push('');
-    lines.push(t.title);
-    if(t.desc)lines.push(t.desc);
-    if(t.rawPrice)lines.push('Цена: '+mktMoney(t.rawPrice)+(t.rawOld?' (было '+mktMoney(t.rawOld)+')':''));
+    lines.push(f.desc||mktDescLine(f));
+    lines.push('');
+    lines.push(mktPriceLineText(f));
+    lines.push('Ручная работа: каждая фигурка получается немного особенной — точь-в-точь вторую не повторить.');
+    if(f.cm)lines.push('Размер: '+f.cm+' см. Хороший вариант и для коллекции, и для подарка.');
   }
   lines.push('');
-  lines.push('Ручная работа: печать и покраска, каждая фигурка уникальна.');
-  lines.push('Могу собрать комбо из нескольких фигурок — напишите, подберу подборку.');
-  if(t.handle)lines.push('Связь: '+t.handle);
-  return lines.join('\n').trim();
+  lines.push('Напишите — подскажу наличие, покажу дополнительные фото и помогу с выбором.');
+  lines.push('Упакую бережно, доставку обсудим в сообщениях.');
+  if(f.handle)lines.push('Моя мастерская: '+f.handle);
+  return lines.join('\n').replace(/\n{3,}/g,'\n\n').trim();
 }
 function mktInstaText(item){
-  const t=mktTexts(item,MKT.kind),out=[];
-  out.push(t.title);
-  if(t.sub)out.push(t.sub);
-  out.push('');
-  if(MKT.kind==='combo'){
-    const figs=(item.items||[]).map(mktFigById).filter(Boolean);
-    if(figs.length)out.push('В комбо: '+figs.map(f=>f.name||'фигурка').join(' · '));
-  }
-  if(t.rawPrice)out.push('Цена: '+mktMoney(t.rawPrice)+(t.rawOld?' (было '+mktMoney(t.rawOld)+')':''));
-  if(MKT.kind==='combo'&&mktBenefit(item))out.push('Выгода '+mktBenefit(item)+' ₽');
-  out.push('');
-  out.push('Пишите в директ — соберу комбо и подскажу по размерам.');
-  if(t.handle)out.push(t.handle);
-  out.push('');
-  out.push('#фигурки #3дпечать #ручнаяработа #подарок #коллекционирование #интерьер #figurine #3dprinting #handmade');
-  return out.join('\n').trim();
+  const override=String(item.caption||'').trim();
+  if(override)return override;
+  return mktCaptionVariants(item)[0];
 }
 function mktTextsUI(){
   const item=mktCur();const card=$('#mk-texts');if(card)card.hidden=!item;
@@ -7879,13 +8015,18 @@ function mktTextsUI(){
   const ac=$('#mk-avito-count'),ic=$('#mk-insta-count');
   if(ac)ac.textContent=av.length+' символов';
   if(ic)ic.textContent=ig.length+' символов';
+  mktRenderAudit();mktRenderVariants();
 }
 function mktChrome(){
   const item=mktCur();const fmt=item?(MK_FMTS[item.fmt]||MK_FMTS.ig45):MK_FMTS.ig45;
   const u=mktUser(),av=(u[0]||'M').toUpperCase(),t=item?mktTexts(item,MKT.kind):null;
   for(const [id,v] of [['mk-ig-name',u],['mk-ig-user',u],['mk-story-name',u],['mk-ig-ava',av],['mk-story-ava',av],['mk-av-ava',av],['mk-av-name',u]]){const el=$('#'+id);if(el)el.textContent=v}
   const cap=$('#mk-ig-cap');
-  if(cap)cap.textContent=t?((t.desc||t.sub||'').slice(0,96)+(t.desc&&t.desc.length>96?'…':'')):'';
+  if(cap){
+    const raw=item?(String(item.caption||'').trim()||mktInstaText(item)):'';
+    const flat=raw.replace(/\s+/g,' ').trim();
+    cap.textContent=flat?flat.slice(0,110)+(flat.length>110?'…':''):'';
+  }
   if(t){
     const price=mktMoney(t.rawPrice),old=mktMoney(t.rawOld);
     const pv=$('#mk-av-price');if(pv)pv.textContent=price||'Цена по запросу';
@@ -8044,7 +8185,7 @@ async function mktUploadSTL(file){
     await MKT_DB.put('stl:'+f.id,new Blob([buf],{type:'model/stl'}));
     f.stl={name:file.name,size:file.size,tris:mesh.total,added:Date.now()};
     if(!MK_TONES[f.tone])f.tone='silver';
-    if(!String(f.name||'').trim()){const nm=String(file.name||'').replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim();if(nm)f.name=nm.slice(0,40)}
+    if(!String(f.name||'').trim()){const nm=mktPrettyName(file.name);if(nm)f.name=nm.slice(0,40)}
     MKT3.fig=f.id;MKT3.mesh=mesh;MKT3.msg='';
     persist();
     await mktShot(true);
@@ -8255,6 +8396,19 @@ function initMkt(){
   });
   on('#mk-dl','click',()=>mktExport());
   on('#mk-dl-all','click',mktExportAll);
+  on('#mk-audit-fix','click',mktAuditFix);
+  on('#mk-var-titles','click',e=>{
+    const b=e.target.closest('[data-var-title]');if(!b)return;
+    const v=MKT.vars&&MKT.vars.t[+b.dataset.varTitle];if(!v)return;
+    const item=mktCur();if(!item)return;
+    item.postTitle=v.t;item.postSub=v.s;persist();mktFillDesign();mktDraw();mktTilesSoon();mktTextsUI();toast('Заголовок и подпись обновлены');
+  });
+  on('#mk-var-caps','click',e=>{
+    const use=e.target.closest('[data-var-cap-use]'),copy=e.target.closest('[data-var-cap-copy]');
+    if(!use&&!copy)return;const i=+((use||copy).dataset.varCapUse||(use||copy).dataset.varCapCopy);const v=MKT.vars&&MKT.vars.c[i];if(!v)return;
+    if(copy){mktCopy(v,'Подпись');return}
+    const item=mktCur();if(!item)return;item.caption=v;persist();mktChrome();mktTextsUI();toast('Подпись взята из варианта');
+  });
   on('#mk-copy-avito','click',()=>mktCopy($('#mk-avito-text').value,'Текст для Авито'));
   on('#mk-copy-insta','click',()=>mktCopy($('#mk-insta-text').value,'Подпись'));
   mktBind3D();mktBindCanvasDrag();
