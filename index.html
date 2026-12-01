@@ -1331,7 +1331,7 @@ button.mkt-var-item:hover{background:var(--sand)}
       </div>
 
       <div class="card" id="mk-design" hidden>
-        <div class="sec-h"><span class="eyebrow">Оформление</span><h2>Макет</h2><p>34 макета в семи стилях: базовые, сцены, новогодние, неоновая серия, брендинг из видео и эксперименты. Модель двигается и крутится прямо в макете, покрытие — «гипс», «состаренный», «мрамор». Роспись под персонажа: схемы по референсам (городской Iron Man, классика, Mark 42, стелс и другие) и редактор цветов; модель вписывается в композицию сама.</p></div>
+        <div class="sec-h"><span class="eyebrow">Оформление</span><h2>Макет</h2><p>38 макетов в восьми стилях: базовые, сцены, витрина, новогодние, неоновая серия, брендинг из видео и эксперименты. Модель двигается и крутится прямо в макете, покрытие — «гипс», «состаренный», «мрамор». Роспись под персонажа: схемы по референсам (городской Iron Man, классика, Mark 42, стелс и другие) и редактор цветов; модель вписывается в композицию сама.</p></div>
         <div class="lbl" style="margin-top:0">Макет</div>
         <div class="seg" id="mk-tplcat" style="margin:0 0 8px"></div>
         <div class="mkt-tpls" id="mk-tpls"></div>
@@ -1370,7 +1370,7 @@ button.mkt-var-item:hover{background:var(--sand)}
             <label class="f"><span>Крен <b id="mk-roll-v">0°</b></span><input type="range" id="mk-roll" min="-45" max="45" step="5" value="0"></label>
           </div>
           <div class="mkt-poses" id="mk-poses"><button type="button" data-pose="front">Фронт</button><button type="button" data-pose="three">3/4</button><button type="button" data-pose="side">Профиль</button><button type="button" data-pose="back">Спина</button><button type="button" data-pose="top">Сверху</button></div>
-          <div class="btns"><button class="btn sm" type="button" id="mk-3d-reset">Сбросить 3D</button><span class="meta" id="mk-3dpos-state" style="align-self:center"></span></div>
+          <div class="btns"><button class="btn sm" type="button" id="mk-3d-reset">Сбросить 3D</button><button class="btn sm pri" type="button" id="mk-views-build">Собрать 360° витрину</button><span class="meta" id="mk-3dpos-state" style="align-self:center"></span></div>
           <p class="hint">Модель крутится прямо в посте: ползунки или два пальца на макете (щипок — масштаб). Композиция и тень пересобираются сразу.</p>
         </div>
         <label class="chkrow" id="mk-logo-w" hidden><input type="checkbox" class="chk" id="mk-logo"> Логотип на посте</label>
@@ -5934,7 +5934,11 @@ const MK_TPLS=[
   {k:'scene-gold',n:'Золотая студия',d:'чёрный фон, золотой свет, подиум',accent:'#D9B44A',g:'scene'},
   {k:'scene-neon',n:'Неон-подиум',d:'магента, циан и сетка',accent:'#FF4FD8',g:'scene'},
   {k:'scene-museum',n:'Музейная витрина',d:'стекло, мрамор и табличка',accent:'#D9C08A',g:'scene'},
-  {k:'scene-graffiti',n:'Граффити-сцена',d:'брызги, трафарет и ящик',accent:'#4FE3FF',g:'scene'}
+  {k:'scene-graffiti',n:'Граффити-сцена',d:'брызги, трафарет и ящик',accent:'#4FE3FF',g:'scene'},
+  {k:'show-hero',n:'Витрина · герой',d:'премиальный кадр с бейджами',accent:'#D9B44A',g:'show'},
+  {k:'show-angles',n:'Витрина · 360°',d:'четыре ракурса в сетке',accent:'#D9B44A',g:'show'},
+  {k:'show-details',n:'Витрина · детали',d:'макро-кропы росписи',accent:'#C9A65A',g:'show'},
+  {k:'show-specs',n:'Витрина · карточка',d:'характеристики и масштаб',accent:'#D9B44A',g:'show'}
 ];
 const MK_CTPLS=[
   {k:'combo-grid',n:'Комбо-сетка',d:'2–4 фигурки',accent:'#B8913A'},
@@ -5989,6 +5993,7 @@ function mktEnsure(){
 }
 function mktFixFig(f){
   if(!Array.isArray(f.photos))f.photos=[];
+  if(!Array.isArray(f.views))f.views=[];
   if(!MK_TONES[f.tone])f.tone='gips';
   if(!f.tpl){f.tpl=(f.bg==='graphite'||f.bg==='light')?f.bg:'red'}
   if(!MK_TPLS.some(t=>t.k===f.tpl))f.tpl='red';
@@ -6228,7 +6233,7 @@ async function mktPreloadItem(item,kind){
   const ids=[];
   const k=kind||(Array.isArray(item.items)?'combo':'fig');
   if(k==='combo'){for(const it of (item.items||[])){const f=mktFigById(it);if(!f)continue;const s=mktFigSrc(f);if(s.id)ids.push(s.id)}}
-  else{const s=mktFigSrc(item);if(s.id)ids.push(s.id)}
+  else{const s=mktFigSrc(item);if(s.id)ids.push(s.id);for(const v of (item.views||[]))if(v.id)ids.push(v.id)}
   if(item.logo){const lg=brand().logo;if(lg)ids.push(lg)}
   await Promise.all(ids.map(id=>mktImgLoad(id)));
 }
@@ -6611,6 +6616,11 @@ function mkt3dLiveSoon(){
 function mktSnapInvalidate(f){
   if(f&&MKT3.snapFig===f.id){MKT3.snap=null;MKT3.snapFig=''}
 }
+function mktViewsClear(f){
+  if(!f||!Array.isArray(f.views)||!f.views.length)return;
+  for(const v of f.views)if(v&&v.id)mktMediaDelete(v.id);
+  f.views=[];
+}
 function mktSave3DSoon(f){
   clearTimeout(MKT_3DSAVE);
   MKT_3DSAVE=setTimeout(()=>mktSave3DNow(f),1000);
@@ -6743,7 +6753,8 @@ function mktBuild(item,kind,opts){
     if(item.src!=='photo'&&MKT3.snap&&MKT3.snapFig===item.id){img=MKT3.snap;photo=false}
     else{img=mktImgNow(s.id);photo=s.photo}
   }
-  return {W,H,land:W>H,U:Math.min(W,H),kind,tpl,def,t,accent,img,photo,items,item,
+  const views=(item.views||[]).map(v=>mktImgNow(v.id)).filter(Boolean);
+  return {W,H,land:W>H,U:Math.min(W,H),kind,tpl,def,t,accent,img,photo,items,item,views,
     zoom:clamp(+item.zoom||1,.4,2.4),ox:clamp(+item.ox||0,-200,200)/50,oy:clamp(+item.oy||0,-200,200)/50,
     rot:(((+item.rot||0)%360)+360)%360,flip:!!item.flip,autofit:!(item.autofit===false),
     logo:!!item.logo,logoImg:mktImgNow(brand().logo),handle:t.handle};
@@ -8588,7 +8599,111 @@ function tplSceneGraffiti(ctx,W,H,o){
   mkSceneModel(ctx,o,cx,base,h,U,'rgba(79,227,255,.35)');
   mkSceneText(ctx,W,H,o,{accent:'#4FE3FF',text:'#FFFFFF',sub:'rgba(255,255,255,.66)',priceColor:'#FF4FD8',ctaBg:'#4FE3FF',ctaInk:'#0a0a0c',kicker:'STREET ART · РУЧНАЯ РОСПИСЬ',titleSize:land?U*.062:U*.054,rot:-3,ctaY:.945});
 }
-const MK_PAINTERS={'scene-gold':tplSceneGold,'scene-neon':tplSceneNeon,'scene-museum':tplSceneMuseum,'scene-graffiti':tplSceneGraffiti,red:tplRed,graphite:tplGraphite,light:tplLight,acid:tplAcid,glass:tplGlass,editorial:tplEditorial,market:tplMarket,brutal:tplBrutal,sale:tplSale,bento:tplBento,carousel:tplCarousel,'neon-new':tplNeonNew,'neon-sale':tplNeonSale,'neon-review':tplNeonReview,'neon-stock':tplNeonStock,brandboard:tplBrandboard,manifest:tplManifest,marker:tplMarker,stickerwall:tplStickerwall,'logo-card':tplLogoCard,duotone:tplDuotone,receipt:tplReceipt,'ny-night':tplNyNight,'ny-globe':tplNyGlobe,'ny-ornament':tplNyOrnament,'ny-gift':tplNyGift,'ny-kraft':tplNyKraft,'ny-aurora':tplNyAurora,'ny-neon':tplNyNeon,'ny-cozy':tplNyCozy,
+/* ---------- Витрина: презентация статуэтки как у коллекционных брендов ---------- */
+function mkShowCut(ctx,img,o,cx,bottom,h,shadow){
+  if(!img){mkGhost(ctx,cx,bottom,h*.8,'rgba(255,255,255,.2)' );return}
+  mkCut(ctx,img,o,{cx,bottom,h,shadow:shadow!==false});
+}
+function tplShowHero(ctx,W,H,o){
+  const U=Math.min(W,H),land=W>H,t=o.t;
+  const bg=ctx.createLinearGradient(0,0,W*.25,H);bg.addColorStop(0,'#050403');bg.addColorStop(.5,'#151009');bg.addColorStop(1,'#030303');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  for(const gl of [{x:.72,y:.22,r:1.1,c:'rgba(217,180,74,.30)'},{x:.18,y:.78,r:.8,c:'rgba(120,70,25,.14)'}]){
+    const rg=ctx.createRadialGradient(gl.x*W,gl.y*H,0,gl.x*W,gl.y*H,gl.r*U);rg.addColorStop(0,gl.c);rg.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=rg;ctx.fillRect(0,0,W,H)
+  }
+  const rnd=mulberry(41);for(let i=0;i<30;i++)mkBokeh(ctx,rnd()*W,rnd()*H,U*(.02+rnd()*.07),'rgba(255,214,150,.22)');
+  mkSceneFloor(ctx,W,H,{y:.79,top:'rgba(35,24,10,.35)',bottom:'#050403',horizon:'rgba(217,180,74,.2)'});
+  const cx=land?W*.66:W*.58,base=H*.79,r=U*.215;
+  mkScenePodium(ctx,W,H,cx,base,r,'gold','#D9B44A');
+  const img=o.views&&o.views[1]?o.views[1]:o.img;
+  mkShowCut(ctx,img,o,cx,base,H*.62,true);
+  // верхняя плашка
+  mkText(ctx,'HAND PAINTED · 1 OF 1',W*.065,H*.085,{size:U*.016,weight:800,color:'#D9B44A',caps:true,maxLines:1});
+  mkText(ctx,t.title,W*.065,H*.13,{size:land?U*.07:U*.058,weight:700,color:'#F4E8CB',fam:'Playfair Display',maxW:land?W*.4:W*.72,maxLines:2,lh:.98});
+  mkText(ctx,t.sub,W*.065,H*.225,{size:U*.02,weight:500,color:'rgba(244,232,203,.68)',maxW:land?W*.4:W*.7,maxLines:2,lh:1.25});
+  // бейджи
+  const badges=['20 СМ','ГИПС / СМОЛА','АКРИЛ + ЛАК'];
+  let bx=W*.065;const by=H*.83;
+  for(const b of badges){const pw=mkPill(ctx,b,bx,by,{size:U*.014,bg:'rgba(217,180,74,.14)',color:'#E8CE93'}).w;bx+=pw+U*.012}
+  if(t.price)mkPrice(ctx,t.price,W*.065,H*.9,{size:U*.062,color:'#F0D48A'});
+  mkPill(ctx,t.cta,W-W*.065,H*.91,{size:U*.021,align:'right',bg:'#D9B44A',color:'#151008'});
+  mkHandle(ctx,o,W*.065,H*.962,U*.017,'rgba(255,255,255,.45)');
+  if(t.badge)mkSticker(ctx,t.badge,W*.84,H*.09,{size:U*.02,bg:'#B01E24',color:'#fff',rot:6});
+}
+function tplShowAngles(ctx,W,H,o){
+  const U=Math.min(W,H),t=o.t,land=W>H;
+  const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0a0b0d');bg.addColorStop(.55,'#121316');bg.addColorStop(1,'#050506');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  const rg=ctx.createRadialGradient(W*.5,H*.45,0,W*.5,H*.45,U*.9);rg.addColorStop(0,'rgba(255,255,255,.06)');rg.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=rg;ctx.fillRect(0,0,W,H);
+  mkText(ctx,'360° · ВИД СО ВСЕХ СТОРОН',W*.065,H*.075,{size:U*.016,weight:800,color:'#D9B44A',caps:true,maxLines:1});
+  mkText(ctx,'Роспись читается с любого ракурса',W*.065,H*.112,{size:U*.033,weight:700,color:'#F3EFE6',maxW:W*.8,maxLines:1});
+  const cells=[[.06,.19],[.52,.19],[.06,.53],[.52,.53]];
+  const cw=W*.4,ch=H*.29,labels=['ФРОНТ','3/4','ПРОФИЛЬ','СПИНА'];
+  for(let i=0;i<4;i++){
+    const x=W*cells[i][0],y=H*cells[i][1];
+    ctx.fillStyle='rgba(255,255,255,.025)';mkR(ctx,x,y,cw,ch,U*.012);ctx.fill();
+    ctx.strokeStyle='rgba(217,180,74,.22)';ctx.lineWidth=Math.max(1,U*.0016);mkR(ctx,x,y,cw,ch,U*.012);ctx.stroke();
+    const img=o.views&&o.views[i]?o.views[i]:o.img;
+    mkShowCut(ctx,img,o,x+cw/2,y+ch*.96,ch*.92,false);
+    mkText(ctx,labels[i],x+U*.02,y+ch-U*.025,{size:U*.014,weight:800,color:'#D9B44A',caps:true,maxLines:1});
+    mkText(ctx,'0'+(i+1),x+cw-U*.02,y+ch-U*.025,{size:U*.012,weight:700,color:'rgba(255,255,255,.35)',align:'right',maxLines:1});
+  }
+  mkText(ctx,'20 см · ручная роспись · коллекционная серия',W*.065,H*.925,{size:U*.018,weight:500,color:'rgba(243,239,230,.55)',maxLines:1});
+  mkHandle(ctx,o,W*.065,H*.965,U*.016,'rgba(255,255,255,.4)');
+}
+function tplShowDetails(ctx,W,H,o){
+  const U=Math.min(W,H),t=o.t;
+  const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#14110d');bg.addColorStop(1,'#070605');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  mkText(ctx,'ДЕТАЛИ, КОТОРЫЕ ВИДНО ВЖИВУЮ',W*.065,H*.075,{size:U*.016,weight:800,color:'#D9B44A',caps:true,maxLines:1});
+  mkText(ctx,'Макро · ручная работа',W*.065,H*.112,{size:U*.034,weight:700,color:'#F3EFE6',maxLines:1});
+  const img=o.views&&o.views[1]?o.views[1]:(o.views&&o.views[0]?o.views[0]:o.img);
+  const cards=[
+    {x:.06,y:.18,w:.42,h:.3,label:'ЗОЛОТАЯ МАСКА',sx:.34,sy:.02,sw:.32,sh:.2},
+    {x:.52,y:.18,w:.42,h:.3,label:'РЕАКТОР И БРОНЯ',sx:.3,sy:.16,sw:.4,sh:.34},
+    {x:.06,y:.51,w:.42,h:.3,label:'СТЁЖКА И ОТСТРОЧКА',sx:.28,sy:.4,sw:.44,sh:.4},
+    {x:.52,y:.51,w:.42,h:.3,label:'КРОССОВКИ',sx:.25,sy:.68,sw:.5,sh:.3}
+  ];
+  for(const c of cards){
+    const x=W*c.x,y=H*c.y,w=W*c.w,h=H*c.h;
+    ctx.save();ctx.fillStyle='#0c0b09';mkR(ctx,x,y,w,h,U*.012);ctx.fill();ctx.clip();
+    if(img){const iw=img.width,ih=img.height;ctx.drawImage(img,c.sx*iw,c.sy*ih,c.sw*iw,c.sh*ih,x,y,w,h)}
+    else mkGhost(ctx,x+w/2,y+h*.85,h*.7,'rgba(255,255,255,.15)');
+    ctx.restore();
+    ctx.strokeStyle='rgba(217,180,74,.28)';ctx.lineWidth=Math.max(1,U*.0016);mkR(ctx,x,y,w,h,U*.012);ctx.stroke();
+    mkText(ctx,c.label,x+U*.018,y+h-U*.02,{size:U*.013,weight:800,color:'#E8CE93',caps:true,maxLines:1});
+  }
+  mkText(ctx,'Каждый слой — вручную: грунт, база, золото, затенение, лак.',W*.065,H*.89,{size:U*.018,weight:500,color:'rgba(243,239,230,.55)',maxW:W*.8,maxLines:1});
+  mkHandle(ctx,o,W*.065,H*.96,U*.016,'rgba(255,255,255,.4)');
+}
+function tplShowSpecs(ctx,W,H,o){
+  const U=Math.min(W,H),t=o.t,land=W>H;
+  const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#F0EADD');bg.addColorStop(1,'#DDD5C5');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  mkText(ctx,'КОЛЛЕКЦИОННАЯ СТАТУЭТКА',W*.065,H*.075,{size:U*.015,weight:800,color:'#8A6B2E',caps:true,maxLines:1});
+  mkText(ctx,t.title,W*.065,H*.115,{size:land?U*.06:U*.05,weight:700,color:'#231D13',fam:'Playfair Display',maxW:land?W*.45:W*.72,maxLines:2,lh:.98});
+  const rows=[['Высота','20 см'],['Материал','гипс / смола'],['Роспись','акрил + лак'],['Тираж','1 из 1'],['Стойка','в комплекте'],['Срок','3–5 дней']];
+  let y=H*.26;
+  for(const [k,v] of rows){
+    ctx.strokeStyle='rgba(60,48,28,.18)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(W*.065,y-U*.012);ctx.lineTo(W*.49,y-U*.012);ctx.stroke();
+    mkText(ctx,k,W*.065,y,{size:U*.017,weight:500,color:'#6B5A3C',maxLines:1});
+    mkText(ctx,v,W*.48,y,{size:U*.019,weight:700,color:'#231D13',align:'right',maxLines:1});
+    y+=U*.055;
+  }
+  // модель справа
+  const img=o.views&&o.views[0]?o.views[0]:o.img;
+  const cx=land?W*.75:W*.72,base=H*.72;
+  if(img)mkCut(ctx,img,o,{cx,bottom:base,h:H*.42,shadow:false});
+  else mkGhost(ctx,cx,base,H*.35,'rgba(0,0,0,.2)');
+  // размерная линия
+  ctx.strokeStyle='#8A6B2E';ctx.lineWidth=Math.max(1.2,U*.002);
+  ctx.beginPath();ctx.moveTo(cx+W*.12,base-H*.4);ctx.lineTo(cx+W*.12,base);ctx.stroke();
+  for(const yy of [base-H*.4,base]){ctx.beginPath();ctx.moveTo(cx+W*.105,yy);ctx.lineTo(cx+W*.135,yy);ctx.stroke()}
+  mkText(ctx,'20 см',cx+W*.15,base-H*.2,{size:U*.02,weight:800,color:'#8A6B2E',maxLines:1});
+  mkText(ctx,'Ручная роспись · упаковка в подарок',W*.065,H*.755,{size:U*.018,weight:500,color:'#6B5A3C',maxW:W*.45,maxLines:1});
+  mkText(ctx,'УХОД: сухая кисть, без влаги и прямого солнца',W*.065,H*.805,{size:U*.014,weight:500,color:'#7A6A4C',maxW:W*.45,maxLines:1});
+  if(t.price)mkPrice(ctx,t.price,W*.065,H*.89,{size:U*.06,color:'#231D13'});
+  mkPill(ctx,t.cta,W-W*.065,H*.9,{size:U*.02,align:'right',bg:'#231D13',color:'#F0EADD'});
+  mkText(ctx,'Упаковка: пенопласт + крафт-бокс + сертификат',W*.065,H*.955,{size:U*.014,weight:500,color:'#7A6A4C',maxLines:1});
+  mkHandle(ctx,o,W*.065,H*.985,U*.014,'rgba(35,29,19,.35)');
+}
+const MK_PAINTERS={'show-hero':tplShowHero,'show-angles':tplShowAngles,'show-details':tplShowDetails,'show-specs':tplShowSpecs,'scene-gold':tplSceneGold,'scene-neon':tplSceneNeon,'scene-museum':tplSceneMuseum,'scene-graffiti':tplSceneGraffiti,red:tplRed,graphite:tplGraphite,light:tplLight,acid:tplAcid,glass:tplGlass,editorial:tplEditorial,market:tplMarket,brutal:tplBrutal,sale:tplSale,bento:tplBento,carousel:tplCarousel,'neon-new':tplNeonNew,'neon-sale':tplNeonSale,'neon-review':tplNeonReview,'neon-stock':tplNeonStock,brandboard:tplBrandboard,manifest:tplManifest,marker:tplMarker,stickerwall:tplStickerwall,'logo-card':tplLogoCard,duotone:tplDuotone,receipt:tplReceipt,'ny-night':tplNyNight,'ny-globe':tplNyGlobe,'ny-ornament':tplNyOrnament,'ny-gift':tplNyGift,'ny-kraft':tplNyKraft,'ny-aurora':tplNyAurora,'ny-neon':tplNyNeon,'ny-cozy':tplNyCozy,
   'combo-grid':tplComboGrid,'combo-market':tplComboMarket,'combo-poster':tplComboPoster,'combo-ny':tplComboNy,'combo-ny-mail':tplComboNyMail,'combo-neon':tplComboNeon};
 function mktPaint(ctx,W,H,item,kind,opts){
   ctx.clearRect(0,0,W,H);
@@ -8803,7 +8918,7 @@ function mktRenderTplcatSafe(){try{mktRenderTplCat()}catch(e){console.error(e)}}
 function mktRenderTplCat(){
   const host=$('#mk-tplcat');if(!host)return;
   const list=mktTplList();
-  const cats=[['all','Все',list.length],['base','Базовые',list.filter(t=>(t.g||'base')==='base').length],['scene','Сцены',list.filter(t=>t.g==='scene').length],['ny','Новый год',list.filter(t=>t.g==='ny').length],['neon','Неон',list.filter(t=>t.g==='neon').length],['brand','Брендинг',list.filter(t=>t.g==='brand').length]];
+  const cats=[['all','Все',list.length],['base','Базовые',list.filter(t=>(t.g||'base')==='base').length],['scene','Сцены',list.filter(t=>t.g==='scene').length],['show','Витрина',list.filter(t=>t.g==='show').length],['ny','Новый год',list.filter(t=>t.g==='ny').length],['neon','Неон',list.filter(t=>t.g==='neon').length],['brand','Брендинг',list.filter(t=>t.g==='brand').length]];
   host.innerHTML=cats.filter(c=>c[0]==='all'||c[2]>0).map(c=>`<button type="button" data-cat="${c[0]}" class="${MKT.cat===c[0]?'on':''}">${c[1]} <small style="opacity:.55">${c[2]}</small></button>`).join('');
 }
 function mktMoveUI(){
@@ -9297,7 +9412,7 @@ async function mktLibApply(){
     if(tpl)f.tpl=tpl;
     if(fmt){f.fmt=fmt;f.chrome=MK_FMTS[fmt].chrome!=='plain'}
     if(col)f.collection=col;
-    if(paintSel){f.paint=paintSel==='none'?'':paintSel;delete f.paintStyle}
+    if(paintSel){f.paint=paintSel==='none'?'':paintSel;delete f.paintStyle;mktViewsClear(f)}
   }
   persist();
   if(paintSel){
@@ -9535,7 +9650,7 @@ function mktPaintPick(v){
   const f=mktCur();if(!f||MKT.kind!=='fig')return;
   v=String(v||'');
   if(v==='auto'){
-    f.paint='auto';delete f.paintStyle;
+    f.paint='auto';delete f.paintStyle;mktViewsClear(f);
     MKT_PAINT.group=mktPaintGroupFor(f);
     persist();mktPaints();mktPaintLive(f);
     const pl=mktFigPaint(f);
@@ -9544,7 +9659,7 @@ function mktPaintPick(v){
   }
   if(!MK_PAINTS[v]&&MK_PAINT_ALIAS[v]!==v)v=MK_PAINT_ALIAS[v]||v;
   if(!MK_PAINTS[v]){toast('Схема не найдена');return}
-  f.paint=v;delete f.paintStyle;
+  f.paint=v;delete f.paintStyle;mktViewsClear(f);
   MKT_PAINT.group=MK_PAINTS[v].group||MKT_PAINT.group;
   persist();mktPaints();mktPaintLive(f);
   const pl=mktFigPaint(f);
@@ -9561,7 +9676,7 @@ async function mktAutoStyle(){
   if(!f||MKT.kind!=='fig'){toast('Откройте карточку фигурки');return}
   const det=mktPaintAuto(f);
   f.paint=det?'auto':((f.paint&&f.paint!=='auto')?f.paint:'plaster');
-  delete f.paintStyle;
+  delete f.paintStyle;mktViewsClear(f);
   MKT_PAINT.group=mktPaintGroupFor(f);
   f.autofit=true;f.zoom=1;f.ox=0;f.oy=0;
   const pl=mktFigPaint(f);
@@ -9635,6 +9750,29 @@ function mktBind3D(){
   };
   cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
   window.addEventListener('resize',()=>{if(MKT3.mesh)mkt3dSchedule()});
+}
+/* ---------- 360° витрина ---------- */
+async function mktBuildViews(){
+  const f=mktCur();
+  if(!f||MKT.kind!=='fig'){toast('Выберите фигурку');return}
+  if(!f.stl){toast('Для витрины нужен STL-файл фигурки');return}
+  busy(true);
+  try{
+    const mesh=await mktMeshFor(f);if(!mesh){toast('Не удалось прочитать модель');busy(false);return}
+    for(const v of (f.views||[]))if(v&&v.id)mktMediaDelete(v.id);
+    f.views=[];
+    const list=[{yaw:150,label:'Фронт'},{yaw:170,label:'3/4'},{yaw:240,label:'Профиль'},{yaw:330,label:'Спина'}];
+    for(const it of list){
+      const tmp=Object.assign({},f,{yaw:it.yaw});
+      const blob=await mktRenderFigureBlob(tmp,mesh,f.tone);
+      const id=await mktStoreImg(blob,'render',1400);
+      await mktImgLoad(id);
+      f.views.push({id,label:it.label,yaw:it.yaw});
+    }
+    f.tpl='show-hero';MKT.cat='show';persist();
+    renderMkt();toast('360° витрина готова: 4 ракурса и 4 макета');
+  }catch(e){console.warn('mktBuildViews',e);toast('Не удалось собрать витрину')}
+  busy(false);
 }
 /* ---------- подключение ---------- */
 function initMkt(){
@@ -9710,6 +9848,7 @@ function initMkt(){
     el.addEventListener('change',()=>{const f=mktCur();if(f&&MKT.kind==='fig'){mktPoseStore(f);persist();mktTilesSoon()}});
   };
   poseSlider('mk-yaw','yaw');poseSlider('mk-pitch','pitch');poseSlider('mk-roll','roll');
+  on('#mk-views-build','click',mktBuildViews);
   on('#mk-3d-reset','click',()=>{
     MKT3.yaw=150*MKT_DEG;MKT3.pitch=7*MKT_DEG;MKT3.roll=0;mkt3dDraw();const f=mktCur();
     if(f&&MKT.kind==='fig'){mktPoseStore(f);mkt3dLive(f);persist();toast('3D-ракурс сброшен')}
