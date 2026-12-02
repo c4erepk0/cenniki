@@ -9533,10 +9533,11 @@ async function mktUploadSTL(file){
     if(mesh.col){f.paint='';f.paintStyle=null}
     if(!MK_TONES[f.tone])f.tone='gips';
     if(!String(f.name||'').trim()){const nm=mktPrettyName(file.name);if(nm)f.name=nm.slice(0,40)}
+    if(!mesh.col&&mktPaintAuto(f)){f.paint='auto';f.paintStyle=null}
     MKT3.fig=f.id;MKT3.mesh=mesh;MKT3.msg='';
     persist();
     await mktShot(true);
-    mktRefresh();toast((kind==='3mf'?'3MF загружен':'STL загружен')+': '+mktNum(mesh.total)+' треуг.'+(mesh.col?' · раскраска из файла':' · без материалов'));
+    mktRefresh();toast((kind==='3mf'?'3MF загружен':'STL загружен')+': '+mktNum(mesh.total)+' треуг.'+(mesh.col?' · раскраска из файла':(f.paint==='auto'?' · без цветов, включил авто-роспись по названию':' · без цветов')));
   }catch(e){toast('Не получилось прочитать файл — проверьте STL/3MF')}
   busy(false);
 }
@@ -9757,6 +9758,7 @@ async function mktLibIngest(fileList){
       await MKT_DB.put('stl:'+fig.id,new Blob([buf],{type:kind==='3mf'?'model/3mf':'model/stl'}));
       fig.stl={name:file.name,size:file.size,tris:mesh.total,kind,colors:!!mesh.col,added:Date.now()};
       if(mesh.col){fig.paint='';fig.paintStyle=null}
+      else if(mktPaintAuto(fig)){fig.paint='auto';fig.paintStyle=null}
       const blob=await mktRenderFigureBlob(fig,mesh,fig.tone);
       fig.render=await mktStoreImg(blob,'render',1200);
       fig.src='render';mktSnapInvalidate(fig);
